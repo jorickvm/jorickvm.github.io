@@ -48,6 +48,24 @@ class CampaignLinkTests(unittest.TestCase):
         with_page = build_site.with_campaign_links(plain, 'web-calc', 'abc')
         self.assertIn('ct=web-calc&amp;mt=8&amp;ppid=abc"', with_page)
 
+    def test_state_hub_links_and_qr_follow_the_locale(self):
+        config = json.loads(build_site.PRODUCT_PAGES_PATH.read_text(encoding="utf-8"))
+        pages = config["pages"]
+        for locale, key in [("en", "us-states"), ("fr", "tax-residence"), ("it", None)]:
+            with self.subTest(locale=locale):
+                prefix = "" if locale == "en" else locale + "/"
+                page = build_site.SITE_ROOT / (prefix + "learn/us-state-tax-residency.html")
+                rendered = page.read_text(encoding="utf-8")
+                if key is None:
+                    self.assertNotIn("ppid=", rendered)
+                    self.assertIn("assets/qrcode-appstore.png", rendered)
+                else:
+                    ppid = pages[key]["ppid"]
+                    self.assertIn(f"ppid={ppid}", rendered)
+                    qr = f"assets/qr/{ppid}.png"
+                    self.assertIn(qr, rendered)
+                    self.assertTrue((build_site.SITE_ROOT / qr).is_file())
+
     def test_a_named_campaign_fits_the_app_store_limit(self):
         records = json.loads(build_site.PAGE_DATA_PATH.read_text(encoding='utf-8'))['pages']
         records += json.loads(build_site.HUB_DATA_PATH.read_text(encoding='utf-8'))['hubs']
