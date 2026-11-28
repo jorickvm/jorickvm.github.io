@@ -120,6 +120,23 @@
     addEventListener('scroll', function () { if (owner) place(owner); }, {passive: true});
   }
 
+  // Tracker-only links use the app scheme inside its own browser.
+  var trackerLinks = document.querySelectorAll('a[data-tracker-preset]');
+  if (trackerLinks.length) {
+    var fromApp = new URLSearchParams(location.search).get('from') === 'app';
+    try {
+      var referringPage = new URL(document.referrer);
+      fromApp = fromApp || (referringPage.origin === location.origin && referringPage.searchParams.get('from') === 'app');
+    } catch (e) {}
+    try {
+      fromApp = fromApp || sessionStorage.getItem('atlasdays-from') === 'app';
+      if (fromApp) sessionStorage.setItem('atlasdays-from', 'app');
+    } catch (e) {}
+    if (fromApp) trackerLinks.forEach(function (link) {
+      link.href = 'atlasdays://import#v=2&c=learn&p=' + encodeURIComponent(link.dataset.trackerPreset);
+    });
+  }
+
   // Contact links carry the address split across data-email-user and
   // data-email-domain, so the markup holds no scrapeable email. Every page
   // loads this script, so the address is assembled here.

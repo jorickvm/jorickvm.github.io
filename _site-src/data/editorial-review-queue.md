@@ -111,6 +111,9 @@ These pages describe something scheduled to change. The tier cadence would revie
 | 2027-05-13 | 1 | [learn/uk-standard-visitor-visa-180-day-rule.html](/learn/uk-standard-visitor-visa-180-day-rule) | exact-date-required | 3 |
 | 2027-05-20 | 1 | [learn/argentina-tourist-stay.html](/learn/argentina-tourist-stay) | exact-date-required | 3 |
 | 2027-05-20 | 1 | [learn/indonesia-d2-business-visa.html](/learn/indonesia-d2-business-visa) | exact-date-required | 2 |
+| 2027-05-29 | 1 | [learn/ca4-tourist-stay.html](/learn/ca4-tourist-stay) | exact-date-required | 3 |
+| 2027-05-29 | 1 | [learn/east-africa-tourist-visa.html](/learn/east-africa-tourist-visa) | exact-date-required | 4 |
+| 2027-05-29 | 1 | [learn/kaza-univisa.html](/learn/kaza-univisa) | exact-date-required | 4 |
 
 ## 2027-08
 
