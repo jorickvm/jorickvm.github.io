@@ -12,6 +12,13 @@ import check_untranslated as check  # noqa: E402
 
 
 class CheckUntranslatedTests(unittest.TestCase):
+    def test_shared_german_month_label_does_not_exempt_english_prose(self):
+        self.assertTrue(check.is_allowed("November 2026", "de"))
+        self.assertFalse(check.is_allowed("November 2026", "fr"))
+        self.assertFalse(check.is_allowed("October 2026", "de"))
+        self.assertFalse(check.is_allowed("Last verified: November 2026", "de"))
+        self.assertFalse(check.is_allowed("November 2026 deadline applies", "de"))
+
     def test_csv_example_checks_notes_but_not_machine_country_values(self):
         markup = '<p>United States</p><div class="data-table data-table-code"><table><tr><td>Japan</td><td></td><td>2019</td><td></td><td>Personal</td><td>Osaka, month unknown</td></tr></table></div>'
         runs = check.visible_runs(markup)
