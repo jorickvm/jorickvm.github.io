@@ -1,9 +1,9 @@
 @import url("brand.css?v=20261117a");
 
 /* Shared site header for every page on the site, homepage included.
-   Colours come from the page through var(). The width does not: the bar
-   uses --site-max and --site-gutter from tokens.css on every page, so it
-   never follows a page's own content width (--max). Loaded after the
+   Colours come from the page through var(). The bar has room for the
+   translated navigation and uses --site-gutter on every page, independent
+   of a page's own content width (--max). Loaded after the
    page's own <style> block so it wins the cascade against inline header
    rules. Pages do not carry their own copy of the header styles. */
 
@@ -44,7 +44,7 @@
 }
 
 .top-bar-inner {
-  width: min(var(--site-max, 1040px), calc(100% - 2 * var(--site-gutter, 20px)));
+  width: min(1200px, calc(100% - 2 * var(--site-gutter, 20px)));
   margin: 0 auto;
   min-height: 72px;
   display: flex;
@@ -209,7 +209,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
    QR link; phone-sized layouts keep the direct download button. */
 .nav-cta-wrap { position: relative; }
 .nav-qr-popup { display: none; }
-@media (min-width: 861px) and (hover: hover) {
+@media (min-width: 1121px) and (hover: hover) {
   .nav-qr-popup {
     display: block;
     position: absolute;
@@ -436,12 +436,12 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
 
 /* The wider wordmark needs more room beside long translated navigation.
    Keep this header-only so the footer retains the complete signature. */
-@media (max-width: 1120px) {
+@media (max-width: 1280px) {
   .top-bar .brand-wordmark { display: none; }
 }
 
-/* Compact the language control before switching to the navigation drawer. */
-@media (max-width: 1040px) {
+/* Compact the language control in the navigation drawer layout. */
+@media (max-width: 1120px) {
   .lang-switch > summary {
     width: var(--toolbar-control);
     padding: 0;
@@ -451,9 +451,8 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
   .lang-switch-caret { display: none; }
 }
 
-/* The bar collapses to the drawer at 860px: at 780px its children already
-   need 763px of a 740px inner width, even in English. */
-@media (max-width: 860px) {
+/* Use the drawer before translated navigation crowds the controls. */
+@media (max-width: 1120px) {
   /* The bar stays sticky and translucent here, as on desktop, so the nav and
      the download button stay reachable on a phone and the reveal-on-scroll
      CTA has a bar to appear in. `--header-bg` is derived from `--wash-top`
