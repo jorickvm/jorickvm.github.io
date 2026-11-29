@@ -50,9 +50,9 @@ BUILD_VERSION = "20260928f"
 VARIANT_VERSIONS = {("article", "help20260802"): "20261117a", ("hub", "92c3adc0daf3"): "20260928f", ("article", "49dd6e3e3ea5"): "20261005a", ("article", "88b8694b8f2d"): "20261005a", ("page", "press"): "20261022b"}
 SITE_HEADER_VERSION = "20261125a"
 SITE_FOOTER_VERSION = "20261027h"
-ARTICLE_COMPONENTS_VERSION = "20261125a"
+ARTICLE_COMPONENTS_VERSION = "20261129a"
 RULE_CARDS_VERSION = "20261006b"
-NAVIGATION_VERSION = "20261129a"
+NAVIGATION_VERSION = "20261129b"
 
 # Root class that drops the background wash from the app's `.medium` step to
 # `.subtle`, for pages carrying long-form text. See assets/css/tokens.css.
@@ -2110,6 +2110,43 @@ def render_app_line(content: str, article: dict[str, object], source_path: str) 
     return content[:end] + line + content[end:]
 
 
+TRACKER_LINK = "https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p={preset}"
+CTA_APP_STORE_BUTTON = re.compile(
+    r'<a class="cta-btn" href="' + re.escape(APP_STORE_URL) + r'">.*?</a>', re.S
+)
+APP_LINE_APP_STORE = f'<a class="app-line" href="{APP_STORE_URL}">'
+
+
+def render_tracker_cta(content: str, article: dict[str, object], source_path: str) -> str:
+    """A Learn guide whose rule the app ships as a preset ends on one button
+    that opens that tracker in AtlasDays, and its app line does the same.
+
+    go.atlasdays.app opens the app when it is installed and otherwise forwards
+    to /app/import/, which offers the App Store first. Inside the app's own
+    browser navigation.js switches the link to the app scheme; on a computer it
+    switches to the App Store link in `data-desktop-href`, which gets the page's
+    campaign like any other App Store link and shows the QR code on hover.
+    """
+    preset = article.get("app_preset")
+    if article.get("section") != "learn" or not preset or source_path in CALCULATOR_PAGES:
+        return content
+    if not re.fullmatch(r"[a-z0-9-]+", str(preset)):
+        raise SystemExit(f"{source_path}: app_preset {preset!r} is not a preset id")
+    link = TRACKER_LINK.format(preset=preset)
+    attributes = f'data-tracker-preset="{preset}" data-desktop-href="{APP_STORE_URL}" href="{link}"'
+    button = f'<a class="cta-btn" {attributes}>{{{{t:cta.track_this}}}}</a>'
+    content, count = CTA_APP_STORE_BUTTON.subn(lambda _: button, content)
+    if count != 1:
+        raise SystemExit(f"{source_path} ({article.get('content')}): expected one App Store button in the app box, found {count}")
+    if APP_LINE_APP_STORE in content:
+        start = content.index(APP_LINE_APP_STORE)
+        end = content.index("</a>", start)
+        line = content[start:end].replace(APP_LINE_APP_STORE, f'<a class="app-line" {attributes}>', 1)
+        line = line.replace("{{t:cta.get_app}}", "{{t:cta.track_this}}")
+        content = content[:start] + line + content[end:]
+    return content
+
+
 def render_country_checklist(content: str, code: str) -> str:
     marker = "<!-- COUNTRY_CHECKLIST -->"
     if marker not in content:
@@ -2206,6 +2243,7 @@ def render_article(
     content = mark_calculator_callout(content, article)
     content = render_calculator_intro(content, article, code, source_path, strings)
     content = render_app_line(content, article, source_path)
+    content = render_tracker_cta(content, article, source_path)
     content = render_toc(content, article)
     switcher = render_language_switcher(source_path, locales, translations, code, strings)
     # Only routes this locale has may be prefixed; everything else falls back

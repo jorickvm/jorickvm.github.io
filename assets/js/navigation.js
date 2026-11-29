@@ -63,6 +63,16 @@
     });
   });
 
+  // A Learn guide's tracker button opens the app through go.atlasdays.app,
+  // which only an iPhone or iPad can follow. Anywhere else it becomes the App
+  // Store link, so it shows the QR code below like the other download links.
+  var appleTouch = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!appleTouch) {
+    document.querySelectorAll('a[data-tracker-preset][data-desktop-href]').forEach(function (link) {
+      link.href = link.getAttribute('data-desktop-href');
+    });
+  }
+
   // Every other AtlasDays download link shows the header's QR code on hover or
   // keyboard focus, on wide screens with a pointer. The popover is a copy of
   // the header's, so it carries the same image, link and translated caption.
