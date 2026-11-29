@@ -97,7 +97,7 @@
   <script>window.AtlasDaysPageLocales={"en":{"url":"/help/csv-format-reference","label":"Read this page in English","dismiss":"Dismiss"},"ja":{"url":"/ja/help/csv-format-reference","label":"このページを日本語で読む","dismiss":"閉じる"},"nl":{"url":"/nl/help/csv-format-reference","label":"Lees deze pagina in het Nederlands","dismiss":"Sluiten"},"de":{"url":"/de/help/csv-format-reference","label":"Diese Seite auf Deutsch lesen","dismiss":"Schließen"},"es":{"url":"/es/help/csv-format-reference","label":"Lee esta página en español","dismiss":"Cerrar"},"fr":{"url":"/fr/help/csv-format-reference","label":"Lire cette page en français","dismiss":"Fermer"},"ru":{"url":"/ru/help/csv-format-reference","label":"Читать эту страницу на русском","dismiss":"Закрыть"},"uk":{"url":"/uk/help/csv-format-reference","label":"Читати цю сторінку українською","dismiss":"Закрити"},"tr":{"url":"/tr/help/csv-format-reference","label":"Bu sayfayı Türkçe okuyun","dismiss":"Kapat"},"pt":{"url":"/pt/help/csv-format-reference","label":"Leia esta página em português","dismiss":"Fechar"},"ko":{"url":"/ko/help/csv-format-reference","label":"이 페이지를 한국어로 읽기","dismiss":"닫기"},"zh-Hant":{"url":"/zh-Hant/help/csv-format-reference","label":"以繁體中文閱讀本頁","dismiss":"關閉"},"zh-Hans":{"url":"/zh-Hans/help/csv-format-reference","label":"以简体中文阅读本页","dismiss":"关闭"},"it":{"url":"/it/help/csv-format-reference","label":"Leggi questa pagina in italiano","dismiss":"Chiudi"}};window.AtlasDaysMatchLocale=function(tag,m){var w=String(tag||'').trim().replace(/_/g,'-').toLowerCase(),c;if(!w)return '';for(c in m)if(c.toLowerCase()===w)return c;var s=function(t){try{return new Intl.Locale(t).maximize().script||''}catch(err){return null}},b=w.split('-')[0],x=s(w);for(c in m){if(c.toLowerCase().split('-')[0]!==b)continue;if(x===null){if(c.indexOf('-')<0)return c;continue}if(s(c)===x)return c}return ''};(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m=window.AtlasDaysPageLocales,e=m[window.AtlasDaysMatchLocale(q,m)];if(e&&e.url!==location.pathname)location.replace(e.url+location.search+location.hash)})()</script>
   <script defer src="../../assets/js/locale-route.js?v=20260830c"></script>
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20260928f" />
-  <link rel="stylesheet" href="../../assets/css/article-variants/help20260802.css?v=20261117a" />
+  <link rel="stylesheet" href="../../assets/css/article-variants/help20260802.css?v=20261129a" />
   <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261129a" />
   <link rel="stylesheet" href="../../assets/css/article-components.css?v=20261129a" />
   <link rel="stylesheet" href="../../assets/css/site-footer.css?v=20261027h" />
@@ -247,7 +247,7 @@
       <li>Angielskie nazwy miesięcy i ich skróty, na przykład <code>1 Mar 2026</code>, <code>Mar 1, 2026</code> lub <code>01-Mar-26</code>.</li>
       <li>Dzień albo miesiąc na początku, na przykład <code>01/03/2026</code> lub <code>03/01/2026</code>, z rokiem cztero- lub dwucyfrowym. Ponieważ <code>01/03</code> może oznaczać jedno albo drugie, AtlasDays odczytuje takie daty tylko wtedy, gdy w pliku jest data z dniem większym niż 12, która zdradza kolejność. W przeciwnym razie te wiersze są pomijane z komunikatem, że nie można odróżnić dnia od miesiąca.</li>
     </ul>
-    <p>Rok dwucyfrowy jest odczytywany jako 20xx, jeśli wypada najwyżej 10 lat w przód, a w przeciwnym razie jako 19xx. Lata muszą mieścić się w zakresie od 1900 do ośmiu lat po bieżącym roku. W jednym wierszu nie można łączyć dokładnych dat z samymi latami. Podróże z opcją Tylko rok i podróże bez dat liczą się do odwiedzonych miejsc i mapy, ale nigdy do liczby dni ani trackerów. Podróż bez dat można utworzyć wyłącznie przez import z CSV.</p>
+    <p>Rok dwucyfrowy jest odczytywany jako 20xx, jeśli wypada najwyżej 10 lat w przód, a w przeciwnym razie jako 19xx. Lata muszą mieścić się w zakresie od 1900 do ośmiu lat po bieżącym roku. W jednym wierszu nie można łączyć dokładnych dat z samymi latami. Podróże z opcją Tylko rok i podróże bez dat liczą się do odwiedzonych miejsc i mapy, ale nigdy do liczby dni ani trackerów. Aby szybko dodać odwiedzone kraje bez dat, użyj funkcji <a href="/pl/help/country-checklist">Lista krajów</a>.</p>
 
     <h2 id="przypadki-szczeg-lne">Przypadki szczególne</h2>
     <ul>
@@ -316,7 +316,7 @@ United Arab Emirates,,2026-05-01,2026-05-01,Transit,Przesiadka na lotnisku</code
       <h2>Nadal potrzebujesz pomocy?</h2>
       <p><a href="mailto:support@atlasdays.app">Napisz do pomocy technicznej AtlasDays</a> i podaj daty, których to dotyczy, oczekiwany wynik oraz to, co faktycznie się stało.</p>
     </aside>
-    <p class="help-updated">Ostatnia aktualizacja: 16 listopada 2026</p>
+    <p class="help-updated">Ostatnia aktualizacja: 29 listopada 2026</p>
   </article>
   </main>
 

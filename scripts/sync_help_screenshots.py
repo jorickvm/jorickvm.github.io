@@ -15,7 +15,9 @@ with the files on disk.
 
 Intrinsic size is read from the WebP header, and a capture wider than the
 phone frame width in screenshots.json renders with the landscape class instead
-of the portrait width cap.
+of the portrait width cap. A capture with an alpha channel is a window capture
+(a macOS window with its transparent shadow margin) and renders with the
+window class, which drops the frame drawn around full-screen captures.
 """
 from __future__ import annotations
 
@@ -62,6 +64,14 @@ def webp_dimensions(path: Path) -> tuple[int, int] | None:
     return None
 
 
+def webp_has_alpha(path: Path) -> bool:
+    try:
+        data = path.read_bytes()[:21]
+    except OSError:
+        return False
+    return len(data) == 21 and data[12:16] == b"VP8X" and bool(data[20] & 0x10)
+
+
 def image_relpath(slug: str, key: str, code: str | None = None) -> str:
     return (
         f"assets/article-images/{code}/help/{slug}/{key}.webp"
@@ -90,8 +100,9 @@ def figure_markup(slug: str, slot: dict[str, str], alt_text: str, code: str | No
     size = webp_dimensions(ROOT / relpath)
     dimensions = f' width="{size[0]}" height="{size[1]}"' if size else ""
     tablet = " help-shot-landscape" if size and size[0] > PHONE_WIDTH else ""
+    window = " help-shot-window" if webp_has_alpha(ROOT / relpath) else ""
     return (
-        f'<figure class="help-shot help-shot-{slot["crop"]}{tablet}">'
+        f'<figure class="help-shot help-shot-{slot["crop"]}{tablet}{window}">'
         f'<img src="/{relpath}" alt="{alt}"{dimensions} loading="lazy" decoding="async" />'
         f"</figure>"
     )
