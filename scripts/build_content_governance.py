@@ -42,7 +42,7 @@ def classify(slug: str) -> str:
                 "qatar-residence-return-planning", "france-resident-card-absence",
                 "spain-long-term-residence-eu-absence", "spain-long-term-residence-absences"}:
         return "immigration-and-entry"
-    tax_markers = ("tax-residency", "183-day", "180-day-tax", "substantial-presence", "statutory-residence")
+    tax_markers = ("tax-residency", "safe-harbor", "183-day", "180-day-tax", "substantial-presence", "statutory-residence")
     entry_markers = ("schengen", "visa", "visitor", "eta", "ilr", "citizenship", "overstay", "japan-90", "turkiye-90")
     if any(marker in slug for marker in tax_markers):
         return "tax-residency"

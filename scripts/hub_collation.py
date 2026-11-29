@@ -200,6 +200,7 @@ TONES = "ˊˇˋ˙"
 # standard. Countries are the CLDR zh-Hant names, which is what the app
 # displays; US states use the app's own state names.
 CHINESE_READINGS = {
+    "智": "ㄓˋ",
     "丹": "ㄉㄢ", "卡": "ㄎㄚˇ", "士": "ㄕˋ", "班": "ㄅㄢ", "瑞": "ㄖㄨㄟˋ", "麥": "ㄇㄞˋ",
     "乃": "ㄋㄞˇ", "亞": "ㄧㄚˋ", "亥": "ㄏㄞˋ", "他": "ㄊㄚ", "伐": "ㄈㄚ",
     "伯": "ㄅㄛˊ", "佛": "ㄈㄛˊ", "來": "ㄌㄞˊ", "俄": "ㄜˊ", "保": "ㄅㄠˇ",
@@ -274,6 +275,7 @@ def chinese_key(name: str) -> tuple[str, str]:
 # it were spelled "xian". The separator is a space, which sorts before every
 # letter, so a shorter first syllable wins exactly as it should.
 PINYIN_READINGS = {
+    "智": "zhi4",
     "丹": "dan1", "卡": "ka3", "塔": "ta3", "士": "shi4", "班": "ban1", "瑞": "rui4", "麦": "mai4",
     "\u4e9a": "ya4", "\u4ea5": "hai4", "\u4ed6": "ta1", "\u4f10": "fa2", "\u4f26": "lun2",
     "\u4f2f": "bo2", "\u4f50": "zuo3", "\u4f5b": "fo2", "\u4fc4": "e2", "\u4fdd": "bao3",

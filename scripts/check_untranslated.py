@@ -221,6 +221,10 @@ LEGAL_CITATION = re.compile(
 
 
 def is_allowed(text: str, code: str = "") -> bool:
+    # These month names are identical in German and English. Exempt only a
+    # complete month/year label, never surrounding untranslated prose.
+    if code == "de" and re.fullmatch(r"(?:April|August|September|November) \d{4}", text):
+        return True
     if LEGAL_CITATION.fullmatch(text):
         return True
     if re.fullmatch(r"[A-Z]{3}\s+[0-9][0-9,.\u00a0\u202f ]*", text):

@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -25,6 +26,16 @@ def render(article, source_path="learn/example.html"):
 
 
 class TrackerCtaTests(unittest.TestCase):
+    def test_held_presets_keep_app_store_buttons_until_release(self):
+        config = json.loads((build_site.SOURCE_ROOT / "data/calculator-handoffs.json").read_text())
+        for preset in config["held_presets"]:
+            with self.subTest(preset=preset):
+                out = render({"section": "learn", "app_preset": preset})
+                self.assertIn(f'<a class="cta-btn" href="{APP}">', out)
+                self.assertIn(build_site.APP_LINE_APP_STORE, out)
+                self.assertNotIn("data-tracker-preset", out)
+                self.assertNotIn("go.atlasdays.app", out)
+
     def test_preset_guide_gets_one_tracker_button_and_app_line(self):
         out = render({"section": "learn", "app_preset": "visa-kaza-univisa"})
         link = "https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=visa-kaza-univisa"

@@ -113,6 +113,7 @@ These pages describe something scheduled to change. The tier cadence would revie
 | 2027-05-30 | 1 | [learn/overstaying-a-visa-or-stay-limit.html](/learn/overstaying-a-visa-or-stay-limit) | exact-date-required | 17 |
 | 2027-05-30 | 1 | [learn/residence-permit-citizenship-absence-rules.html](/learn/residence-permit-citizenship-absence-rules) | exact-date-required | 24 |
 | 2027-05-30 | 1 | [learn/spain-long-term-residence-absences.html](/learn/spain-long-term-residence-absences) | exact-date-required | 3 |
+| 2027-05-30 | 1 | [learn/uae-visa-waiver-90-180.html](/learn/uae-visa-waiver-90-180) | exact-date-required | 2 |
 | 2027-05-30 | 1 | [learn/uk-ilr-absence-calculator.html](/learn/uk-ilr-absence-calculator) | exact-date-required | 2 |
 
 ## 2027-08
@@ -215,6 +216,8 @@ These pages describe something scheduled to change. The tier cadence would revie
 | 2027-11-20 | 2 | [learn/germany-tax-residency.html](/learn/germany-tax-residency) | exact-date-required | 5 |
 | 2027-11-23 | 3 | [learn/travel-history-from-google-maps-timeline.html](/learn/travel-history-from-google-maps-timeline) | annual-light-pass | 2 |
 | 2027-11-29 | 2 | [learn/arkansas-tax-residency.html](/learn/arkansas-tax-residency) | exact-date-required | 1 |
+| 2027-11-29 | 2 | [learn/chile-tax-residency.html](/learn/chile-tax-residency) | exact-date-required | 2 |
+| 2027-11-29 | 2 | [learn/connecticut-30-day-safe-harbor.html](/learn/connecticut-30-day-safe-harbor) | exact-date-required | 3 |
 | 2027-11-29 | 3 | [learn/countries-visited-map.html](/learn/countries-visited-map) | annual-light-pass | 2 |
 | 2027-11-29 | 2 | [learn/delaware-tax-residency.html](/learn/delaware-tax-residency) | exact-date-required | 1 |
 | 2027-11-29 | 2 | [learn/france-tax-residency.html](/learn/france-tax-residency) | exact-date-required | 6 |
@@ -224,8 +227,10 @@ These pages describe something scheduled to change. The tier cadence would revie
 | 2027-11-29 | 2 | [learn/louisiana-tax-residency.html](/learn/louisiana-tax-residency) | exact-date-required | 4 |
 | 2027-11-29 | 2 | [learn/malta-183-day-tax-residency.html](/learn/malta-183-day-tax-residency) | exact-date-required | 5 |
 | 2027-11-29 | 2 | [learn/missouri-tax-residency.html](/learn/missouri-tax-residency) | exact-date-required | 2 |
+| 2027-11-29 | 2 | [learn/new-york-30-day-safe-harbor.html](/learn/new-york-30-day-safe-harbor) | exact-date-required | 3 |
 | 2027-11-29 | 2 | [learn/new-zealand-183-day-tax-residency.html](/learn/new-zealand-183-day-tax-residency) | exact-date-required | 6 |
 | 2027-11-29 | 2 | [learn/oklahoma-tax-residency.html](/learn/oklahoma-tax-residency) | exact-date-required | 2 |
+| 2027-11-29 | 2 | [learn/pennsylvania-30-day-safe-harbor.html](/learn/pennsylvania-30-day-safe-harbor) | exact-date-required | 3 |
 | 2027-11-29 | 2 | [learn/portugal-183-day-tax-residency.html](/learn/portugal-183-day-tax-residency) | exact-date-required | 2 |
 | 2027-11-29 | 2 | [learn/romania-183-day-tax-residency.html](/learn/romania-183-day-tax-residency) | exact-date-required | 4 |
 | 2027-11-29 | 2 | [learn/uk-srt-calculator.html](/learn/uk-srt-calculator) | exact-date-required | 6 |
