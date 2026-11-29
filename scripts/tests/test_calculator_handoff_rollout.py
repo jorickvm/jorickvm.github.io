@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -11,6 +12,21 @@ import build_site
 
 
 class CalculatorHandoffRolloutTests(unittest.TestCase):
+    def test_uae_embed_does_not_inherit_schengen_location_copy(self):
+        sources = json.loads((ROOT / "_site-src/data/articles.json").read_text())["articles"]
+        article = next(row for row in sources if row["path"] == "learn/uae-visa-waiver-90-180.html")
+        locales = json.loads((ROOT / "_site-src/data/locales.json").read_text())["locales"]
+        for locale in locales:
+            code = locale["code"]
+            folder = "content" if code == "en" else "content/" + code
+            fragment = (ROOT / "_site-src" / folder / article["path"]).read_text()
+            authored = json.loads(re.search(r"data-cal-strings>(.*?)</script>", fragment, re.S)[1])
+            self.assertIn("checkOnCaption", authored, code)
+            rendered = build_site.render_embedded_calculator(fragment, article, code)
+            labels = json.loads(re.search(r"data-cal-strings>(.*?)</script>", rendered, re.S)[1])
+            self.assertEqual(labels["checkOnCaption"], authored["checkOnCaption"])
+            self.assertNotRegex(labels["checkOnCaption"], r"(?i)schengen|シェンゲン|솅겐|쉥겐|申根")
+
     def test_new_catalogue_presets_export_trips_until_their_release(self):
         config_path = ROOT / "_site-src/data/calculator-handoffs.json"
         held = json.loads(config_path.read_text())["held_presets"]
