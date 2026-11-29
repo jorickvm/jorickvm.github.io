@@ -64,18 +64,66 @@
   });
 
   // A Learn guide's tracker button opens the app through go.atlasdays.app,
-  // which only an iPhone or iPad can follow. Anywhere else it becomes the App
-  // Store link, so it shows the QR code below like the other download links.
+  // which only an iPhone or iPad can follow. Anywhere else a click goes to the
+  // App Store, and the hover QR code below holds the tracker link, so a phone
+  // that scans it opens the tracker (or the import page, without the app).
   var appleTouch = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (!appleTouch) {
     document.querySelectorAll('a[data-tracker-preset][data-desktop-href]').forEach(function (link) {
+      link.setAttribute('data-tracker-href', link.getAttribute('href'));
       link.href = link.getAttribute('data-desktop-href');
     });
   }
 
+  // Tracker QR codes are drawn in the browser on first hover, in the style of
+  // the calculators' codes, with the generator the calculators already load.
+  var scriptSrc = (document.currentScript && document.currentScript.src) || '';
+  var loadQr = function (done) {
+    if (window.qrcode) return done();
+    var s = document.createElement('script');
+    s.src = scriptSrc.replace(/navigation\.js(\?[^#]*)?$/, 'vendor/qrcode-generator.js$1');
+    s.onload = done;
+    document.head.appendChild(s);
+  };
+  var qrSvg = function (text) {
+    var dark = '#0a1420', light = '#ebebeb', m = 2, round = 0.9;
+    var q = window.qrcode(0, 'Q');
+    q.addData(text);
+    q.make();
+    var n = q.getModuleCount(), total = n + 2 * m;
+    var img = total * (n <= 45 ? 0.3 : 0.24), box = img * 1.12, at = (total - box) / 2, imgAt = (total - img) / 2;
+    var finder = function (r, c) { return (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7); };
+    var cleared = function (r, c) { var x = c + m + 0.5, y = r + m + 0.5; return x >= at && x <= at + box && y >= at && y <= at + box; };
+    var on = function (r, c) { return r >= 0 && c >= 0 && r < n && c < n && q.isDark(r, c) && !finder(r, c) && !cleared(r, c); };
+    var cell = function (x, y, tl, tr, br, bl) {
+      return 'M' + (x + tl) + ' ' + y + 'H' + (x + 1 - tr) + (tr ? 'Q' + (x + 1) + ' ' + y + ' ' + (x + 1) + ' ' + (y + tr) : '') +
+        'V' + (y + 1 - br) + (br ? 'Q' + (x + 1) + ' ' + (y + 1) + ' ' + (x + 1 - br) + ' ' + (y + 1) : '') +
+        'H' + (x + bl) + (bl ? 'Q' + x + ' ' + (y + 1) + ' ' + x + ' ' + (y + 1 - bl) : '') +
+        'V' + (y + tl) + (tl ? 'Q' + x + ' ' + y + ' ' + (x + tl) + ' ' + y : '') + 'Z';
+    };
+    var rad = 0.5 * round, d = '';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+      if (!on(r, c)) continue;
+      var up = on(r - 1, c), right = on(r, c + 1), down = on(r + 1, c), left = on(r, c - 1);
+      d += cell(c + m, r + m, !up && !left ? rad : 0, !up && !right ? rad : 0, !down && !right ? rad : 0, !down && !left ? rad : 0);
+    }
+    var rect = function (x, y, w, k, fill) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + w + '" rx="' + w * k + '" fill="' + fill + '"/>'; };
+    var eyes = '';
+    [[m, m], [m + n - 7, m], [m, m + n - 7]].forEach(function (o) {
+      eyes += rect(o[0], o[1], 7, 0.23, dark) + rect(o[0] + 1, o[1] + 1, 5, 0.24, light) + rect(o[0] + 2, o[1] + 2, 3, 0.28, dark);
+    });
+    var icon = scriptSrc.replace(/js\/navigation\.js(\?[^#]*)?$/, 'brand/app-icon-qr.webp');
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" role="img" aria-hidden="true">' +
+      '<rect width="' + total + '" height="' + total + '" fill="' + light + '"/>' +
+      '<path d="' + d + '" fill="' + dark + '"/>' + eyes + rect(at, at, box, 0.18, light) +
+      '<defs><clipPath id="nav-qr-icon"><rect x="' + imgAt + '" y="' + imgAt + '" width="' + img + '" height="' + img + '" rx="' + img * 0.22 + '"/></clipPath></defs>' +
+      '<image href="' + icon + '" x="' + imgAt + '" y="' + imgAt + '" width="' + img + '" height="' + img + '" clip-path="url(#nav-qr-icon)"/></svg>';
+  };
+
   // Every other AtlasDays download link shows the header's QR code on hover or
   // keyboard focus, on wide screens with a pointer. The popover is a copy of
-  // the header's, so it carries the same image, link and translated caption.
+  // the header's, so it carries the same image, link and translated caption;
+  // a tracker button swaps in its own code and caption.
   var headerQr = document.querySelector('.nav-qr-popup');
   var wide = window.matchMedia && matchMedia('(min-width: 861px) and (hover: hover)');
   if (headerQr && wide) {
@@ -105,8 +153,26 @@
         popover.addEventListener('mouseenter', function () { clearTimeout(hideTimer); });
         popover.addEventListener('mouseleave', function () { hide(); });
         document.body.appendChild(popover);
+        popover.code = document.createElement('div');
+        popover.code.className = 'qr-code';
+        popover.querySelector('img').after(popover.code);
+        popover.caption = popover.querySelector(':scope > span');
+        popover.defaultCaption = popover.caption.textContent;
       }
       owner = link;
+      var tracker = link.getAttribute('data-tracker-href');
+      popover.querySelector('img').hidden = !!tracker;
+      popover.code.hidden = !tracker;
+      popover.caption.textContent = (tracker && link.getAttribute('data-qr-caption')) || popover.defaultCaption;
+      if (tracker && popover.code.getAttribute('data-for') !== tracker) {
+        popover.code.setAttribute('data-for', tracker);
+        popover.code.innerHTML = '';
+        loadQr(function () {
+          if (popover.code.getAttribute('data-for') !== tracker) return;
+          popover.code.innerHTML = qrSvg(tracker);
+          if (owner) place(owner);
+        });
+      }
       popover.classList.add('is-open');
       place(link);
     };

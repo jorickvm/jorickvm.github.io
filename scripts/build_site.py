@@ -48,11 +48,11 @@ CLUSTER_DATA_PATH = SOURCE_ROOT / "data" / "content-clusters.json"
 TITLE_EXCEPTIONS_PATH = SOURCE_ROOT / "data" / "title-exceptions.json"
 BUILD_VERSION = "20260928f"
 VARIANT_VERSIONS = {("article", "help20260802"): "20261117a", ("hub", "92c3adc0daf3"): "20260928f", ("article", "49dd6e3e3ea5"): "20261005a", ("article", "88b8694b8f2d"): "20261005a", ("page", "press"): "20261022b"}
-SITE_HEADER_VERSION = "20261125a"
+SITE_HEADER_VERSION = "20261129a"
 SITE_FOOTER_VERSION = "20261027h"
 ARTICLE_COMPONENTS_VERSION = "20261129a"
 RULE_CARDS_VERSION = "20261006b"
-NAVIGATION_VERSION = "20261129b"
+NAVIGATION_VERSION = "20261129c"
 
 # Root class that drops the background wash from the app's `.medium` step to
 # `.subtle`, for pages carrying long-form text. See assets/css/tokens.css.
@@ -2125,7 +2125,9 @@ def render_tracker_cta(content: str, article: dict[str, object], source_path: st
     to /app/import/, which offers the App Store first. Inside the app's own
     browser navigation.js switches the link to the app scheme; on a computer it
     switches to the App Store link in `data-desktop-href`, which gets the page's
-    campaign like any other App Store link and shows the QR code on hover.
+    campaign like any other App Store link. Its hover QR code holds the tracker
+    link instead, captioned with `data-qr-caption`, so a phone that scans it
+    opens the tracker.
     """
     preset = article.get("app_preset")
     if article.get("section") != "learn" or not preset or source_path in CALCULATOR_PAGES:
@@ -2133,7 +2135,10 @@ def render_tracker_cta(content: str, article: dict[str, object], source_path: st
     if not re.fullmatch(r"[a-z0-9-]+", str(preset)):
         raise SystemExit(f"{source_path}: app_preset {preset!r} is not a preset id")
     link = TRACKER_LINK.format(preset=preset)
-    attributes = f'data-tracker-preset="{preset}" data-desktop-href="{APP_STORE_URL}" href="{link}"'
+    attributes = (
+        f'data-tracker-preset="{preset}" data-desktop-href="{APP_STORE_URL}" '
+        f'data-qr-caption="{{{{t:cta.scan_to_track}}}}" href="{link}"'
+    )
     button = f'<a class="cta-btn" {attributes}>{{{{t:cta.track_this}}}}</a>'
     content, count = CTA_APP_STORE_BUTTON.subn(lambda _: button, content)
     if count != 1:

@@ -35,6 +35,7 @@ class TrackerCtaTests(unittest.TestCase):
         self.assertEqual(out.count(f'data-desktop-href="{APP}"'), 2)
         self.assertEqual(out.count('data-tracker-preset="visa-kaza-univisa"'), 2)
         self.assertIn('<span class="app-line-cta">{{t:cta.track_this}}</span>', out)
+        self.assertEqual(out.count('data-qr-caption="{{t:cta.scan_to_track}}"'), 2)
 
     def test_desktop_fallback_gets_the_page_campaign(self):
         out = build_site.with_campaign_links(render({"section": "learn", "app_preset": "visa-ca4-tourist"}), "web-article")
