@@ -63,7 +63,7 @@
     },
     "url": "https://atlasdays.app/de/learn/how-to-track-travel-days",
     "datePublished": "2026-03-16",
-    "dateModified": "2026-09-27",
+    "dateModified": "2026-11-29",
     "inLanguage": "de",
     "image": "https://atlasdays.app/assets/social/site-v1.png"
   }
@@ -110,7 +110,7 @@
         "name": "Wie erfasse ich Aufenthaltstage pro Land am einfachsten?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Führe eine Reiseliste mit Ein- und Ausreisedaten und lass die Tage daraus berechnen. AtlasDays erfordert wenig Pflege, weil alle Zeiträume beim Hinzufügen einer Reise neu gezählt werden. Eine Tabelle funktioniert, wenn du für jeden Tag eine Zeile führst und sie nach jeder Reise aktualisierst. Frühere Jahre rekonstruierst du aus Fotos, Fluglisten, Standortverlauf und amtlichen Daten."
+          "text": "Führe eine Liste mit den Ein- und Ausreisedaten deiner Reisen. AtlasDays kann einen Tracker aktualisieren, wenn du Reisen hinzufügst. Rekonstruiere frühere Jahre mit Fotos, Flugaufzeichnungen, Standortverlauf und amtlichen Auskünften."
         }
       },
       {
@@ -126,7 +126,7 @@
         "name": "Kann ich Schengen 90/180 in einer Tabelle verfolgen?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ja. Verwende eine Zeile pro Kalendertag, markiere jeden Schengen-Tag mit einer 1 und summiere mit SUMIFS die 180 Tage bis zum Prüftag. Bei einer Zeile pro Reise sind die Ränder des Zeitraums und überlappende Reisen leicht falsch zu berechnen."
+          "text": "Ja. Das Beispiel mit 1 Zeile pro Tag zeigt, wie eine Formel einen gleitenden Zeitraum auszählt und vermeidet, dass sich überschneidende Reisen doppelt zählen. Reisedaten und Formeln musst du weiter von Hand pflegen. Vorhandene Reisedaten aus einer Tabelle können als Ausgangspunkt für einen Import in AtlasDays dienen."
         }
       }
     ]
@@ -231,13 +231,14 @@
 
     <h1>Aufenthaltstage pro Land erfassen: 6 Methoden im Vergleich</h1>
     <p class="subtitle">Tabelle, Standortverlauf, Fotos, Flugliste, amtliche Daten und AtlasDays im Vergleich: Was jede Methode gut erfasst, wo Lücken bleiben und welche gleitende Zeiträume von 180 Tagen berechnen kann.</p>
-    <p class="verified">Zuletzt geprüft: September 2026</p>
+    <p class="verified">Zuletzt geprüft: November 2026</p>
 
     <div class="tldr">
-      <p><strong>Kurz gesagt:</strong> Grundlage einer belastbaren Zählung ist eine <strong>Liste datierter Reisen</strong>, die du unterwegs führst, mit einer Berechnung der Tage pro Land und Zeitraum. Eine Tabelle kann das leisten, wenn du <strong>für jeden Tag eine Zeile</strong> führst. <strong>AtlasDays</strong> erledigt die Zählung für dich: Trage eine Reise ein oder lass sie durch „Reisen automatisch erkennen“ hinzufügen; alle Summen werden aktualisiert. Standortverlauf, Fotos und Fluglisten helfen vor allem bei der Rekonstruktion der Vergangenheit. Amtliche Daten sind die stärksten Belege. Keine dieser vier Quellen liefert für sich allein eine laufende Zählung.</p>
+      <p><strong>Kurz gesagt.</strong> Wenn du ein Visumlimit prüfen, deine steuerliche Ansässigkeit beurteilen oder deinen Reiseverlauf angeben musst, beginne mit einer Liste deiner Reisen samt An- und Abreisedaten. Wende anschließend den Zählzeitraum der jeweiligen Regel an. Ein gleitender Zeitraum von 180 Tagen umfasst zum Beispiel den Prüftag und die 179 Tage davor. Ältere Reisen fallen aus der Zählung, wenn das Datum weiterrückt.</p>
+      <p>Standortverlauf, Fotos, Flugaufzeichnungen und Grenzdaten können dir helfen, ältere Reisen zu rekonstruieren. Halte diese Reisedaten in AtlasDays zusammen, damit neue Reisen und Korrekturen dieselben Aufzeichnungen aktualisieren.</p>
     </div>
 
-    <a class="app-line" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=eddb242b-917d-422a-93f8-d39e4846ed31"><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">AtlasDays zählt deine Tage in jedem Land automatisch</span><span class="app-line-cta">App laden</span></a>
+    <a class="app-line" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=eddb242b-917d-422a-93f8-d39e4846ed31"><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">Führe deine Reiseaufzeichnungen an einem Ort in AtlasDays</span><span class="app-line-cta">App laden</span></a>
 
     <details class="toc">
       <summary>Auf dieser Seite</summary>
@@ -288,7 +289,7 @@
         <h3>Flugverlauf</h3>
         <dl>
           <div><dt>Aufwand</dt><dd>Gering</dd></div>
-          <div><dt>Genauigkeit</dt><dd>Genau für Flüge</dd></div>
+          <div><dt>Genauigkeit</dt><dd>Hilfreich für Flüge, die du tatsächlich angetreten hast</dd></div>
           <div><dt>Größte Lücken</dt><dd>Grenzübertritte auf dem Landweg, Zwischenstopps, nicht erfasste Flüge</dd></div>
           <div><dt>Gleitende Zeiträume</dt><dd>Nein</dd></div>
         </dl>
@@ -297,8 +298,8 @@
         <h3>Amtliche Daten</h3>
         <dl>
           <div><dt>Aufwand</dt><dd>Mittel bis hoch</dd></div>
-          <div><dt>Genauigkeit</dt><dd>Stärkster Beleg für das betreffende Land</dd></div>
-          <div><dt>Größte Lücken</dt><dd>Ein Land pro Anfrage; keine Sicht auf geplante Reisen</dd></div>
+          <div><dt>Genauigkeit</dt><dd>Unmittelbarer Nachweis erfasster Grenzübertritte</dd></div>
+          <div><dt>Größte Lücken</dt><dd>Einzelne Grenzübertritte können fehlen. Geplante Reisen sind nicht erfasst.</dd></div>
           <div><dt>Gleitende Zeiträume</dt><dd>Nein</dd></div>
         </dl>
       </section>
@@ -306,53 +307,53 @@
         <h3>AtlasDays</h3>
         <dl>
           <div><dt>Aufwand</dt><dd>Gering bis mittel</dd></div>
-          <div><dt>Genauigkeit</dt><dd>So gut wie die von dir bestätigten Reisen</dd></div>
-          <div><dt>Größte Lücken</dt><dd>Erkannte und importierte Reisen müssen geprüft werden</dd></div>
+          <div><dt>Genauigkeit</dt><dd>Hängt von deinen erfassten Reisedaten ab</dd></div>
+          <div><dt>Größte Lücken</dt><dd>Prüfe erkannte Reisen und kontrolliere Importe</dd></div>
           <div><dt>Gleitende Zeiträume</dt><dd>Ja, eingebaut</dd></div>
         </dl>
       </section>
     </div>
-    <p>Die Methoden ergänzen sich. Meist rekonstruierst du die Vergangenheit aus Standortverlauf, Fotos, Flügen und amtlichen Daten und führst ab heute eine laufende Liste.</p>
+    <p>Rekonstruiere ältere Reisen mit den verfügbaren Belegen und führe den Reiseverlauf anschließend an einem Ort in der App weiter. Hast du bereits Reisedaten in einer Tabelle, nutze sie für einen <a href="/de/help/csv-import">ersten CSV-Import in AtlasDays</a>. Prüfe den Import vor dem Speichern.</p>
 
     <h2 id="1-eine-tabelle">1. Eine Tabelle</h2>
-    <p>Eine Tabelle ist kostenlos, nachvollziehbar und ganz unter deiner Kontrolle. Ihre Schwäche liegt nicht beim Rechnen, sondern bei der Pflege: Jede Reise muss von Hand eingetragen werden. Eine vergessene Reise oder ein falsches Datum verändert alle darauf beruhenden Summen, ohne Warnung.</p>
-    <p>Ob sie einen gleitenden Zeitraum bewältigt, hängt vom Aufbau ab. Bei einer Zeile pro Reise muss jede Summe Reisen an den Rändern des Zeitraums abschneiden. Überlappende Zeilen zählen dieselben Tage doppelt. Mit <strong>einer Zeile pro Kalendertag</strong> genügt ein Datumsfilter:</p>
+    <p>In einer Tabelle kannst du die Daten und die Formel hinter jeder Summe sehen. Die Reisedaten musst du selbst pflegen. Eine fehlende Reise oder ein falsches Datum wirkt sich auf jede Summe aus, die darauf beruht.</p>
+    <p>Ob du einen gleitenden Zeitraum zählen kannst, hängt vom Aufbau ab. Bei einer Zeile pro Reise musst du Reisen für jede Summe am Anfang und Ende des Zeitraums abschneiden. Zählst du überlappende Reisen einfach zusammen, kann derselbe Tag doppelt zählen. Mit <strong>einer Zeile pro Kalendertag</strong> genügt es, nach Datum zu filtern.</p>
     <ol class="steps">
       <li>Trage jedes benötigte Datum in Spalte A ein, jeweils eine Zeile, ohne Lücken nach unten ausgefüllt.</li>
-      <li>Gib jedem erfassten Ort eine eigene Spalte, etwa B für den Schengen-Raum. Trage an jedem Tag, an dem du auch nur zeitweise dort warst, eine 1 ein. Ein Reisetag bekommt an beiden Orten eine 1.</li>
-      <li>Schreibe das zu prüfende Datum in E1 und in eine andere Zelle <code>=SUMIFS(B:B, A:A, "&gt;="&amp;(E1-179), A:A, "&lt;="&amp;E1)</code>. Das summiert die Schengen-Tage in den 180 Tagen bis E1, einschließlich E1 selbst. Dieselbe Formel funktioniert in Excel und Google Sheets.</li>
+      <li>Gib jedem Ort, den du erfassen willst, eine eigene Spalte, zum Beispiel B für den Schengen-Raum. Trage an jedem Tag, an dem du dort zumindest zeitweise warst, eine 1 ein. Zählt ein Tag nach deiner Regel für zwei Orte, markiere beide Spalten. Reisen innerhalb des Schengen-Raums ergeben nur einen Eintrag in der Schengen-Spalte.</li>
+      <li>Trage das Prüfdatum in E1 und in eine andere Zelle <code>=SUMIFS(B:B, A:A, "&gt;="&amp;(E1-179), A:A, "&lt;="&amp;E1)</code> ein. So summierst du die Schengen-Tage im Zeitraum von 180 Tagen bis einschließlich E1. Die Formel verwendet die englische Syntax von Excel und Google Tabellen. Je nach Sprach- oder Regionseinstellungen können Funktionsnamen und Trennzeichen abweichen.</li>
     </ol>
     <div class="example">
-      <p><strong>Prüfung zum 30. Juni 2026.</strong> Der 180-Tage-Zeitraum reicht vom 2. Januar bis zum 30. Juni 2026. Du warst vom 1. Dezember 2025 bis zum 5. Januar 2026, vom 10. bis zum 31. März und vom 15. Mai bis zum 30. Juni im Schengen-Raum. Vom ersten Aufenthalt fallen nur der 2. bis 5. Januar in den Zeitraum, also 4 Tage. März fügt 22 hinzu, Mai bis Juni 47. Die Formel ergibt <strong>73 Tage</strong>. Alle drei Reisen vollständig zu addieren ergäbe 105 und würde fälschlich nahelegen, du hättest 90 schon überschritten.</p>
+      <p><strong>Beispiel mit dem 30. Juni 2026 als Prüftag.</strong> Gehe davon aus, dass alle hier datierten Aufenthalte gewöhnliche Kurzaufenthalte im Schengen-Raum sind. Der Zeitraum von 180 Tagen reicht vom 2. Januar bis zum 30. Juni 2026. Du warst vom 1. Dezember 2025 bis zum 5. Januar 2026, vom 10. bis zum 31. März und vom 15. Mai bis zum 30. Juni im Schengen-Raum. Von der ersten Reise fallen nur der 2. bis 5. Januar in den Zeitraum, also 4 Tage. Der März steuert 22 Tage bei, Mai und Juni 47. Die Formel ergibt <strong>73 Tage</strong>. Zählst du alle drei Reisen vollständig, kommst du auf 105 und würdest fälschlich annehmen, dass du schon über 90 liegst.</p>
     </div>
     <p>So wird jeder markierte Tag gezählt, auch Anreise- und Abreisetag. Nicht jede Regel tut das. Prüfe unter <a href="/de/learn/what-counts-as-a-day-for-visa-purposes">Was zählt als Tag?</a> die Regel, die du verfolgst. <a href="/de/learn/schengen-rolling-window-walkthrough">Die Schengen-Zählung im gleitenden Zeitraum</a> zeigt, wie sich dieser Tag für Tag verschiebt.</p>
 
     <h2 id="2-standortverlauf-des-telefons">2. Standortverlauf des Telefons</h2>
     <p>War der Standortverlauf aktiviert, kann er dir zeigen, wo du an längst vergessenen Tagen warst. Er eignet sich am besten als Quelle für die Rekonstruktion, nicht als fertige Zählung.</p>
     <ul>
-      <li><strong>Google Maps-Zeitachse</strong> speichert ihre Daten inzwischen auf deinem Gerät. Laut Google-Hilfe ist die Zeitachse Stand September 2026 nicht in Maps auf dem Computer verfügbar. Auf dem iPhone kannst du sie in den Einstellungen der Maps-App als Datei namens <code>location-history.json</code> exportieren und ein verschlüsseltes Backup aktivieren. Für automatisches Löschen stehen 3, 18 oder 36 Monate zur Wahl; ältere Daten können bereits weg sein. Der Export enthält rohe Besuche und Routen, die du selbst in Tage pro Land umwandeln musst.</li>
-      <li><strong>Wichtige Orte auf dem iPhone</strong> beschreibt Apple als Aufzeichnung kürzlich besuchter Orte, die Funktionen wie „Rückblicke“ in Fotos personalisiert. Das ist kein Reiseverlauf, aus dem du Tage zählen kannst, und reicht nicht Jahre zurück.</li>
+      <li><strong>Die Google-Maps-Zeitachse</strong> speichert ihre Daten jetzt auf deinem Gerät. Sie ist in der mobilen App verfügbar. Auf einem iPhone kannst du sie in den Einstellungen der Maps-App als <code>location-history.json</code> exportieren und eine verschlüsselte Sicherung einschalten. Beim automatischen Löschen kannst du 3, 18 oder 36 Monate einstellen. Ältere Einträge können deshalb schon fehlen. Die Exportdatei enthält Besuche und Routen. Importiere sie in AtlasDays, um Reisevorschläge zu prüfen, oder nutze sie als Anhaltspunkt, wenn du Lücken von Hand ergänzt.</li>
+      <li><strong>Wichtige Orte &amp; Routen auf dem iPhone</strong> erfasst Orte und Routen, die für dich wichtig sind, und hilft, Funktionen wie Rückblicke in Fotos zu personalisieren. Nutze dies als Hinweis auf einen kürzlichen Besuch und bestätige die Reisedaten anhand anderer Unterlagen.</li>
     </ul>
 
     <h2 id="3-fotos">3. Fotos</h2>
     <p>Fotos mit aktiviertem Standort haben Zeitstempel und Koordinaten. Die Fotomediathek kann dadurch ein erstaunlich gutes Tagebuch deiner Aufenthaltsorte sein. Lücken entstehen an Tagen ohne Fotos, bei Bildern ohne Ortsdaten und beim genauen Moment eines Grenzübertritts, den ein Foto selten zeigt. AtlasDays kann deine Fotomediathek auf dem Gerät durchsuchen und aus den Orten Reisen vorschlagen. Gespeichert wird erst nach deiner Prüfung. Siehe <a href="/de/help/photo-import">Hilfe: Fotoimport</a>.</p>
 
     <h2 id="4-flugverlauf">4. Flugverlauf</h2>
-    <p>Eine Flugliste aus einer App oder einem Airline-Konto zeigt datierte Grenzübertritte per Flugzeug und bildet damit ein Grundgerüst deiner Bewegungen. Züge, Autofahrten und Fähren fehlen ebenso wie Aufenthalte, die aus bloßen Umstiegen abgeleitet würden. <a href="/de/learn/flighty-flight-history-day-count">Flighty-Flüge in Aufenthaltstage umwandeln</a> erklärt die Methode einschließlich Zwischenstopps.</p>
+    <p>Ein Flugprotokoll oder eine Buchungsquittung kann helfen, An- und Abreisedaten zu finden. Prüfe, ob du den Flug tatsächlich genommen hast, ergänze Grenzübertritte auf dem Landweg oder per Fähre und prüfe, ob du beim Umsteigen im Transitbereich geblieben bist. <a href="/de/learn/flighty-flight-history-day-count">Flighty-Flüge in Aufenthaltstage umwandeln</a> erklärt die Methode und den Umgang mit Zwischenstopps.</p>
 
     <h2 id="5-amtliche-daten">5. Amtliche Daten</h2>
-    <p>Manche Regierungen erlauben dir, eigene Ein- und Ausreisedaten einzusehen oder anzufordern. Für das betreffende Land haben sie das größte Beweisgewicht und helfen, strittige Reisedaten zu prüfen. Du erhältst sie aber Land für Land. Sie blicken nur zurück und sagen nicht, ob eine Reise im nächsten Monat noch in ein Limit passt. <a href="/de/learn/get-official-entry-exit-records">Offizielle Ein- und Ausreisedaten anfordern</a> zeigt die Anlaufstellen.</p>
+    <p>Manche Staaten geben dir Zugriff auf deine eigenen Ein- und Ausreisedaten oder stellen sie auf Anfrage bereit. Nutze die Aufzeichnungen der zuständigen Grenzbehörde, um ein strittiges Datum zu prüfen oder einen verlangten Nachweis zu liefern. Fehlt ein Grenzübertritt, vergleiche die Aufzeichnungen mit Tickets und anderen Unterlagen. <a href="/de/learn/get-official-entry-exit-records">Offizielle Ein- und Ausreisedaten anfordern</a> zeigt, an wen du dich wenden kannst.</p>
 
     <h2 id="6-atlasdays">6. AtlasDays</h2>
     <p>AtlasDays führt deine Reiseliste und berechnet die Zeiträume für vergangene und geplante Reisen. Es zählt gleitende Zeiträume und Kalenderjahre, hält unsichere Datumsangaben von genauen getrennt, zeigt importierte Reisen vor dem Speichern und exportiert deinen Reiseverlauf für Anträge. So funktionieren die Schritte:</p>
     <ul>
-      <li><strong>Reisen erfassen.</strong> Du kannst sie von Hand hinzufügen, aus Fotos, CSV oder Flighty importieren oder „Reisen automatisch erkennen“ aktivieren. Dann fügt die App eine Reise hinzu, wenn dein iPhone den Wechsel in ein anderes Land bemerkt. Erkannte Reisen lassen sich rückgängig machen, bearbeiten oder löschen. Bei Importen wird erst nach deiner Bestätigung gespeichert.</li>
-      <li><strong>Genauigkeit der Reisedaten.</strong> Eine Reise hat genaue Datumsangaben. Kennst du nur das Jahr, kannst du sie mit „Nur Jahr“ speichern. Solche Reisen markieren ein Land als besucht, fließen aber nie in Tageszählungen oder Tracker ein.</li>
-      <li><strong>Transit.</strong> Ein Umstieg ohne Grenzübertritt wird mit dem Zweck Transit gespeichert. Er bleibt im Reiseverlauf, fügt aber null Tage hinzu und markiert das Land nicht als besucht.</li>
+      <li><strong>Reisen hinzufügen.</strong> Du kannst Reisen von Hand hinzufügen, sie aus Fotos, der Google-Zeitachse, einer CSV-Datei oder Flighty importieren oder „Reisen automatisch erkennen“ aktivieren. Diese Funktion fügt eine Reise hinzu, wenn dein iPhone einen Grenzübertritt in ein anderes Land erkennt. Erkannte Reisen lassen sich rückgängig machen, bearbeiten oder löschen. Beim Import wird erst nach deiner Freigabe gespeichert.</li>
+      <li><strong>Genauigkeit der Reisedaten.</strong> Kennst du nur das Jahr, speichere die Reise als „Nur Jahr“. So kannst du ein Land als besucht markieren. Verwende genaue Reisedaten für Reisen, die in eine Tageszählung oder einen Tracker einfließen sollen.</li>
+      <li><strong>Transit.</strong> Erfasse einen Umstieg im Transitbereich als „Transit“. Er bleibt im Reiseverlauf, zählt aber nicht zu den besuchten Ländern. Manche Tracker, darunter der britische Statutory Residence Test und der US-amerikanische Substantial Presence Test, können Transitaufenthalte mitzählen. Prüfe die jeweilige Regel, bevor du dich auf die Summe im Tracker verlässt.</li>
       <li><strong>Fehler.</strong> Überschneidungen werden markiert und lassen sich direkt in der Reise auflösen. Beim Import erscheinen Duplikate und Überschneidungen vor dem Speichern. Unter Einstellungen → Importe verwalten kannst du einen ganzen fehlerhaften Import auf einmal entfernen.</li>
-      <li><strong>Zählung.</strong> Tracker berechnen ihre Werte aus der Reiseliste neu. Korrigierst du ein Datum, ändern sich alle davon abhängigen Summen. Ein Tracker ist kostenlos; für weitere brauchst du AtlasDays Pro.</li>
-      <li><strong>Export.</strong> Eine Tabelle oder die PDF-„Aufenthaltsübersicht nach Land“, mit AtlasDays Pro.</li>
-      <li><strong>Datenschutz.</strong> Du brauchst kein Konto. Deine Reisen bleiben auf dem Gerät, solange du nicht die iCloud-Synchronisierung aktivierst. Dann liegen sie in deinem eigenen iCloud-Konto.</li>
+      <li><strong>Zählen.</strong> Tracker rechnen anhand der Reiseliste neu. Korrigierst du ein Datum, wird jede davon abhängige Summe aktualisiert.</li>
+      <li><strong>Exportieren.</strong> Exportiere eine Tabelle oder die „Aufenthaltsübersicht nach Land“ als PDF für deine Unterlagen oder einen Antrag.</li>
+      <li><strong>Datenschutz.</strong> Du brauchst kein AtlasDays-Konto. Mit aktivierter iCloud-Synchronisierung werden deine Reisen über deinen privaten iCloud-Account synchronisiert.</li>
     </ul>
 
     <h2 id="was-jede-methode-verl-sslich-macht">Was jede Methode verlässlich macht</h2>
@@ -371,24 +372,24 @@
         <img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="AtlasDays-Logo" width="52" height="52" />
         <img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="AtlasDays-Logo" width="52" height="52" />
       </span>
-      <h2>AtlasDays zählt deine Tage in jedem Land automatisch</h2>
-      <p>Trage Reisen von Hand ein, importiere sie aus Fotos oder Flighty oder lass sie durch „Reisen automatisch erkennen“ bei Grenzübertritten hinzufügen. AtlasDays führt einen datierten Reiseverlauf, privat auf deinem iPhone, und prüft Limits wie die <strong>„Schengen: 90/180-Kurzaufenthaltsregel“</strong>.</p>
+      <h2>Führe deine Reiseaufzeichnungen an einem Ort in AtlasDays</h2>
+      <p>Erfasse deine Reisen und verwende einen Tracker, der zu deinen Plänen passt, etwa die Vorlage <strong>Schengen: 90/180-Kurzaufenthaltsregel</strong>.</p>
       <a class="cta-btn" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=eddb242b-917d-422a-93f8-d39e4846ed31"><svg width="15" height="18" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> App laden</a>
     </div>
 
     <h2 id="faq">FAQ</h2>
     <h3>Wie erfasse ich Aufenthaltstage pro Land am einfachsten?</h3>
-    <p>Führe eine Reiseliste mit Ein- und Ausreisedaten und lass die Tage daraus berechnen. AtlasDays erfordert wenig Pflege, weil alle Zeiträume beim Hinzufügen einer Reise neu gezählt werden. Eine Tabelle funktioniert, wenn du für jeden Tag eine Zeile führst und sie nach jeder Reise aktualisierst. Frühere Jahre rekonstruierst du aus Fotos, Fluglisten, Standortverlauf und amtlichen Daten.</p>
+    <p>Führe eine Liste mit den Ein- und Ausreisedaten deiner Reisen. AtlasDays kann einen Tracker aktualisieren, wenn du Reisen hinzufügst. Rekonstruiere frühere Jahre mit Fotos, Flugaufzeichnungen, Standortverlauf und amtlichen Auskünften.</p>
     <h3>Zeigt mir Google Maps, wie viele Tage ich in einem Land war?</h3>
     <p>Nicht direkt. Die Zeitachse zeigt besuchte Orte, sofern sie aktiviert war. Auf dem iPhone kannst du sie in der Maps-App als Datei location-history.json exportieren. Aufenthaltstage pro Land summiert sie nicht. Die Daten liegen inzwischen auf dem Telefon; durch automatisches Löschen kann älterer Verlauf bereits verschwunden sein.</p>
     <h3>Kann ich Schengen 90/180 in einer Tabelle verfolgen?</h3>
-    <p>Ja. Verwende eine Zeile pro Kalendertag, markiere jeden Schengen-Tag mit einer 1 und summiere mit SUMIFS die 180 Tage bis zum Prüftag. Bei einer Zeile pro Reise sind die Ränder des Zeitraums und überlappende Reisen leicht falsch zu berechnen.</p>
+    <p>Ja. Das Beispiel mit 1 Zeile pro Tag zeigt, wie eine Formel einen gleitenden Zeitraum auszählt und vermeidet, dass sich überschneidende Reisen doppelt zählen. Reisedaten und Formeln musst du weiter von Hand pflegen. Vorhandene Reisedaten aus einer Tabelle können als Ausgangspunkt für einen Import in AtlasDays dienen.</p>
 
     <aside class="article-trust">
       <section class="article-trust-item article-source" aria-labelledby="official-source-heading">
         <span class="article-trust-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h7"/></svg></span>
         <div><h2 id="official-source-heading">Offizielle Quellen</h2>
-          <p class="source-line">Die Google-Hilfe zum <a href="https://support.google.com/maps/answer/6258979?hl=en&amp;co=GENIE.Platform%3DiOS" rel="nofollow">Verwalten der Google Maps-Zeitachse auf dem iPhone</a> beschreibt Export, Backup und automatisches Löschen. Laut der Seite zur <a href="https://support.google.com/maps/answer/6258979?hl=en&amp;co=GENIE.Platform%3DDesktop" rel="nofollow">Computerversion</a> ist die Zeitachse in Maps auf dem Computer nicht verfügbar. Apple erläutert „Wichtige Orte“ auf der Seite zu <a href="https://www.apple.com/legal/privacy/data/en/location-services" rel="nofollow">Ortungsdiensten und Datenschutz</a>. Die Formel verwendet SUMIFS wie für <a href="https://support.microsoft.com/en-us/excel/functions/sumifs-function" rel="nofollow">Excel</a> und <a href="https://support.google.com/docs/answer/3238496?hl=en" rel="nofollow">Google Sheets</a> dokumentiert.</p></div>
+          <p class="source-line">Google erklärt, wie du <a href="https://support.google.com/maps/answer/6258979?hl=en&amp;co=GENIE.Platform%3DiOS" rel="nofollow">die Google-Maps-Zeitachse auf dem iPhone verwaltest und exportierst</a> und warum <a href="https://support.google.com/maps/answer/6258979?hl=en&amp;co=GENIE.Platform%3DDesktop" rel="nofollow">die Zeitachse in Maps am Computer nicht verfügbar ist</a>. Apple beschreibt <a href="https://www.apple.com/legal/privacy/data/en/location-services" rel="nofollow">Wichtige Orte &amp; Routen</a>. Siehe die SUMIFS-Dokumentation für <a href="https://support.microsoft.com/en-us/excel/functions/sumifs-function" rel="nofollow">Excel</a> und <a href="https://support.google.com/docs/answer/3238496?hl=en" rel="nofollow">Google Tabellen</a>. Die Europäische Kommission erklärt den <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en" rel="nofollow">gleitenden Schengen-Zeitraum</a> und die <a href="https://home-affairs.ec.europa.eu/document/download/1d79f44d-49ba-4847-951e-129f924b1051_en" rel="nofollow">Einbeziehung von An- und Abreisetagen</a>.</p></div>
       </section>
     </aside>
 

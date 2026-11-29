@@ -63,7 +63,7 @@
     },
     "url": "https://atlasdays.app/ja/learn/us-feie-calculator",
     "datePublished": "2026-11-14",
-    "dateModified": "2026-11-14",
+    "dateModified": "2026-11-29",
     "inLanguage": "ja",
     "image": "https://atlasdays.app/assets/social/site-v1.png"
   }
@@ -243,9 +243,10 @@
     <nav class="toc-side" aria-label="目次">
       <p class="toc-title">目次</p>
       <ul>
+        <li><a href="#section-1">計算例</a></li>
         <li><a href="#calculator">国外で丸1日過ごした日を確認</a></li>
-        <li><a href="#section-2">日数の数え方</a></li>
-        <li><a href="#section-3">よくある質問</a></li>
+        <li><a href="#section-3">日数の数え方</a></li>
+        <li><a href="#section-4">よくある質問</a></li>
       </ul>
     </nav>
     <script>(function(){var a=[].slice.call(document.currentScript.previousElementSibling.querySelectorAll('a'));function on(){var y=innerHeight*0.3,c=0;a.forEach(function(l,i){var e=document.getElementById(l.hash.slice(1));if(e&&e.getBoundingClientRect().top<y)c=i});a.forEach(function(l,i){if(i===c)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current')})}addEventListener('scroll',on,{passive:true});on()})();</script>
@@ -254,12 +255,17 @@
     </nav>
     <img class="title-flag" src="/assets/flags/web/us.webp" alt="米国の国旗" width="56" height="42" />
     <h1>FEIE物理的滞在テスト計算ツール</h1>
-    <p class="subtitle">国外で丸1日過ごした日が330日の要件を満たすか確認できます。対象外の期間を記録し、集計の終了日を選んでください。</p>
+    <p class="subtitle">旅行の日付をもとに、米国の外国勤労所得控除に必要な、国外で過ごした丸330日を確保できるか確認できます。</p>
     <p class="verified">最終確認：2026年11月</p>
 
-    <p><strong>記録のない日は、国外で丸1日過ごした日として数えます。</strong>合計を判断に使う前に、米国、米国領、南極、公海で過ごした期間を漏れなく記録してください。確認するのは日数のみで、外国にある税務上の本拠や控除できる金額は判定しません。</p>
+    <p>米国の外国勤労所得控除（FEIE）を使うと、海外で働く米国市民やその他の米国の税務上の居住者のうち、要件を満たす人は、外国で得た勤労所得の一部を連邦所得税の課税対象から除外できます。適用を受ける方法の1つが物理的滞在テストです。連続する12か月間に、1か国以上の外国で丸330日以上過ごす必要があります。通常、丸1日は深夜0時から翌日の深夜0時までです。対象となる日が連続している必要はありません。</p>
+    <p>対象となる外国勤労所得と、外国にある税務上の本拠も必要です。本拠とは、通常業務を行う場所や主たる業務の場所を指すのが一般的です。この計算ツールは日数の目安を示します。外国に税務上の本拠があるか、もう一つの実質的居住テストを満たすか、いくら控除できるかは判定しません。</p>
+
+    <h2 id="section-1">計算例</h2>
+    <p>2025年7月1日から31日まで米国で過ごしたとします。2026年2月28日までの12か月間のうち、その米国滞在と別の移動日である6月30日と8月1日を除き、すべての日を外国で過ごします。計算ツールは365日から33日を引き、国外で過ごした丸332日と表示します。米国滞在を8月3日まで延ばし、8月4日に戻ると、対象外の日は36日、国外で過ごした丸日数は329日です。この期間では物理的滞在テストの要件に1日足りません。</p>
 
     <h2 id="calculator">国外で丸1日過ごした日を確認</h2>
+    <p><strong>記録のない日は、国外で丸1日過ごした日として数えます。</strong>集計終了日を選び、結果を使う前に、対象外の滞在と移動日をすべて記録してください。</p>
     <div class="daycal" id="embed-feie" data-day-calendar="feie" data-cal-placement="standalone" data-cal-preset="{&quot;settings&quot;:{},&quot;lock&quot;:[],&quot;link&quot;:&quot;us-feie&quot;,&quot;offer&quot;:&quot;tax-us-feie-physical-presence&quot;}">
       <script type="application/json" data-cal-strings>
 {
@@ -366,27 +372,27 @@
       </dialog>
     </div>
 
-    <h2 id="section-2">日数の数え方</h2>
+    <h2 id="section-3">日数の数え方</h2>
     <ul>
       <li><strong>同じ集計を2つの表示で確認。</strong>「対象外の日数」は、365日間なら35日、366日間なら36日の許容日数のうち、使った日数を表示します。「国外での対象日数」は丸330日の達成状況を表示します。「表示」で切り替えられます。</li>
       <li><strong>連続する12か月間。</strong>選択した日で期間が終わります。別の期間を確認するには、その日付を変更してください。</li>
       <li><strong>丸330日。</strong>深夜0時から翌日の深夜0時まで、1日を通して外国にいる日が対象です。複数の外国にまたがっていても構いません。</li>
-      <li><strong>対象外の場所。</strong>記録された米国、プエルトリコ、グアム、北マリアナ諸島、米領ヴァージン諸島、米領サモア、南極、公海での時間は数えません。</li>
-      <li><strong>移動日。</strong>対象外の場所で記録した各滞在の前日と翌日も除外します。同じ日に国をまたいだことが終了日や開始日から分かる場合は、外国での滞在も追加してください。対象外の日が重なっても1回だけ数えます。</li>
+      <li><strong>対象外の場所。</strong>計算ツールは、米国、プエルトリコ、グアム、北マリアナ諸島、米領ヴァージン諸島、米領サモア、南極、公海で過ごしたと記録された日を除外します。</li>
+      <li><strong>移動日。</strong>対象外の場所で記録した各滞在の前日と翌日も除外します。外国滞在の終了日が対象外の最初の日と同じ場合、その前日は追加で除外しません。外国滞在の開始日が対象外の最後の日と同じ場合も、その翌日は追加で除外しません。対象外の日が重なっても1回だけ数えます。</li>
     </ul>
-    <p>移動日の扱いはAtlasDaysアプリと同じです。日付だけではすべての便や乗り継ぎを表せないため、完全な旅行記録と照らし合わせて結果を確認してください。IRSの規則、移動の例、その他の要件は<a href="/ja/learn/us-feie-physical-presence-test">FEIE物理的滞在テストのガイド</a>をご覧ください。</p>
+    <p>概算結果を、旅程と実際の移動時間に照らし合わせて確認してください。例えば、外国間の移動が24時間未満なら、公海を経由しても対象日数を維持できる場合があります。この計算ツールは暦の日付を使い、飛行時間に基づくこの例外は適用しません。IRSの規則、移動の例、その他の要件は<a href="/ja/learn/us-feie-physical-presence-test">FEIE物理的滞在テストのガイド</a>をご覧ください。</p>
 
     <div class="cta-box">
       <span class="cta-logo">
         <img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="AtlasDays logo" width="52" height="52" />
         <img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="AtlasDays logo" width="52" height="52" />
       </span>
-      <h2>AtlasDaysはFEIEの物理的滞在テストを自動で管理します</h2>
-      <p>旅行を一度記録したら、「米国の外国勤労所得控除（FEIE）」トラッカーから始めて、直近12か月の国外での丸日数を確認できます。</p>
+      <h2>国外で過ごした丸日数をAtlasDaysで記録</h2>
+      <p><strong>「米国の外国勤労所得控除（FEIE）」</strong>プリセットから始めると、国外で過ごした丸日数を引き続き記録できます。</p>
       <a class="cta-btn" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-calc&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c"><svg width="15" height="18" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> アプリを入手</a>
     </div>
 
-    <h2 id="section-3">よくある質問</h2>
+    <h2 id="section-4">よくある質問</h2>
     <h3>330日に達すれば控除を受けられますか？</h3>
     <p>日数は要件の1つにすぎません。外国に税務上の本拠があり、対象となる外国勤労所得があることも必要です。この計算ツールは適用資格を判定せず、控除額も計算しません。</p>
     <h3>期間は1月から12月でなければなりませんか？</h3>
@@ -400,7 +406,7 @@
       <section class="article-trust-item article-source" aria-labelledby="official-source-heading">
         <span class="article-trust-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h7"/></svg></span>
         <div><h2 id="official-source-heading">公式情報源</h2>
-          <p class="source-line">IRSの<a href="https://www.irs.gov/individuals/international-taxpayers/foreign-earned-income-exclusion-physical-presence-test" rel="nofollow">物理的滞在テストのページ</a>は、330日のルール、丸1日の定義、移動の例を示しています。<a href="https://www.irs.gov/individuals/international-taxpayers/foreign-earned-income-exclusion-tax-home-in-foreign-country" rel="nofollow">外国にある税務上の本拠のページ</a>は外国を定義し、外国に当たらない米国領を挙げています。<a href="https://www.irs.gov/publications/p54" rel="nofollow">Publication 54</a>は第4章で両方のテストを扱い、控除の申請には<a href="https://www.irs.gov/forms-pubs/about-form-2555" rel="nofollow">Form 2555</a>を使います。法律は<a href="https://www.law.cornell.edu/uscode/text/26/911" rel="nofollow">26 U.S.C. §911(d)(1)</a>で、丸1日と12か月間の規則は<a href="https://www.law.cornell.edu/cfr/text/26/1.911-2" rel="nofollow">米国財務省規則§1.911-2(d)</a>にあります。</p></div>
+          <p class="source-line">米国内国歳入庁（IRS）の<a href="https://www.irs.gov/individuals/international-taxpayers/foreign-earned-income-exclusion-physical-presence-test" rel="nofollow">物理的滞在テスト</a>のページでは、330日ルールと移動時の例外を説明しています。<a href="https://www.irs.gov/individuals/international-taxpayers/foreign-earned-income-exclusion-tax-home-in-foreign-country" rel="nofollow">外国にある税務上の本拠</a>と<a href="https://www.irs.gov/businesses/us-citizens-performing-services-in-foreign-and-international-airspace" rel="nofollow">外国とみなされる場所</a>についても案内があり、別の方法である実質的居住テストは<a href="https://www.irs.gov/publications/p54" rel="nofollow">Publication 54</a>で説明しています。要件を満たす申告者は<a href="https://www.irs.gov/forms-pubs/about-form-2555" rel="nofollow">Form 2555</a>を使います。根拠法令は<a href="https://www.govinfo.gov/link/uscode/26/911" rel="nofollow">26 U.S.C. § 911</a>と<a href="https://www.govinfo.gov/link/cfr/26/1?link-type=pdf&amp;sectionnum=911-2&amp;year=mostrecent" rel="nofollow">26 CFR § 1.911-2</a>です。</p></div>
       </section>
     </aside>
 

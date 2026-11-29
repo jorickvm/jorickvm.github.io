@@ -62,7 +62,7 @@
     },
     "url": "https://atlasdays.app/learn/uk-srt-calculator",
     "datePublished": "2026-11-14",
-    "dateModified": "2026-11-17",
+    "dateModified": "2026-11-29",
     "image": "https://atlasdays.app/assets/social/site-v1.png"
   }
   </script>
@@ -241,6 +241,7 @@
     <nav class="toc-side" aria-label="On this page">
       <p class="toc-title">On this page</p>
       <ul>
+        <li><a href="#how-days-and-ties-work-together">How days and ties work together</a></li>
         <li><a href="#calculator">Check your UK days</a></li>
         <li><a href="#how-the-calculator-counts">How the calculator counts</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -252,13 +253,17 @@
     </nav>
     <img class="title-flag" src="../assets/flags/web/gb.webp" alt="Flag of the United Kingdom" width="56" height="42" />
     <h1>UK Statutory Residence Test Calculator</h1>
-    <p class="subtitle">Count your UK days and check the sufficient ties threshold for a tax year. Answer four questions, then mark your stays, including planned trips.</p>
+    <p class="subtitle">Count your UK days and see how your connections to the UK can affect your tax residence.</p>
     <p class="verified">Last verified: November 2026</p>
 
-    <p>This calculator covers UK midnights, sufficient ties and deemed daytime visits. It does not determine your full tax-residence status: the automatic work and home tests, transit and exceptional-circumstance exclusions, and split-year treatment are not evaluated.</p>
+    <p>If you split your time between the UK and other countries, the Statutory Residence Test (SRT) determines whether you are UK tax resident for a tax year, from 6 April to 5 April. That status affects whether the UK normally taxes your foreign income as well as your UK income.</p>
+
+    <h2 id="how-days-and-ties-work-together">How days and ties work together</h2>
+    <p>Start with the automatic tests. For example, 183 UK days normally makes you UK tax resident, and separate tests cover circumstances such as full-time work overseas or a qualifying UK home. If the automatic tests do not settle your status, the sufficient ties test combines your UK days with qualifying connections, called ties. Family, accommodation, work and recent UK visits can all count. If you were UK tax resident in any of the previous three tax years, the UK can also count as a tie when it is where you spent the most midnights.</p>
+    <p><strong>Worked example.</strong> Suppose you were UK tax resident last year, have exactly two UK ties this year, and meet none of the automatic tests. Your sufficient ties threshold is 91 days. An overnight stay from 1 May to 23 July gives you 83 UK midnights. With the calculator set to stay below the threshold, you can add 7 days before reaching its ceiling of 90. An 8-night trip from 1 to 9 August brings you to 91, enough to meet the sufficient ties test in this example.</p>
 
     <h2 id="calculator">Check your UK days</h2>
-    <p>Choose the tax year and answer each question. Add UK stays from that year and the two previous tax years, plus your stays in other countries so the country tie can be checked.</p>
+    <p>Choose the tax year and whether you want to stay below the threshold or see how close you are to reaching it. Answer the four questions about prior UK residence and your family, accommodation and work ties. Add UK stays from the selected year and the two previous tax years, plus stays in other countries in the selected year to check the country tie.</p>
     <div class="daycal" id="embed-ukSrt" data-day-calendar="ukSrt" data-cal-placement="standalone" data-cal-preset="{&quot;settings&quot;:{},&quot;lock&quot;:[],&quot;link&quot;:&quot;uk-srt&quot;,&quot;offer&quot;:&quot;residence-united-kingdom-srt&quot;}">
       <script type="application/json" data-cal-strings>
 {
@@ -302,9 +307,9 @@
   "prior": "Were you UK tax resident in any of the previous three tax years?",
   "priorCaption": "The three UK tax years immediately before the selected tax year.",
   "family": "Family tie",
-  "familyCaption": "A partner or child under 18 who is UK tax resident. For a child, at least 61 days together in the UK before the 18th birthday in the tax year. Education exceptions apply.",
+  "familyCaption": "A UK tax resident spouse, civil partner, live-in partner or child under 18. Separation and education exceptions apply. For a child, at least 61 days together in person in the UK before the 18th birthday in that tax year.",
   "accommodation": "Accommodation tie",
-  "accommodationCaption": "A UK place to stay for 91 days in a row, used at least one night (16 at a close relative's).",
+  "accommodationCaption": "A UK place available for at least 91 consecutive days in the tax year, used for at least one night (16 at a close relative's). Gaps under 16 days can count toward availability.",
   "work": "Work tie",
   "workCaption": "40 days or more with over 3 hours of work in the UK.",
   "ninety": "90-day tie",
@@ -376,11 +381,11 @@
     <h2 id="how-the-calculator-counts">How the calculator counts</h2>
     <ul>
       <li><strong>UK tax year.</strong> Each year runs from 6 April to 5 April. Arrival nights count; departure days normally do not.</li>
-      <li><strong>Your ties.</strong> Prior UK residence, family, accommodation and work determine which sufficient ties threshold applies. Check the definitions in the questions before answering.</li>
-      <li><strong>History matters.</strong> The 90-day tie comes from your recorded UK midnights in the two previous tax years. For a previous UK resident, the country tie compares UK midnights with each other country in the selected year.</li>
+      <li><strong>Your threshold.</strong> The calculator combines your answers with the ties it derives from your stays. The stay-below setting uses one day less than the threshold. The reach setting uses the threshold itself.</li>
+      <li><strong>History matters.</strong> The calculator checks for more than 90 recorded UK midnights in either of the two previous tax years. For a previous UK resident, it compares UK midnights with midnights in each other country in the selected year.</li>
       <li><strong>Deemed days.</strong> If you were UK resident in any of the previous three tax years and have at least three ties, qualifying visits without a UK midnight count after the first 30. These can include departure days and same-day visits.</li>
     </ul>
-    <p>For the definitions, automatic tests and exceptions, read the <a href="/learn/uk-statutory-residence-test">UK Statutory Residence Test guide</a>.</p>
+    <p>The result is a day-count estimate. The calculator does not evaluate the automatic work and home tests, transit and exceptional-circumstance exclusions, or split-year treatment when you move. For those rules, read the <a href="/learn/uk-statutory-residence-test">UK Statutory Residence Test guide</a>.</p>
 
     <div class="cta-box">
       <span class="cta-logo">
@@ -388,7 +393,7 @@
         <img class="logo-light" src="../assets/brand/logo_light.png?v=20260325a" alt="AtlasDays logo" width="52" height="52" />
       </span>
       <h2>AtlasDays tracks your UK days automatically</h2>
-      <p>Log your trips once. Start the United Kingdom Tax Residency preset to track your UK days against your ties-based limit, privately on your iPhone.</p>
+      <p>Start with the United Kingdom Tax Residency preset to keep tracking your UK days on your iPhone.</p>
       <a class="cta-btn" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-calc&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c">
         <svg width="15" height="18" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
         Get the app
@@ -408,8 +413,8 @@
     <aside class="article-trust">
       <section class="article-trust-item article-source" aria-labelledby="official-source-heading">
         <span class="article-trust-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h7"/></svg></span>
-        <div><h2 id="official-source-heading">Official source</h2>
-          <p class="source-line">HMRC's <a href="https://www.gov.uk/government/publications/rdr3-statutory-residence-test-srt/guidance-note-for-statutory-residence-test-srt-rdr3" rel="nofollow">RDR3 Statutory Residence Test guidance</a> (updated 11 June 2026 with temporary non-residence material). This page explains concepts and is not tax advice: once you are asking whether a home qualifies, whether a tie exists, or whether split year treatment applies, involve a professional adviser.</p></div>
+        <div><h2 id="official-source-heading">Official sources</h2>
+          <p class="source-line">HMRC’s <a href="https://www.gov.uk/government/publications/rdr3-statutory-residence-test-srt/guidance-note-for-statutory-residence-test-srt-rdr3" rel="nofollow">Statutory Residence Test guidance</a> explains the automatic tests, and its <a href="https://www.gov.uk/tax-foreign-income/residence" rel="nofollow">UK residence and tax guide</a> explains why your status matters. For the calculator, see <a href="https://www.gov.uk/hmrc-internal-manuals/residence-and-fig-regime-manual/rfig20520" rel="nofollow">the sufficient ties thresholds</a>, <a href="https://www.gov.uk/hmrc-internal-manuals/residence-and-fig-regime-manual/rfig20720" rel="nofollow">the deeming rule</a>, <a href="https://www.legislation.gov.uk/ukpga/2013/29/schedule/45/part/2?view=extent" rel="nofollow">the statutory tie definitions</a> and <a href="https://www.gov.uk/hmrc-internal-manuals/residence-and-fig-regime-manual/rfig20580" rel="nofollow">the country tie</a>. This is general information. For a residence determination, consult a qualified tax adviser.</p></div>
       </section>
     </aside>
 

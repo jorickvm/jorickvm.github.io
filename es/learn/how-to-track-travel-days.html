@@ -63,7 +63,7 @@
     },
     "url": "https://atlasdays.app/es/learn/how-to-track-travel-days",
     "datePublished": "2026-03-16",
-    "dateModified": "2026-09-27",
+    "dateModified": "2026-11-29",
     "inLanguage": "es",
     "image": "https://atlasdays.app/assets/social/site-v1.png"
   }
@@ -110,7 +110,7 @@
         "name": "¿Cuál es la forma más fácil de contar los días en cada país?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Mantén una sola lista de viajes con fechas de entrada y salida y deja que una herramienta haga el recuento. AtlasDays requiere poco mantenimiento, porque actualiza cada período al añadir viajes. Una hoja funciona si usas una fila por día y la actualizas después de cada viaje. Reconstruye los años anteriores con fotos, vuelos, historial de ubicación y registros oficiales."
+          "text": "Lleva una sola lista de viajes con fechas de entrada y salida. AtlasDays puede actualizar un control al añadir viajes. Reconstruye los años anteriores con fotos, registros de vuelos, historial de ubicaciones y registros oficiales."
         }
       },
       {
@@ -126,7 +126,7 @@
         "name": "¿Puedo controlar la regla Schengen 90/180 en una hoja de cálculo?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sí. Usa una fila por día natural, marca con 1 cada día de presencia en el espacio Schengen y aplica SUMIFS para sumar los 180 días que terminan en la fecha consultada. Con una fila por viaje es fácil equivocarse en los bordes de la ventana o con viajes solapados."
+          "text": "Sí. El ejemplo anterior, con una fila por día, muestra cómo usar una fórmula para contar una ventana móvil sin contar dos veces los viajes solapados. Aun así, debes mantener a mano las fechas y las fórmulas. Las fechas que ya tienes en la hoja pueden servir como punto de partida para una importación en AtlasDays."
         }
       }
     ]
@@ -231,13 +231,14 @@
 
     <h1>Cómo contar los días en cada país: comparación de 6 métodos</h1>
     <p class="subtitle">Comparamos hojas de cálculo, historial de ubicación del móvil, fotos, registros de vuelos, registros oficiales y AtlasDays: qué resuelve cada método, qué huecos deja y cuál puede manejar una ventana móvil de 180 días.</p>
-    <p class="verified">Última comprobación: septiembre de 2026</p>
+    <p class="verified">Última comprobación: noviembre de 2026</p>
 
     <div class="tldr">
-      <p><strong>En resumen:</strong> necesitas una <strong>lista de viajes con fechas</strong>, mantenida mientras viajas, y un cálculo que cuente los días por país y por período. Una hoja de cálculo puede hacerlo si usas <strong>una fila por día</strong>. <strong>AtlasDays</strong> lo hace por ti: añade un viaje, o deja que Detección automática de viajes lo añada, y se actualizan todos los recuentos. El historial de ubicación, las fotos y los registros de vuelos sirven sobre todo para reconstruir el pasado; los registros oficiales son las pruebas más sólidas. Ninguno de estos cuatro métodos proporciona por sí solo un recuento continuo.</p>
+      <p><strong>En resumen.</strong> Si quieres comprobar un límite de visado, evaluar tu residencia fiscal o declarar tu historial de viajes, empieza con una lista de viajes que incluya las fechas de llegada y salida. Aplica después el período de recuento de la regla. Por ejemplo, una ventana móvil de 180 días abarca la fecha que compruebas y los 179 días anteriores. Los viajes más antiguos salen de la ventana a medida que avanza la fecha.</p>
+      <p>El historial de ubicaciones, las fotos, los registros de vuelos y los registros fronterizos ayudan a reconstruir viajes anteriores. Reúne esas fechas en AtlasDays para que los nuevos viajes y las correcciones actualicen el mismo registro.</p>
     </div>
 
-    <a class="app-line" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=eddb242b-917d-422a-93f8-d39e4846ed31"><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">AtlasDays cuenta automáticamente tus días en cada país</span><span class="app-line-cta">Descargar la app</span></a>
+    <a class="app-line" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=eddb242b-917d-422a-93f8-d39e4846ed31"><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">Lleva un solo registro de viajes en AtlasDays</span><span class="app-line-cta">Descargar la app</span></a>
 
     <details class="toc">
       <summary>En esta página</summary>
@@ -288,7 +289,7 @@
         <h3>Historial de vuelos</h3>
         <dl>
           <div><dt>Esfuerzo</dt><dd>Bajo</dd></div>
-          <div><dt>Precisión</dt><dd>Exacta para los vuelos registrados</dd></div>
+          <div><dt>Precisión</dt><dd>Útil para los vuelos que realmente tomaste</dd></div>
           <div><dt>Principales huecos</dt><dd>Cruces terrestres, escalas y vuelos nunca registrados</dd></div>
           <div><dt>Ventanas móviles</dt><dd>No</dd></div>
         </dl>
@@ -297,8 +298,8 @@
         <h3>Registros oficiales</h3>
         <dl>
           <div><dt>Esfuerzo</dt><dd>Medio a alto</dd></div>
-          <div><dt>Precisión</dt><dd>La prueba más sólida para ese país</dd></div>
-          <div><dt>Principales huecos</dt><dd>Un país por solicitud y sin datos de viajes previstos</dd></div>
+          <div><dt>Precisión</dt><dd>Prueba directa de los cruces registrados</dd></div>
+          <div><dt>Principales huecos</dt><dd>Puede omitir cruces y no muestra los viajes previstos</dd></div>
           <div><dt>Ventanas móviles</dt><dd>No</dd></div>
         </dl>
       </section>
@@ -306,53 +307,53 @@
         <h3>AtlasDays</h3>
         <dl>
           <div><dt>Esfuerzo</dt><dd>Bajo a medio</dd></div>
-          <div><dt>Precisión</dt><dd>Depende de los viajes que confirmes</dd></div>
-          <div><dt>Principales huecos</dt><dd>Los viajes detectados e importados siguen necesitando revisión</dd></div>
+          <div><dt>Precisión</dt><dd>Depende de las fechas que registres</dd></div>
+          <div><dt>Principales huecos</dt><dd>Comprueba los viajes detectados y revisa las importaciones</dd></div>
           <div><dt>Ventanas móviles</dt><dd>Sí, integrado</dd></div>
         </dl>
       </section>
     </div>
-    <p>Estos métodos se complementan. Lo habitual es reconstruir el pasado a partir del historial de ubicación, fotos, vuelos y registros, y mantener desde hoy una sola lista actualizada.</p>
+    <p>Usa las pruebas disponibles para reconstruir los viajes anteriores y luego mantén un solo historial de viajes en la app. Si ya guardas las fechas en una hoja de cálculo, úsalas para preparar una <a href="/es/help/csv-import">importación inicial de CSV en AtlasDays</a>. Revisa la importación antes de guardarla.</p>
 
     <h2 id="1-una-hoja-de-c-lculo">1. Una hoja de cálculo</h2>
-    <p>Una hoja de cálculo es gratuita, transparente y queda bajo tu control. Su debilidad no es la aritmética, sino el mantenimiento: debes introducir cada viaje a mano, y un viaje omitido o una fecha equivocada altera todos los totales sin avisarte.</p>
-    <p>La estructura determina si puede calcular una ventana móvil. Con una fila por viaje, hay que recortar cada estancia a los bordes de la ventana, y dos filas solapadas cuentan los mismos días dos veces. Con <strong>una fila por cada día natural</strong>, la ventana se reduce a filtrar fechas:</p>
+    <p>En una hoja de cálculo puedes ver los datos y la fórmula de cada total. Debes mantener las fechas al día. Un viaje omitido o una fecha incorrecta afectan a todos los totales que los usen.</p>
+    <p>El diseño determina si la hoja admite un período móvil. Con una fila por viaje, hay que recortar las estancias en los bordes del período. Si sumas viajes solapados sin más, puedes contar dos veces el mismo día. Con <strong>una fila por día natural</strong>, solo necesitas filtrar por fechas.</p>
     <ol class="steps">
       <li>Escribe en la columna A todas las fechas que necesites, una por fila y sin huecos.</li>
-      <li>Asigna una columna a cada lugar que controles, por ejemplo B al espacio Schengen, y escribe 1 cada día en que estuviste allí durante cualquier fracción del día. Un día de viaje lleva un 1 en ambos lugares.</li>
-      <li>Escribe la fecha que quieres comprobar en E1. En otra celda introduce <code>=SUMIFS(B:B, A:A, "&gt;="&amp;(E1-179), A:A, "&lt;="&amp;E1)</code>. Suma los días Schengen en los 180 días que terminan en E1, incluido el propio E1. La misma fórmula funciona en Excel y Google Sheets.</li>
+      <li>Asigna una columna a cada lugar, por ejemplo B al espacio Schengen, y escribe 1 por cada día que hayas pasado allí total o parcialmente. Si la regla cuenta un día en dos lugares, marca las dos columnas. Un desplazamiento dentro de Schengen solo recibe una marca en la columna de Schengen.</li>
+      <li>Pon en E1 la fecha que quieres comprobar. En otra celda, introduce <code>=SUMIFS(B:B, A:A, "&gt;="&amp;(E1-179), A:A, "&lt;="&amp;E1)</code>. La fórmula suma los días en Schengen de los 180 días que terminan en E1, incluida la fecha de E1. El ejemplo usa la sintaxis en inglés de Excel y Google Sheets. La configuración de idioma o región de tu hoja de cálculo puede usar otros nombres o separadores.</li>
     </ol>
     <div class="example">
-      <p><strong>Comprobación del 30 de junio de 2026.</strong> La ventana de 180 días va del 2 de enero al 30 de junio de 2026. Estuviste en el espacio Schengen del 1 de diciembre de 2025 al 5 de enero de 2026, del 10 al 31 de marzo y del 15 de mayo al 30 de junio. Solo del 2 al 5 de enero del primer viaje cae dentro: 4 días. Marzo suma 22 y de mayo a junio, 47. La fórmula devuelve <strong>73 días</strong>. Sumar los tres viajes completos daría 105, lo que sugeriría erróneamente que ya superaste 90.</p>
+      <p><strong>Ejemplo: comprobación del 30 de junio de 2026.</strong> Supón que todas las estancias fechadas son estancias cortas ordinarias en Schengen. La ventana de 180 días va del 2 de enero al 30 de junio de 2026. Estuviste en el espacio Schengen del 1 de diciembre de 2025 al 5 de enero de 2026, del 10 al 31 de marzo y del 15 de mayo al 30 de junio. Solo entran los días del 2 al 5 de enero del primer viaje: 4 días. Marzo añade 22 días y de mayo a junio se suman 47. La fórmula devuelve <strong>73 días</strong>. Sumar los tres viajes completos da 105 y sugeriría por error que ya superaste los 90.</p>
     </div>
     <p>Este método cuenta todos los días marcados, incluidos los de llegada y salida. No todas las normas hacen lo mismo: consulta <a href="/es/learn/what-counts-as-a-day-for-visa-purposes">qué se considera un día</a> en la que estés siguiendo. <a href="/es/learn/schengen-rolling-window-walkthrough">El recorrido de la ventana móvil Schengen</a> muestra cómo avanza día a día.</p>
 
     <h2 id="2-historial-de-ubicaci-n-del-m-vil">2. Historial de ubicación del móvil</h2>
     <p>Si lo tenías activado, puede mostrar dónde estabas en fechas que ya no recuerdas. Sirve mejor como fuente para reconstruir el pasado que como recuento.</p>
     <ul>
-      <li><strong>Cronología de Google Maps</strong> ahora guarda los datos en tu dispositivo. Según las páginas de ayuda de Google en septiembre de 2026, Cronología no está disponible en Maps desde un ordenador. En un iPhone puedes exportarla desde los ajustes de la app Maps como un archivo llamado <code>location-history.json</code> y activar una copia de seguridad cifrada. La eliminación automática puede configurarse a los 3, 18 o 36 meses, así que quizá ya se haya borrado el historial antiguo. La exportación contiene visitas y rutas sin procesar: aún debes convertirlas tú en días por país.</li>
-      <li><strong>Lugares importantes del iPhone</strong> es lo que Apple describe como un registro de sitios donde has estado recientemente, usado para personalizar funciones como los recuerdos de Fotos. No es un historial de viajes del que puedas obtener un recuento y no se remonta a varios años.</li>
+      <li><strong>Cronología de Google Maps</strong> guarda ahora los datos en tu dispositivo. Está disponible en la app móvil. En el iPhone puedes exportarla desde los ajustes de Maps en un archivo llamado <code>location-history.json</code> y activar una copia de seguridad cifrada. El borrado automático se puede fijar en 3, 18 o 36 meses, así que es posible que ya no queden registros antiguos. La exportación contiene visitas y rutas. Impórtala en AtlasDays para revisar sugerencias de viajes o úsala como referencia para rellenar huecos a mano.</li>
+      <li><strong>Lugares y rutas importantes del iPhone</strong> registra los lugares y rutas significativos para ti y ayuda a personalizar funciones como los Recuerdos de Fotos. Úsalo como pista de una visita reciente y confirma las fechas con otros registros.</li>
     </ul>
 
     <h2 id="3-fotos">3. Fotos</h2>
     <p>Las fotos tomadas con la ubicación activada contienen fecha, hora y coordenadas, lo que hace de la fototeca un diario inesperadamente útil. Sus huecos son los días sin fotos, las fotos sin datos de ubicación y el instante exacto del cruce de frontera, que una foto rara vez muestra. AtlasDays puede analizar la fototeca en el dispositivo, agrupar ubicaciones en viajes sugeridos y no guarda nada hasta que los revisas. Consulta <a href="/es/help/photo-import">el Centro de ayuda: importar desde Fotos</a>.</p>
 
     <h2 id="4-historial-de-vuelos">4. Historial de vuelos</h2>
-    <p>El registro de una app o una aerolínea es una lista fechada de cruces de frontera por aire, casi un esqueleto de tus desplazamientos. No muestra trenes, coches ni ferris, y una conexión no equivale a una estancia. <a href="/es/learn/flighty-flight-history-day-count">Cómo convertir el historial de vuelos de Flighty en un recuento de días</a> explica el método y cómo tratar las escalas.</p>
+    <p>Un registro de vuelos o recibo de la aerolínea puede ayudarte a encontrar las fechas de salida y llegada. Comprueba que tomaste el vuelo, añade los cruces por tierra o en ferri y comprueba si permaneciste en la zona de tránsito durante una conexión. El artículo <a href="/es/learn/flighty-flight-history-day-count">Cómo contar días a partir de tu historial de vuelos en Flighty</a> explica el método y cómo tratar las escalas.</p>
 
     <h2 id="5-registros-oficiales">5. Registros oficiales</h2>
-    <p>Algunos gobiernos te dejan consultar o solicitar tus propios registros de entradas y salidas. Para el país que los conserva son la prueba más sólida y la referencia adecuada para comprobar una fecha discutida. Pero se obtienen país por país y solo miran al pasado: no te dirán si el viaje del mes próximo cabe dentro de un límite. <a href="/es/learn/get-official-entry-exit-records">Cómo obtener tus registros oficiales de entradas y salidas</a> indica dónde solicitarlos.</p>
+    <p>Algunos gobiernos te permiten solicitar o consultar tus propios registros de entrada y salida. Usa el registro de la frontera correspondiente para comprobar una fecha en disputa o aportar pruebas si te las piden. Compáralo con billetes y otros documentos si falta un cruce. <a href="/es/learn/get-official-entry-exit-records">Cómo obtener tus registros oficiales de entrada y salida</a> indica dónde pedirlos.</p>
 
     <h2 id="6-atlasdays">6. AtlasDays</h2>
     <p>AtlasDays conserva la lista de viajes y calcula las ventanas por ti, tanto para viajes realizados como previstos. Cuenta períodos móviles y años naturales, separa las fechas inciertas de las exactas, muestra los viajes importados antes de guardarlos y exporta tu historial cuando una solicitud lo pide. Así funciona cada paso:</p>
     <ul>
-      <li><strong>Introducir viajes.</strong> Puedes añadirlos a mano, importarlos desde Fotos, un CSV o Flighty, o activar Detección automática de viajes, que añade uno cuando tu iPhone detecta que has cruzado a otro país. Un viaje detectado puede deshacerse, editarse o eliminarse. Las importaciones no guardan nada hasta que las apruebas.</li>
-      <li><strong>Calidad de las fechas.</strong> Un viaje puede tener fechas exactas o guardarse como Solo año si conoces el año pero no las fechas. Los viajes Solo año marcan un país como visitado, pero nunca se incluyen en un recuento de días ni en un control.</li>
-      <li><strong>Tránsito.</strong> Una conexión sin paso por control fronterizo se guarda con el motivo Tránsito. Permanece en tu historial, pero suma cero días y no marca el país como visitado.</li>
+      <li><strong>Añadir viajes.</strong> Puedes añadir viajes a mano, importarlos desde Fotos, Cronología de Google, un archivo CSV o Flighty, o activar Detección automática de viajes. Esta función añade un viaje cuando tu iPhone detecta que has entrado en otro país. Puedes deshacer, editar o eliminar un viaje detectado. Las importaciones no guardan nada hasta que las apruebas.</li>
+      <li><strong>Precisión de las fechas.</strong> Si solo sabes el año, guarda el viaje como Solo año. Puede marcar el país como visitado. Usa fechas exactas para los viajes que deban contar en un recuento o control.</li>
+      <li><strong>Tránsito.</strong> Registra una conexión dentro de la zona de tránsito como Tránsito. Se conserva en el historial y no entra en el total de países visitados. Algunos controles, entre ellos el Statutory Residence Test del Reino Unido y el Substantial Presence Test de EE. UU., pueden contar registros de tránsito. Comprueba la regla concreta antes de fiarte del total.</li>
       <li><strong>Errores.</strong> Los viajes solapados se señalan y pueden resolverse desde el propio viaje. Antes de guardar, las importaciones marcan duplicados y solapamientos; si una salió mal, Gestionar importaciones en Ajustes permite eliminarla entera de una vez.</li>
-      <li><strong>Recuento.</strong> Los controles recalculan desde la lista de viajes. Al corregir una fecha se actualizan todos los totales que dependen de ella. Un control es gratis; para más se necesita AtlasDays Pro.</li>
-      <li><strong>Exportación.</strong> Una hoja de cálculo o un PDF del Informe de presencia por país, con AtlasDays Pro.</li>
-      <li><strong>Privacidad.</strong> No necesitas cuenta. Los viajes permanecen en tu dispositivo salvo que actives Sincronización con iCloud, que los conserva en tu propia cuenta de iCloud.</li>
+      <li><strong>Recuento.</strong> Los controles recalculan a partir de la lista de viajes. Corregir una fecha actualiza todos los totales que dependen de ella.</li>
+      <li><strong>Exportación.</strong> Exporta una hoja de cálculo o un Informe de presencia por país en PDF para tus archivos o para una solicitud.</li>
+      <li><strong>Privacidad.</strong> AtlasDays no requiere una cuenta de AtlasDays. Con Sincronización con iCloud activada, los viajes se sincronizan mediante tu cuenta privada de iCloud.</li>
     </ul>
 
     <h2 id="qu-hace-fiable-cualquier-m-todo">Qué hace fiable cualquier método</h2>
@@ -371,24 +372,24 @@
         <img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="Logo de AtlasDays" width="52" height="52" />
         <img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="Logo de AtlasDays" width="52" height="52" />
       </span>
-      <h2>AtlasDays cuenta automáticamente tus días en cada país</h2>
-      <p>Añade viajes a mano, impórtalos desde Fotos o Flighty, o deja que Detección automática de viajes los añada al cruzar fronteras. AtlasDays conserva un único registro fechado, de forma privada en tu iPhone, y lo compara con límites como <strong>«Schengen: regla de estancia corta 90/180»</strong>.</p>
+      <h2>Lleva un solo registro de viajes en AtlasDays</h2>
+      <p>Registra tus viajes y usa un control que encaje con tus planes, como la plantilla <strong>Schengen: regla de estancia corta 90/180</strong>.</p>
       <a class="cta-btn" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=eddb242b-917d-422a-93f8-d39e4846ed31"><svg width="15" height="18" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> Descargar la app</a>
     </div>
 
     <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
     <h3>¿Cuál es la forma más fácil de contar los días en cada país?</h3>
-    <p>Mantén una sola lista de viajes con fechas de entrada y salida y deja que una herramienta haga el recuento. AtlasDays requiere poco mantenimiento, porque actualiza cada período al añadir viajes. Una hoja funciona si usas una fila por día y la actualizas después de cada viaje. Reconstruye los años anteriores con fotos, vuelos, historial de ubicación y registros oficiales.</p>
+    <p>Lleva una sola lista de viajes con fechas de entrada y salida. AtlasDays puede actualizar un control al añadir viajes. Reconstruye los años anteriores con fotos, registros de vuelos, historial de ubicaciones y registros oficiales.</p>
     <h3>¿Puede la Cronología de Google Maps decirme cuántos días pasé en un país?</h3>
     <p>No directamente. Muestra los lugares que visitaste si estaba activada y, en un iPhone, puedes exportarla desde la app Maps como archivo location-history.json, pero no suma días por país. Los datos ahora viven en tu móvil y la eliminación automática puede haber borrado el historial anterior.</p>
     <h3>¿Puedo controlar la regla Schengen 90/180 en una hoja de cálculo?</h3>
-    <p>Sí. Usa una fila por día natural, marca con 1 cada día de presencia en el espacio Schengen y aplica SUMIFS para sumar los 180 días que terminan en la fecha consultada. Con una fila por viaje es fácil equivocarse en los bordes de la ventana o con viajes solapados.</p>
+    <p>Sí. El ejemplo anterior, con una fila por día, muestra cómo usar una fórmula para contar una ventana móvil sin contar dos veces los viajes solapados. Aun así, debes mantener a mano las fechas y las fórmulas. Las fechas que ya tienes en la hoja pueden servir como punto de partida para una importación en AtlasDays.</p>
 
     <aside class="article-trust">
       <section class="article-trust-item article-source" aria-labelledby="official-source-heading">
         <span class="article-trust-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h7"/></svg></span>
         <div><h2 id="official-source-heading">Fuentes oficiales</h2>
-          <p class="source-line">La ayuda de Google para <a href="https://support.google.com/maps/answer/6258979?hl=en&amp;co=GENIE.Platform%3DiOS" rel="nofollow">gestionar Cronología de Google Maps en iPhone</a> explica la exportación, la copia de seguridad y la eliminación automática; su <a href="https://support.google.com/maps/answer/6258979?hl=en&amp;co=GENIE.Platform%3DDesktop" rel="nofollow">ayuda para ordenador</a> indica que Cronología no está disponible en Maps desde un ordenador. Apple describe Lugares importantes en su <a href="https://www.apple.com/legal/privacy/data/en/location-services" rel="nofollow">página sobre Localización y privacidad</a>. La fórmula de la ventana utiliza SUMIFS según la documentación de <a href="https://support.microsoft.com/en-us/excel/functions/sumifs-function" rel="nofollow">Excel</a> y <a href="https://support.google.com/docs/answer/3238496?hl=en" rel="nofollow">Google Sheets</a>.</p></div>
+          <p class="source-line">Google explica cómo <a href="https://support.google.com/maps/answer/6258979?hl=en&amp;co=GENIE.Platform%3DiOS" rel="nofollow">gestionar y exportar la Cronología de Google Maps en el iPhone</a> y por qué <a href="https://support.google.com/maps/answer/6258979?hl=en&amp;co=GENIE.Platform%3DDesktop" rel="nofollow">la Cronología no está disponible en Maps en un ordenador</a>. Apple describe <a href="https://www.apple.com/legal/privacy/data/en/location-services" rel="nofollow">Lugares y rutas importantes</a>. Consulta la documentación de SUMIFS para <a href="https://support.microsoft.com/en-us/excel/functions/sumifs-function" rel="nofollow">Excel</a> y <a href="https://support.google.com/docs/answer/3238496?hl=en" rel="nofollow">Google Sheets</a>. La Comisión Europea explica <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en" rel="nofollow">la ventana móvil de Schengen</a> y <a href="https://home-affairs.ec.europa.eu/document/download/1d79f44d-49ba-4847-951e-129f924b1051_en" rel="nofollow">cómo se incluyen las fechas de llegada y salida</a>.</p></div>
       </section>
     </aside>
 

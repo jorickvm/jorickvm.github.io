@@ -1,7 +1,8 @@
 <nav class="breadcrumb"><a href="/pl/">AtlasDays</a> / <a href="/pl/learn/">Przepisy dla podróżnych</a> / <a href="/pl/learn/calculators">Kalkulatory</a></nav>
 <h1>Odwiedzone kraje: mapa i licznik</h1>
-<p class="subtitle">Zaznacz odwiedzone kraje i sprawdź swój wynik na 195 możliwych, na mapie, którą można przybliżać. Potem śledź je dalej w AtlasDays albo pobierz listę jako plik CSV.</p>
+<p class="subtitle">Zaznacz odwiedzone miejsca na mapie świata z możliwością przybliżania. Policz kraje lub uwzględnij także terytoria i zapisz listę, jeśli chcesz ją zachować.</p>
 <p class="verified">Ostatnio sprawdzono: listopad 2026</p>
+<p>Użyj mapy, aby stworzyć własną listę odwiedzonych miejsc. Zaznacz każde miejsce raz. Domyślna lista obejmuje 195 krajów. Przełącz na <strong>Wszystkie miejsca</strong>, aby wliczyć terytoria i inne miejsca. Możesz kontynuować w AtlasDays lub pobrać plik CSV z zaznaczonymi miejscami.</p>
 <section class="country-checklist" data-country-checklist aria-labelledby="country-checklist-title">
 <h2 id="country-checklist-title">Zaznacz odwiedzone miejsca</h2>
 <div class="cal-box" data-country-picker hidden>
@@ -23,10 +24,10 @@
 <!-- COUNTRY_CHECKLIST -->
 </div>
 <p class="cal-empty" data-country-empty hidden>Brak pasującego kraju</p>
-<div class="country-checklist-result" data-country-result hidden><h3>Zachowaj podróże, które składają się na twój wynik.</h3><p>AtlasDays uzupełnia liczbę krajów o daty, mapę odwiedzonych miejsc i propozycje podróży ze zdjęć.</p></div>
+<div class="country-checklist-result" data-country-result hidden><h3>Zachowaj swoją mapę odwiedzonych miejsc</h3><p>Zaimportuj wybrane miejsca do AtlasDays jako wizyty bez dat.</p></div>
 <button type="button" class="cal-import country-checklist-track" hidden data-country-track>Śledź w AtlasDays</button>
 </div>
-<div class="cta-box country-checklist-cta"><span class="cta-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="Logo AtlasDays" width="52" height="52" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="Logo AtlasDays" width="52" height="52" /></span><p>Liczba wszystkich krajów to jedno. Twoja historia podróży to drugie. AtlasDays może odnaleźć dawne podróże na zdjęciach i pokazać odwiedzone kraje na prywatnej mapie świata.</p><a class="cta-btn" href="https://apps.apple.com/app/atlasdays-track-country-days/id6760133544"><svg width="15" height="18" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>{{t:cta.get_app}}</a></div>
+<div class="cta-box country-checklist-cta"><span class="cta-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="Logo AtlasDays" width="52" height="52" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="Logo AtlasDays" width="52" height="52" /></span><p>Zachowaj mapę odwiedzonych miejsc w AtlasDays i dodaj daty podróży, które chcesz zapamiętać.</p><a class="cta-btn" href="https://apps.apple.com/app/atlasdays-track-country-days/id6760133544"><svg width="15" height="18" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>{{t:cta.get_app}}</a></div>
 <dialog class="cal-dialog cal-dialog-steps" data-country-dialog aria-labelledby="countries-import-title">
 <div class="cal-dialog-head">
 <img class="cal-dialog-icon" src="/assets/brand/app-icon-qr.webp" alt="" width="44" height="44" />
@@ -42,7 +43,7 @@
 <ol class="cal-steps" data-cal-on="phone">
 <li>
 <strong>Otwórz swoje kraje w aplikacji</strong>
-<span>Sprawdź je, a potem stuknij „Importuj”. Wcześniej nic nie zostanie zapisane.</span>
+<span>Sprawdź miejsca i stuknij „Importuj”, aby zapisać je jako wizyty bez dat.</span>
 <a class="cal-dialog-primary" data-cal-open href="https://go.atlasdays.app/import/">Otwórz w AtlasDays</a>
 </li>
 <li data-cal-store>
@@ -58,13 +59,14 @@
 </dialog>
 </section>
 <h2>Co liczy się tu jako kraj</h2>
-<p>Wynik opiera się na najczęstszej odpowiedzi: 195 krajów, czyli 193 państwa członkowskie Organizacji Narodów Zjednoczonych oraz Stolica Apostolska i Państwo Palestyna. Przełącz wynik na „Wszystkie miejsca”, aby liczyć na 250 możliwych: 195 krajów oraz terytoria takie jak Grenlandia, Portoryko, Hongkong i Antarktyda, a także Kosowo i Tajwan. Artykuł <a href="/pl/learn/how-many-countries-in-the-world">Ile jest krajów na świecie</a> porównuje to z listami olimpijską, FIFA i Travelers' Century Club.</p>
+<p>Widok 195 krajów obejmuje 193 państwa członkowskie Organizacji Narodów Zjednoczonych i dwa państwa o statusie obserwatora bez członkostwa: Stolicę Apostolską i Państwo Palestyna. Widok „Wszystkie miejsca” zawiera 250 pozycji, w tym Grenlandię, Portoryko, Hongkong, Antarktydę, Kosowo i Tajwan. Artykuł <a href="/pl/learn/how-many-countries-in-the-world">Ile jest krajów na świecie?</a> porównuje tę listę z listami olimpijską, FIFA i Travelers’ Century Club.</p>
+<p><strong>Przykład.</strong> Zaznacz Danię i Grenlandię. W widoku „Wszystkie miejsca” zobaczysz wynik 2. Po powrocie do widoku 195 krajów wynik wyniesie 1, bo Grenlandii nie ma na tej liście. Mapa zachowa obie zaznaczone pozycje.</p>
 <h2>Co liczy się jako wizyta</h2>
-<p>To twoja decyzja, a podróżni się w tym nie zgadzają. Większość osób zalicza kraj po przejściu kontroli granicznej i spędzeniu w nim czasu. Niektórzy zaliczają każdy skrawek ziemi, na którym stanęli, łącznie z lotniskami. Wybierz jeden standard i stosuj go do każdego kraju. Typowe zasady omawia artykuł <a href="/pl/learn/does-a-layover-count-as-visiting-a-country">Czy przesiadka liczy się jako wizyta w kraju</a>.</p>
+<p>Wybierz kryterium, które chcesz stosować we wszystkich podróżach. Możesz na przykład liczyć postój po przejściu kontroli granicznej i spędzeniu czasu poza lotniskiem albo przyjąć szerszą definicję, która uwzględnia przesiadki. Typowe kryteria omawia artykuł <a href="/pl/learn/does-a-layover-count-as-visiting-a-country">Czy przesiadka liczy się jako wizyta w kraju?</a>.</p>
 <h2>Od liczby krajów do historii podróży</h2>
-<p>Lista krajów mówi, dokąd prowadziły twoje podróże. Nie mówi, kiedy ani na jak długo. W AtlasDays te same kraje stają się podróżami z datami, mapą i globusem 3D, statystykami z każdego roku oraz liczbą dni dla limitów wizowych i rezydencji. Możesz wysłać swój wybór do aplikacji z tej strony albo pozwolić jej znaleźć dawne podróże <a href="/pl/learn/travel-history-from-iphone-photos">w zdjęciach z iPhone’a</a>.</p>
+<p>Wybierz <strong>Śledź w AtlasDays</strong>, aby przenieść zaznaczone kraje i terytoria. Aplikacja może dodać je do twojej mapy odwiedzonych miejsc po sprawdzeniu importu. Wpisy nie mają dat, więc nie wliczają się do dni na potrzeby wiz ani podatków. Dodaj daty, jeśli je znasz, lub przejrzyj propozycje dawnych podróży na podstawie miejsc znalezionych <a href="/pl/learn/travel-history-from-iphone-photos">na zdjęciach z iPhone’a</a>.</p>
 <h2>Najczęstsze pytania</h2>
-<h3>Ile jest krajów?</h3><p>195 według najczęstszego sposobu liczenia: 193 państwa członkowskie ONZ i 2 państwa obserwatorzy. Inne listy mają od 193 do ponad 300 pozycji, bo liczą terytoria, federacje sportowe albo regiony.</p>
-<h3>Czy mój wybór jest gdzieś zapisywany lub wysyłany?</h3><p>Nie. Zostaje na tej stronie i znika po jej zamknięciu. Jeśli zdecydujesz się kontynuować w AtlasDays, kraje trafiają w otwieranym linku prosto do aplikacji na twoim urządzeniu.</p>
+<h3>Ile jest krajów?</h3><p>Mapa liczy 195 państw członkowskich ONZ i państw o statusie obserwatora bez członkostwa. Widok „Wszystkie miejsca” obejmuje tę samą listę oraz 55 terytoriów i innych pozycji.</p>
+<h3>Czy mój wybór jest gdzieś zapisywany lub wysyłany?</h3><p>Strona przechowuje wybór w pamięci, gdy z niej korzystasz, i nie zapisuje go na później. Link importu do AtlasDays lub pobrany plik CSV zawiera wybrane miejsca. Statystyki użytkowania nie obejmują tych wyborów.</p>
 <h3>Czy mogę zaznaczyć terytoria, takie jak Hongkong czy Grenlandia?</h3><p>Tak. Wybierz miejsce na mapie albo przełącz wynik z 195 na „Wszystkie miejsca”, aby znaleźć je na liście. Terytoria wliczają się do opcji „Wszystkie miejsca”, a nie do 195.</p>
-<h3>Jak zachować swoją mapę?</h3><p>Zaznacz kraje i wybierz Śledź w AtlasDays. Aplikacja przechowuje mapę odwiedzonych krajów na twoim telefonie iPhone lub iPadzie i uzupełnia ją w miarę twoich podróży.</p>
+<h3>Jak zachować swoją mapę?</h3><p>Zaznacz miejsca i wybierz „Śledź w AtlasDays”. Sprawdź wybór i zaimportuj go na iPhonie lub iPadzie albo pobierz plik CSV, aby zachować kopię listy.</p>

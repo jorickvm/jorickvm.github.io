@@ -92,7 +92,7 @@
       goal: "Goal",
       goalStay: "Stay below",
       goalReach: "Reach target",
-      captionStay: "Stay a nonresident for US tax.",
+      captionStay: "Track the substantial presence day thresholds.",
       captionReach: "Meet the test.",
       year: "Year",
       tripDays: { one: "{n} day", other: "{n} days" },

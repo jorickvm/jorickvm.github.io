@@ -4,10 +4,11 @@
 
     <h1>How to Track Days in Each Country: 6 Methods Compared</h1>
     <p class="subtitle">Spreadsheets, phone location history, photos, flight logs, official records, and AtlasDays compared: what each one gets right, where it leaves gaps, and which ones can handle a rolling 180-day window.</p>
-    <p class="verified">Last verified: September 2026</p>
+    <p class="verified">Last verified: November 2026</p>
 
     <div class="tldr">
-      <p><strong>In short:</strong> the method that holds up is a <strong>list of dated trips</strong>, kept as you travel, with a calculation that counts the days per country and per window. A spreadsheet can do that if you keep <strong>one row per day</strong>. <strong>AtlasDays</strong> does it for you: add a trip, or let Auto-Detect add it, and every count updates. Location history, photos, and flight logs are best for rebuilding the past, and official records are the strongest evidence, but none of those four gives you a running count on its own.</p>
+      <p><strong>In short.</strong> If you need to check a visa limit, assess tax residence or report your travel history, start with a list of trips and their arrival and departure dates. Then apply the rule’s counting period. For example, a rolling 180-day window covers the date you are checking and the 179 dates before it, so older trips drop out as the date moves forward.</p>
+      <p>Location history, photos, flight logs and border records can help reconstruct older trips. Keep those dates together in AtlasDays so new trips and corrections update the same record.</p>
     </div>
 
     <h2>The six methods side by side</h2>
@@ -43,7 +44,7 @@
         <h3>Flight history</h3>
         <dl>
           <div><dt>Effort</dt><dd>Low</dd></div>
-          <div><dt>Accuracy</dt><dd>Exact for flights</dd></div>
+          <div><dt>Accuracy</dt><dd>Useful for flights you actually took</dd></div>
           <div><dt>Main gaps</dt><dd>Ground crossings, layovers, flights never logged</dd></div>
           <div><dt>Rolling windows</dt><dd>No</dd></div>
         </dl>
@@ -52,8 +53,8 @@
         <h3>Official records</h3>
         <dl>
           <div><dt>Effort</dt><dd>Medium to high</dd></div>
-          <div><dt>Accuracy</dt><dd>Strongest evidence for that country</dd></div>
-          <div><dt>Main gaps</dt><dd>One country per request, no view of planned trips</dd></div>
+          <div><dt>Accuracy</dt><dd>Direct evidence of recorded crossings</dd></div>
+          <div><dt>Main gaps</dt><dd>May omit crossings; no view of planned trips</dd></div>
           <div><dt>Rolling windows</dt><dd>No</dd></div>
         </dl>
       </section>
@@ -61,53 +62,53 @@
         <h3>AtlasDays</h3>
         <dl>
           <div><dt>Effort</dt><dd>Low to medium</dd></div>
-          <div><dt>Accuracy</dt><dd>As good as the trips you confirm</dd></div>
-          <div><dt>Main gaps</dt><dd>Detected and imported trips still need review</dd></div>
+          <div><dt>Accuracy</dt><dd>Depends on your recorded dates</dd></div>
+          <div><dt>Main gaps</dt><dd>Check detected trips and review imports</dd></div>
           <div><dt>Rolling windows</dt><dd>Yes, built in</dd></div>
         </dl>
       </section>
     </div>
-    <p>The methods are not rivals. The usual pattern is to rebuild the past from location history, photos, flights, and records, then keep one running list from today on.</p>
+    <p>Use the available evidence to rebuild older trips, then maintain one travel history in the app. If you already keep dates in a spreadsheet, use them to prepare an <a href="/help/csv-import">initial CSV import into AtlasDays</a>. Review the import before saving it.</p>
 
     <h2>1. A spreadsheet</h2>
-    <p>A spreadsheet is free, transparent, and fully under your control. Its weakness is not arithmetic, it is upkeep: every trip has to be entered by hand, and a missed trip or wrong date changes every total built on it without any warning.</p>
-    <p>The layout decides whether it can handle a rolling window. With one row per trip, every total has to clip trips at the window's edges, and two rows that overlap count the same days twice. With <strong>one row per calendar day</strong>, a window is just a date filter:</p>
+    <p>A spreadsheet lets you see the data and formula behind each total. You have to keep the dates up to date. A missed trip or a wrong date carries through to every total that uses it.</p>
+    <p>The layout decides whether it can handle a rolling window. With one row per trip, every total has to clip trips at the window's edges, and a simple sum of overlapping trips can count the same day twice. With <strong>one row per calendar day</strong>, a window is just a date filter:</p>
     <ol class="steps">
       <li>Put every date you need in column A, one per row, filled down without gaps.</li>
-      <li>Give each place you track its own column, for example B for the Schengen area, and enter 1 on each day you were there for any part of the day. A travel day gets a 1 in both places.</li>
-      <li>Put the date you want to check in E1, and in another cell enter <code>=SUMIFS(B:B, A:A, "&gt;="&amp;(E1-179), A:A, "&lt;="&amp;E1)</code>. That adds up the Schengen days in the 180 days ending on E1, including E1 itself. The same formula works in Excel and Google Sheets.</li>
+      <li>Give each place you track its own column, for example B for the Schengen area, and enter 1 on each day you were there for any part of the day. If a day counts in two places under the rule you are using, mark both columns. Movement within Schengen still gets only one mark in the Schengen column.</li>
+      <li>Put the date you want to check in E1, and in another cell enter <code>=SUMIFS(B:B, A:A, "&gt;="&amp;(E1-179), A:A, "&lt;="&amp;E1)</code>. That adds up the Schengen days in the 180 days ending on E1, including E1 itself. The formula uses English-language Excel and Google Sheets syntax. Your spreadsheet’s language or regional settings may use different names or separators.</li>
     </ol>
     <div class="example">
-      <p><strong>Checking 30 June 2026.</strong> The 180-day window runs from 2 January to 30 June 2026. You were in the Schengen area from 1 December 2025 to 5 January 2026, from 10 to 31 March, and from 15 May to 30 June. Only 2–5 January of the first trip falls inside the window, which is 4 days. March adds 22 and May to June adds 47. The formula returns <strong>73 days</strong>. Adding the three trips in full gives 105, which would wrongly suggest you were already over 90.</p>
+      <p><strong>Example: checking 30 June 2026.</strong> Assume every dated stay in the example is an ordinary Schengen short stay. The 180-day window runs from 2 January to 30 June 2026. You were in the Schengen area from 1 December 2025 to 5 January 2026, from 10 to 31 March, and from 15 May to 30 June. Only 2–5 January of the first trip falls inside the window, which is 4 days. March adds 22 and May to June adds 47. The formula returns <strong>73 days</strong>. Adding the three trips in full gives 105, which would wrongly suggest you were already over 90.</p>
     </div>
     <p>This counts every marked day, including arrival and departure days. Not every rule does that, so check <a href="/learn/what-counts-as-a-day-for-visa-purposes">what counts as a day</a> under the rule you are tracking. <a href="/learn/schengen-rolling-window-walkthrough">The Schengen rolling window walkthrough</a> shows how the window moves day by day.</p>
 
     <h2>2. Phone location history</h2>
     <p>If location history was switched on, it can show where you were on dates you no longer remember. It works best as a source for rebuilding the past, not as a count.</p>
     <ul>
-      <li><strong>Google Maps Timeline</strong> now stores its data on your device. As of September 2026, Google's help pages say Timeline is not available in Maps on a computer. On an iPhone you can export it from the Maps app settings as a file named <code>location-history.json</code>, and you can turn on an encrypted backup. Auto-delete can be set to 3, 18, or 36 months, so older history may already be gone. The export is raw visits and routes that you still have to turn into days per country yourself.</li>
-      <li><strong>iPhone Significant Locations</strong> is something Apple describes as a record of places you have recently been, used to personalize features such as Memories in Photos. It is not a travel log you can count from, and it will not reach back years.</li>
+      <li><strong>Google Maps Timeline</strong> now stores its data on your device. Timeline is available in the mobile app. On an iPhone you can export it from the Maps app settings as a file named <code>location-history.json</code>, and you can turn on an encrypted backup. Auto-delete can be set to 3, 18, or 36 months, so older history may already be gone. The export contains visits and routes. Import it into AtlasDays to review suggested trips, or use it as a reference when filling gaps by hand.</li>
+      <li><strong>iPhone Significant Locations &amp; Routes</strong> tracks places and routes significant to you and helps personalize features such as Memories in Photos. Use it as a clue for a recent visit and confirm the dates from other records.</li>
     </ul>
 
     <h2>3. Photos</h2>
     <p>Photos taken with location turned on carry a timestamp and coordinates, which makes a photo library a surprisingly good diary of where you were. The gaps are the days you took no photos, photos without location data, and the exact moment you crossed a border, which a photo rarely shows. AtlasDays can scan your photo library on the device, group the locations into suggested trips, and save nothing until you have reviewed them. See <a href="/help/photo-import">Help Center: Photo Import</a>.</p>
 
     <h2>4. Flight history</h2>
-    <p>A flight log from an app or airline account is a dated list of border crossings by air, which is close to a skeleton of your movements. It misses every train, drive, and ferry, and a connection is not a stay. <a href="/learn/flighty-flight-history-day-count">How to turn your Flighty flight history into a day count</a> covers the method, including how to treat layovers.</p>
+    <p>A flight log or airline receipt can help you find departure and arrival dates. Check that you took the flight, add ground or ferry crossings, and check whether you stayed airside during a connection. <a href="/learn/flighty-flight-history-day-count">How to turn your Flighty flight history into a day count</a> covers the method, including how to treat layovers.</p>
 
     <h2>5. Official records</h2>
-    <p>Some governments let you request or view your own entry and exit records. For the country that keeps them, they carry the most weight, and they are the right thing to check a disputed date against. But you get them one country at a time, and they only look backward, so they cannot tell you whether next month's trip fits a limit. <a href="/learn/get-official-entry-exit-records">How to get your official entry and exit records</a> lists where to ask.</p>
+    <p>Some governments let you request or view your own entry and exit records. Use the relevant border’s record to check a disputed date or provide proof when requested. Compare it with your tickets and other documents if a crossing is missing. <a href="/learn/get-official-entry-exit-records">How to get your official entry and exit records</a> lists where to ask.</p>
 
     <h2>6. AtlasDays</h2>
     <p>AtlasDays keeps the trip list and does the window arithmetic for you, for the trips you have taken and the ones you are planning. It counts rolling windows as well as calendar years, keeps uncertain dates apart from exact ones, shows you imported trips before saving them, and exports your record when an application asks for it. How it handles each step:</p>
     <ul>
-      <li><strong>Getting trips in.</strong> You can add trips by hand, import them from photos, a CSV file, or Flighty, or turn on Auto-Detect Trips, which adds a trip when your iPhone notices you have crossed into another country. A detected trip can be undone, edited, or deleted. Imports save nothing until you approve them.</li>
-      <li><strong>Date quality.</strong> A trip has exact dates, or you can save it as Year Only when you know the year but not the dates. Year Only trips mark a country as visited but never feed a day count or tracker.</li>
-      <li><strong>Transit.</strong> An airside connection is saved with the Transit purpose. It stays in your history but adds zero days and does not mark the country as visited.</li>
+      <li><strong>Getting trips in.</strong> You can add trips by hand, import them from Photos, Google Timeline, a CSV file or Flighty, or turn on Auto-Detect Trips, which adds a trip when your iPhone notices you have crossed into another country. A detected trip can be undone, edited, or deleted. Imports save nothing until you approve them.</li>
+      <li><strong>Date quality.</strong> If you know only the year, save it as Year Only. It can mark a country as visited. Use exact dates for trips that should feed a day count or tracker.</li>
+      <li><strong>Transit.</strong> Record an airside connection as Transit. It stays in your history and is excluded from visited-country totals. Some trackers, including the UK Statutory Residence Test and US Substantial Presence Test, can count transit records. Check the specific rule before relying on a tracker total.</li>
       <li><strong>Mistakes.</strong> Overlapping trips are flagged and can be resolved from the trip itself. Imports flag duplicates and overlaps before saving, and Manage Imports in Settings removes a whole import at once if one went wrong.</li>
-      <li><strong>Counting.</strong> Trackers recalculate from the trip list, so correcting one date updates every total that depends on it. One tracker is free; more need AtlasDays Pro.</li>
-      <li><strong>Export.</strong> A spreadsheet or a Country Presence Report PDF, with AtlasDays Pro.</li>
-      <li><strong>Privacy.</strong> There is no account. Your trips stay on your device unless you turn on iCloud Sync, which keeps them in your own iCloud account.</li>
+      <li><strong>Counting.</strong> Trackers recalculate from the trip list, so correcting one date updates every total that depends on it.</li>
+      <li><strong>Export.</strong> Export a spreadsheet or a Country Presence Report PDF for your own files or an application.</li>
+      <li><strong>Privacy.</strong> AtlasDays does not require an AtlasDays account. With iCloud Sync enabled, your trips sync through your private iCloud account.</li>
     </ul>
 
     <h2>What makes any method reliable</h2>
@@ -126,15 +127,15 @@
         <img class="logo-dark" src="../assets/brand/logo_dark.png?v=20260325a" alt="AtlasDays logo" width="52" height="52" />
         <img class="logo-light" src="../assets/brand/logo_light.png?v=20260325a" alt="AtlasDays logo" width="52" height="52" />
       </span>
-      <h2>AtlasDays counts your days in every country automatically</h2>
-      <p>Add trips by hand, import them from Photos or Flighty, or let Auto-Detect add them as you cross borders. AtlasDays keeps one dated record, privately on your iPhone, and counts it against limits like the <strong>Schengen 90/180 Short-Stay Rule</strong>.</p>
+      <h2>Keep one travel log in AtlasDays</h2>
+      <p>Record your trips and use a tracker that matches your plans, such as the <strong>Schengen 90/180 Short-Stay Rule</strong> preset.</p>
       <a class="cta-btn" href="https://apps.apple.com/app/atlasdays-track-country-days/id6760133544"><svg width="15" height="18" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> {{t:cta.get_app}}</a>
     </div>
 
     <h2>FAQ</h2>
     <h3>What is the easiest way to track days spent in each country?</h3>
-    <p>Keep one list of trips with entry and exit dates and let something count it for you. AtlasDays does this with the least upkeep, since it counts every window as you add trips; a spreadsheet works if you keep one row per day and update it after every trip. Rebuild older years from photos, flight logs, location history, and official records.</p>
+    <p>Keep one list of trips with entry and exit dates. AtlasDays can update a tracker as you add trips. Rebuild older years from photos, flight logs, location history, and official records.</p>
     <h3>Can Google Maps Timeline tell me how many days I spent in a country?</h3>
     <p>Not directly. Timeline shows the places you visited if it was switched on, and on an iPhone you can export it from the Maps app as a location-history.json file, but it does not total days per country. Its data now lives on your phone, and auto-delete may already have removed older history.</p>
     <h3>Can I track the Schengen 90/180 rule in a spreadsheet?</h3>
-    <p>Yes. Use one row per calendar day, mark each day you were in the Schengen area with a 1, and use SUMIFS to add up the 180 days ending on the date you are checking. One row per trip makes the window edges and overlapping trips easy to get wrong.</p>
+    <p>Yes. The daily-row example above shows how a formula can count a rolling window and avoid counting overlapping trips twice. The dates and formulas still need manual upkeep. Existing spreadsheet dates can become the starting point for an import into AtlasDays.</p>

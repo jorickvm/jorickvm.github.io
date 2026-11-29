@@ -40,7 +40,10 @@
   }
   function window5(c) {
     var on = dateSetting(c, "checkOn", c.today), end = c.settings.before ? on - 1 : on;
-    return { on: on, from: c.D.shiftYears(end, -5) + 1, to: end };
+    // For a period before an application, shift its exclusive boundary first.
+    // Shifting the preceding day can add a leap day outside that period.
+    var from = c.settings.before ? c.D.shiftYears(on, -5) : c.D.shiftYears(end, -5) + 1;
+    return { on: on, from: from, to: end };
   }
   function presentDays(trips) {
     var set = new Set();
@@ -78,13 +81,13 @@
         { type: "date", key: "checkOn", icon: "calendar", label: c.text("checkOn"), caption: caption, value: c.D.iso(w.on), display: c.dateRange(w.on, w.on), moveCalendar: true }
       ];
       var needed = need - days;
-      // The five years as 12-month blocks back from the date: year 1 ends on
-      // the window's last day, each starts the day after the same date a
-      // year earlier, as the app counts them.
+      // Adjacent anniversary boundaries partition the full period without
+      // skipping or duplicating a leap day between yearly rows.
       var short = false;
       if (perYear) {
         for (var k = 1; k <= 5; k++) {
-          var to = c.D.shiftYears(w.to, -(k - 1)), from = c.D.shiftYears(w.to, -k) + 1;
+          var to = c.settings.before ? c.D.shiftYears(w.on, -(k - 1)) - 1 : c.D.shiftYears(w.to, -(k - 1));
+          var from = c.settings.before ? c.D.shiftYears(w.on, -k) : c.D.shiftYears(w.to, -k) + 1;
           var n = count(set, from, to);
           if (n < perYear) short = true;   // the pill, once the total is there
           var years = c.yearSpan(c.D.parts(from).y, c.D.parts(to).y);   // 2025–26

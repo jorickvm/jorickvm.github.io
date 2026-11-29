@@ -1,7 +1,8 @@
 <nav class="breadcrumb"><a href="/fr/">AtlasDays</a> / <a href="/fr/learn/">Règles de voyage</a> / <a href="/fr/learn/calculators">Calculateurs</a></nav>
 <h1>Mes pays visités : carte et compteur</h1>
-<p class="subtitle">Cochez les pays que vous avez visités et voyez votre total sur 195, sur une carte zoomable. Suivez-les ensuite dans AtlasDays, ou téléchargez votre liste au format CSV.</p>
+<p class="subtitle">Marquez vos destinations sur une carte du monde que vous pouvez agrandir. Comptez les pays seuls ou incluez les territoires, puis enregistrez la liste si vous souhaitez la garder.</p>
 <p class="verified">Dernière vérification : novembre 2026</p>
+<p>Utilisez cette carte pour dresser la liste des lieux que vous avez visités. Sélectionnez chaque lieu une seule fois. Par défaut, le total se calcule sur 195 pays. Passez à <strong>Tous les lieux</strong> pour inclure les territoires et d’autres lieux dans le décompte. Vous pouvez continuer dans AtlasDays ou télécharger un CSV des lieux sélectionnés.</p>
 <section class="country-checklist" data-country-checklist aria-labelledby="country-checklist-title">
 <h2 id="country-checklist-title">Cochez les pays que vous avez visités</h2>
 <div class="cal-box" data-country-picker hidden>
@@ -23,10 +24,10 @@
 <!-- COUNTRY_CHECKLIST -->
 </div>
 <p class="cal-empty" data-country-empty hidden>Aucun pays correspondant</p>
-<div class="country-checklist-result" data-country-result hidden><h3>Gardez les voyages derrière votre total.</h3><p>AtlasDays ajoute à votre décompte de pays des dates, une carte des pays visités et des suggestions de voyages issues de vos photos.</p></div>
+<div class="country-checklist-result" data-country-result hidden><h3>Conservez votre carte des lieux visités</h3><p>Importez les lieux sélectionnés dans AtlasDays comme visites sans dates.</p></div>
 <button type="button" class="cal-import country-checklist-track" hidden data-country-track>Suivre ces pays dans AtlasDays</button>
 </div>
-<div class="cta-box country-checklist-cta"><span class="cta-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="Logo AtlasDays" width="52" height="52" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="Logo AtlasDays" width="52" height="52" /></span><p>Le total mondial est un chiffre. Votre historique de voyages en est un autre. AtlasDays peut retrouver d’anciens voyages dans vos photos et afficher les pays visités sur un planisphère privé.</p><a class="cta-btn" href="https://apps.apple.com/app/atlasdays-track-country-days/id6760133544"><svg width="15" height="18" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>{{t:cta.get_app}}</a></div>
+<div class="cta-box country-checklist-cta"><span class="cta-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="Logo AtlasDays" width="52" height="52" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="Logo AtlasDays" width="52" height="52" /></span><p>Utilisez AtlasDays pour garder votre carte des lieux visités et ajouter les dates des voyages dont vous souhaitez vous souvenir.</p><a class="cta-btn" href="https://apps.apple.com/app/atlasdays-track-country-days/id6760133544"><svg width="15" height="18" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>{{t:cta.get_app}}</a></div>
 <dialog class="cal-dialog cal-dialog-steps" data-country-dialog aria-labelledby="countries-import-title">
 <div class="cal-dialog-head">
 <img class="cal-dialog-icon" src="/assets/brand/app-icon-qr.webp" alt="" width="44" height="44" />
@@ -42,7 +43,7 @@
 <ol class="cal-steps" data-cal-on="phone">
 <li>
 <strong>Ouvrez vos pays dans l’app</strong>
-<span>Vérifiez-les, puis touchez « Importer ». Rien n’est enregistré avant.</span>
+<span>Vérifiez les lieux, puis touchez « Importer » pour les enregistrer comme visites sans dates.</span>
 <a class="cal-dialog-primary" data-cal-open href="https://go.atlasdays.app/import/">Ouvrir dans AtlasDays</a>
 </li>
 <li data-cal-store>
@@ -58,13 +59,14 @@
 </dialog>
 </section>
 <h2>Ce qui compte ici comme un pays</h2>
-<p>Le total repose sur la réponse la plus courante : 195 pays, soit les 193 États membres des Nations unies, plus le Saint-Siège et l’État de Palestine. Passez le total à « Tous les lieux » pour en compter 250 : les 195, plus des territoires comme le Groenland, Porto Rico, Hong Kong et l’Antarctique, ainsi que le Kosovo et Taïwan. <a href="/fr/learn/how-many-countries-in-the-world">Combien y a-t-il de pays dans le monde ?</a> compare ce total avec les listes des Jeux olympiques, de la FIFA et du Travelers’ Century Club.</p>
+<p>La vue à 195 pays compte les 193 États membres des Nations unies et les deux États observateurs non membres, le Saint-Siège et l’État de Palestine. La vue Tous les lieux compte 250 entrées, dont le Groenland, Porto Rico, Hong Kong, l’Antarctique, le Kosovo et Taïwan. L’article « <a href="/fr/learn/how-many-countries-in-the-world">Combien y a-t-il de pays dans le monde ?</a> » compare ce décompte aux listes des Jeux olympiques, de la FIFA et du Travelers’ Century Club.</p>
+<p><strong>Exemple.</strong> Marquez le Danemark et le Groenland. Tous les lieux affiche un total de 2. Si vous revenez à la vue à 195 pays, ce total passe à 1, car le Groenland n’est pas dans la liste. La carte garde les deux sélections.</p>
 <h2>Ce qui compte comme une visite</h2>
-<p>C’est à vous d’en décider, et les voyageurs ne sont pas d’accord entre eux. La plupart comptent un pays dès lors qu’ils ont passé le contrôle aux frontières et y ont séjourné un moment. Certains comptent tout sol foulé, aéroports compris. Choisissez un critère et appliquez-le à tous les pays. <a href="/fr/learn/does-a-layover-count-as-visiting-a-country">Une escale compte-t-elle comme une visite dans un pays ?</a> passe en revue les règles les plus courantes.</p>
+<p>Choisissez un critère pour l’ensemble de vos voyages. Vous pouvez, par exemple, compter une escale si vous avez passé le contrôle aux frontières et passé du temps hors de l’aéroport, ou choisir une définition plus large qui inclut les correspondances. L’article « <a href="/fr/learn/does-a-layover-count-as-visiting-a-country">Une escale compte-t-elle comme une visite dans un pays ?</a> » présente les critères les plus courants.</p>
 <h2>Du total à l’historique de voyages</h2>
-<p>Une liste de pays dit où vous avez voyagé. Elle ne dit ni quand, ni pour combien de temps. Dans AtlasDays, ces mêmes pays deviennent des voyages datés, une carte et un globe 3D, des statistiques par année et des décomptes de jours pour les limites de visa et de résidence. Vous pouvez envoyer votre sélection à l’app depuis cette page, ou la laisser retrouver vos anciens voyages <a href="/fr/learn/travel-history-from-iphone-photos">dans les photos de votre iPhone</a>.</p>
+<p>Choisissez <strong>Suivre ces pays dans AtlasDays</strong> pour transférer les pays et territoires sélectionnés. L’app peut les ajouter à votre carte des lieux visités après vérification de l’importation. Ces visites n’ont pas de dates et n’entrent donc pas dans le décompte des jours pour les visas ou la fiscalité. Ajoutez les dates si vous les connaissez, ou examinez les suggestions d’anciens voyages à partir des lieux trouvés <a href="/fr/learn/travel-history-from-iphone-photos">dans les photos de votre iPhone</a>.</p>
 <h2>Questions fréquentes</h2>
-<h3>Combien y a-t-il de pays ?</h3><p>195 selon le décompte le plus courant : 193 États membres de l’ONU et 2 États observateurs. D’autres listes vont de 193 à plus de 300, car elles comptent des territoires, des instances sportives ou des régions.</p>
-<h3>Ma sélection est-elle enregistrée ou envoyée quelque part ?</h3><p>Non. Elle reste dans cette page et disparaît à sa fermeture. Si vous choisissez de continuer dans AtlasDays, les pays voyagent dans le lien que vous ouvrez, directement vers l’app sur votre appareil.</p>
+<h3>Combien y a-t-il de pays ?</h3><p>Cette carte compte 195 États en réunissant les États membres de l’ONU et les États observateurs non membres. Tous les lieux reprend cette liste et y ajoute 55 territoires et autres entrées.</p>
+<h3>Ma sélection est-elle enregistrée ou envoyée quelque part ?</h3><p>La page garde votre sélection en mémoire pendant que vous l’utilisez, sans la conserver pour plus tard. Le lien d’importation AtlasDays ou le CSV téléchargé contient les lieux sélectionnés. Les statistiques d’utilisation n’incluent pas cette sélection.</p>
 <h3>Puis-je cocher des territoires comme Hong Kong ou le Groenland ?</h3><p>Oui. Sélectionnez le lieu sur la carte, ou passez le total de 195 à « Tous les lieux » pour le trouver dans la liste. Les territoires comptent dans « Tous les lieux », pas dans les 195.</p>
-<h3>Comment conserver ma carte ?</h3><p>Sélectionnez vos pays et choisissez « Suivre ces pays dans AtlasDays ». L’app conserve votre carte des pays visités sur votre iPhone ou iPad et la complète au fil de vos voyages.</p>
+<h3>Comment conserver ma carte ?</h3><p>Sélectionnez vos lieux et choisissez « Suivre ces pays dans AtlasDays ». Vérifiez-les et importez-les sur votre iPhone ou iPad, ou téléchargez un CSV pour conserver une copie de votre liste.</p>
