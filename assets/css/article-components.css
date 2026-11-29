@@ -471,7 +471,8 @@ article > .learn-disclaimer,
 .calc-callout:has(a:focus-visible) { outline: 2px solid var(--blue); outline-offset: 3px; }
 .calc-callout a:focus-visible { outline: none; }
 
-/* One-line App Store link under the summary box (build: render_app_line). */
+/* One-line app link under the summary box (build: render_app_line, and
+   render_tracker_cta on guides with an app preset). */
 .app-line {
   display: flex;
   align-items: center;
@@ -492,6 +493,13 @@ article > .learn-disclaimer,
 .app-line-text { flex: 1 1 auto; }
 .app-line-cta { flex: 0 0 auto; color: var(--blue); font-weight: 650; white-space: nowrap; }
 .app-line-cta::after { content: " \203A"; }
+/* Phones: the call to action takes its own line under the text, aligned with
+   it, so a long label never squeezes the heading. */
+@media (max-width: 560px) {
+  .app-line { flex-wrap: wrap; row-gap: 2px; }
+  .app-line-text { flex-basis: calc(100% - 40px); }
+  .app-line-cta { margin-left: 40px; white-space: normal; }
+}
 
 /* "On this page" (build: render_toc). No card. Wide screens: a sticky list
    in the empty margin beside the 720px column, from the top of every Learn

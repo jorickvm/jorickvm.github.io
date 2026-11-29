@@ -110,8 +110,23 @@
     main.querySelector("[data-app-import-ready]").hidden = !usable;
     main.querySelector("[data-app-import-empty]").hidden = usable;
     if (!usable) return;
-    var page = productPage(id) || (q.v === "3" && q.u ? productPage("countries") : "");
-    if (page) main.querySelectorAll('a[href^="https://apps.apple.com/"]').forEach(function (a) { a.href += "&ppid=" + page; });
+    var page = productPage(id);
+    if (!page && id === "custom" && /(?:^|,)place:US-[A-Z]{2}(?:,|$)/.test(decodeURIComponent(q.p))) page = productPage("us-state-");
+    if (!page && /^183(?:$|-)/.test(q.c || "")) page = productPage("residence-");
+    if (!page && q.v === "3" && q.u) page = productPage("countries");
+    if (page) document.querySelectorAll('a[href^="https://apps.apple.com/"]').forEach(function (a) {
+      var url = new URL(a.href);
+      url.searchParams.set("ppid", page);
+      a.href = url.href;
+      var qr = a.querySelector('img[src$="/qrcode-appstore.png"]');
+      if (qr) qr.src = "/assets/qr/" + page + ".png";
+    });
+    // A Learn guide's tracker link counts its downloads with the articles.
+    if (q.c === "learn") document.querySelectorAll('a[href^="https://apps.apple.com/"]').forEach(function (a) {
+      var url = new URL(a.href);
+      if (url.searchParams.has("ct")) url.searchParams.set("ct", "web-article");
+      a.href = url.href;
+    });
     main.querySelectorAll("[data-app-import-open]").forEach(function (a) { a.href = "https://go.atlasdays.app/import/#" + frag; });
     if (!list.length) {
       // A tracker alone: its own heading (and tab title), and no file or note,

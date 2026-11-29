@@ -48,11 +48,11 @@ CLUSTER_DATA_PATH = SOURCE_ROOT / "data" / "content-clusters.json"
 TITLE_EXCEPTIONS_PATH = SOURCE_ROOT / "data" / "title-exceptions.json"
 BUILD_VERSION = "20260928f"
 VARIANT_VERSIONS = {("article", "help20260802"): "20261117a", ("hub", "92c3adc0daf3"): "20260928f", ("article", "49dd6e3e3ea5"): "20261005a", ("article", "88b8694b8f2d"): "20261005a", ("page", "press"): "20261022b"}
-SITE_HEADER_VERSION = "20261125a"
+SITE_HEADER_VERSION = "20261129a"
 SITE_FOOTER_VERSION = "20261027h"
-ARTICLE_COMPONENTS_VERSION = "20261125a"
+ARTICLE_COMPONENTS_VERSION = "20261129a"
 RULE_CARDS_VERSION = "20261006b"
-NAVIGATION_VERSION = "20261125a"
+NAVIGATION_VERSION = "20261129c"
 
 # Root class that drops the background wash from the app's `.medium` step to
 # `.subtle`, for pages carrying long-form text. See assets/css/tokens.css.
@@ -122,8 +122,8 @@ def version_import_script(rendered: str) -> str:
 # translation stale. Only `href` is rewritten: the smart-banner app-argument,
 # JSON-LD, and llms.txt keep the canonical URL. Each part of the site has its
 # own campaign (`campaign_for`), so the report shows where a download started.
-# The QR code image, assets/qrcode-appstore.png, encodes the same link with
-# `ct=web-qr`: a scan counts as its own campaign on every page.
+# QR codes use the same destination with `ct=web-qr`; assets/qr/ holds
+# the custom product page variants.
 APP_STORE_URL = "https://apps.apple.com/app/atlasdays-track-country-days/id6760133544"
 APP_STORE_CAMPAIGN_URL = "https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct={campaign}&amp;mt=8"
 PRODUCT_PAGES_PATH = SOURCE_ROOT / "data" / "product-pages.json"
@@ -151,6 +151,8 @@ def with_campaign_links(rendered: str, campaign: str, ppid: str | None = None) -
     along with the campaign token, which still opens the custom page.
     """
     url = APP_STORE_CAMPAIGN_URL.format(campaign=campaign) + (f"&amp;ppid={ppid}" if ppid else "")
+    if ppid:
+        rendered = rendered.replace("assets/qrcode-appstore.png", f"assets/qr/{ppid}.png")
     return rendered.replace(f'href="{APP_STORE_URL}"', 'href="' + url + '"')
 
 
@@ -2108,6 +2110,48 @@ def render_app_line(content: str, article: dict[str, object], source_path: str) 
     return content[:end] + line + content[end:]
 
 
+TRACKER_LINK = "https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p={preset}"
+CTA_APP_STORE_BUTTON = re.compile(
+    r'<a class="cta-btn" href="' + re.escape(APP_STORE_URL) + r'">.*?</a>', re.S
+)
+APP_LINE_APP_STORE = f'<a class="app-line" href="{APP_STORE_URL}">'
+
+
+def render_tracker_cta(content: str, article: dict[str, object], source_path: str) -> str:
+    """A Learn guide whose rule the app ships as a preset ends on one button
+    that opens that tracker in AtlasDays, and its app line does the same.
+
+    go.atlasdays.app opens the app when it is installed and otherwise forwards
+    to /app/import/, which offers the App Store first. Inside the app's own
+    browser navigation.js switches the link to the app scheme; on a computer it
+    switches to the App Store link in `data-desktop-href`, which gets the page's
+    campaign like any other App Store link. Its hover QR code holds the tracker
+    link instead, captioned with `data-qr-caption`, so a phone that scans it
+    opens the tracker.
+    """
+    preset = article.get("app_preset")
+    if article.get("section") != "learn" or not preset or source_path in CALCULATOR_PAGES:
+        return content
+    if not re.fullmatch(r"[a-z0-9-]+", str(preset)):
+        raise SystemExit(f"{source_path}: app_preset {preset!r} is not a preset id")
+    link = TRACKER_LINK.format(preset=preset)
+    attributes = (
+        f'data-tracker-preset="{preset}" data-desktop-href="{APP_STORE_URL}" '
+        f'data-qr-caption="{{{{t:cta.scan_to_track}}}}" href="{link}"'
+    )
+    button = f'<a class="cta-btn" {attributes}>{{{{t:cta.track_this}}}}</a>'
+    content, count = CTA_APP_STORE_BUTTON.subn(lambda _: button, content)
+    if count != 1:
+        raise SystemExit(f"{source_path} ({article.get('content')}): expected one App Store button in the app box, found {count}")
+    if APP_LINE_APP_STORE in content:
+        start = content.index(APP_LINE_APP_STORE)
+        end = content.index("</a>", start)
+        line = content[start:end].replace(APP_LINE_APP_STORE, f'<a class="app-line" {attributes}>', 1)
+        line = line.replace("{{t:cta.get_app}}", "{{t:cta.track_this}}")
+        content = content[:start] + line + content[end:]
+    return content
+
+
 def render_country_checklist(content: str, code: str) -> str:
     marker = "<!-- COUNTRY_CHECKLIST -->"
     if marker not in content:
@@ -2204,6 +2248,7 @@ def render_article(
     content = mark_calculator_callout(content, article)
     content = render_calculator_intro(content, article, code, source_path, strings)
     content = render_app_line(content, article, source_path)
+    content = render_tracker_cta(content, article, source_path)
     content = render_toc(content, article)
     switcher = render_language_switcher(source_path, locales, translations, code, strings)
     # Only routes this locale has may be prefixed; everything else falls back
@@ -2574,6 +2619,7 @@ def main() -> int:
                 ),
                 guard=True,
                 campaign=campaign_for(str(hub["path"]), hub),
+                ppid=product_page_ppid(str(hub["path"]), None, default_locale_code(), product_pages),
             )
 
     if args.section == "all" and PAGE_DATA_PATH.exists():
@@ -2648,11 +2694,18 @@ def main() -> int:
 
     if args.section == "all" and ROUTES.exists():
         routes = expanded_routes(json.loads(ROUTES.read_text(encoding="utf-8"))["routes"])
+        # Pages queued above are not on disk yet (a new translation has no file
+        # at all), so llms.txt reads their titles from the queue.
+        queued = {
+            output_path.relative_to(SITE_ROOT).as_posix(): rendered
+            for output_path, rendered in pending
+            if output_path.suffix == ".html"
+        }
         # Each set's delisting guard runs over the set as one document. Per
         # file it would misfire in both directions: sitemap.xml is an index
         # carrying no page URLs at all, and moving a page between locale
         # files is not a delisting. Losing it from every file in the set is.
-        for label, outputs in (("sitemap.xml", sitemap_files(routes)), ("llms.txt", llms_files(routes))):
+        for label, outputs in (("sitemap.xml", sitemap_files(routes)), ("llms.txt", llms_files(routes, queued))):
             previous = "\n".join(
                 path.read_text(encoding="utf-8") for path in outputs if path.exists()
             )

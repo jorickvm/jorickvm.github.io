@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
+  <meta name="referrer" content="same-origin" />
   <title>AtlasDays</title>
   <!--
     In-app link hop. The app opens /app/open/?to=<site path>&lang=<interface language>&theme=<...>.
@@ -19,8 +20,7 @@
   <script>
   (function () {
     var q = new URLSearchParams(location.search);
-    // The app adds notrack when its own analytics opt-out is on (Jorick's devices). Saved here,
-    // in the in-app browser's storage, the page it forwards to then loads no analytics either.
+    // Preserve the app's analytics opt-out in the in-app browser and destination URL.
     try {
       var nt = q.get('notrack');
       if (nt === 'off') localStorage.removeItem('atlasdays-notrack');
@@ -29,11 +29,20 @@
     var to = q.get('to') || '/';
     if (!/^\/(?!\/)[A-Za-z0-9\-._~\/]*$/.test(to)) to = '/';
     var theme = q.get('theme');
-    var suffix = theme === 'light' || theme === 'dark' ? '?theme=' + theme : '';
+    var destinationQuery = new URLSearchParams();
+    if (theme === 'light' || theme === 'dark') destinationQuery.set('theme', theme);
+    if (q.get('from') === 'app') destinationQuery.set('from', 'app');
+    if (q.has('notrack')) destinationQuery.set('notrack', q.get('notrack'));
+    if (q.has('lang')) destinationQuery.set('lang', q.get('lang'));
+    var suffix = destinationQuery.toString() ? '?' + destinationQuery.toString() : '';
+    // App aliases already resolve their own language; never prefix them with a locale.
+    var alias = /^\/app\//.test(to);
+    // A hop cannot point to itself, including paths normalized by the browser.
+    if (new URL(to, location.origin).pathname.replace(/\/+$/, '') === '/app/open') to = '/';
 
     var tags = (q.get('lang') || '').replace(/_/g, '-').split('-').filter(Boolean);
     var candidates = [];
-    for (var n = tags.length; n > 0; n--) {
+    for (var n = tags.length; !alias && n > 0; n--) {
       var tag = tags.slice(0, n).join('-');
       if (/^en$/i.test(tags[0])) break;
       if (/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(tag)) candidates.push('/' + tag + (to === '/' ? '/' : to));
