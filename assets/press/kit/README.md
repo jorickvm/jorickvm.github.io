@@ -10,11 +10,11 @@
 
 - **First release**: April 2026
 
-- **Release**: 3.0.2, released November 2026
+- **Release**: 3.1, released November 2026
 
-- **Price**: Free to download. AtlasDays Pro is $12.99 a quarter, $29.99 a year, or $119.99 for lifetime access (US prices).
+- **Price**: Free to download. AtlasDays Pro is $19.99 a quarter, $39.99 a year, or $139.99 for lifetime access (US prices).
 
-- **Free version**: Unlimited trips, one tracker, all import options (Photos, Flighty, Google Timeline, CSV), the Dashboard, Statistics and the map
+- **Free version**: Unlimited trips, one tracker, all import options (Photos, Flighty, Google Timeline, CSV, Country Checklist), the Dashboard, Statistics and the map
 
 - **Languages**: 16 interface languages
 
@@ -36,7 +36,7 @@ AtlasDays is a private iPhone and iPad app for tracking travel history, visa day
 
 AtlasDays helps frequent travelers keep an editable travel history and count days toward visa limits and residency thresholds. It logs trips by country and by US state, and counts the days against rules like the Schengen 90/180 rule, 183-day tax-residency tests and the US Substantial Presence Test. Planned trips are counted too, so a tracker shows before departure whether a trip still fits.
 
-Trips can be added by hand, imported from Photos, Flighty, Google Timeline or a spreadsheet, or added automatically when AtlasDays detects a country change. Older visits can be recorded with just a year or without dates, keeping incomplete history separate from exact day counts.
+Trips can be added by hand, imported from Photos, Flighty, Google Timeline or a spreadsheet, or added automatically when AtlasDays detects a country change. Older visits can be recorded with just a year or without dates, or ticked off in the Country Checklist, keeping incomplete history separate from exact day counts.
 
 AtlasDays has no account and no ads. Travel records stay on the device, with optional sync through the user's own iCloud. It is made by Jorick van Meijeren, an independent developer in Tbilisi.
 
