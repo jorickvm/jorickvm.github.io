@@ -11,6 +11,27 @@ import build_site
 
 
 class CalculatorHandoffRolloutTests(unittest.TestCase):
+    def test_new_catalogue_presets_export_trips_until_their_release(self):
+        config_path = ROOT / "_site-src/data/calculator-handoffs.json"
+        held = json.loads(config_path.read_text())["held_presets"]
+        records = json.loads((ROOT / "_site-src/data/articles.json").read_text())["articles"]
+        articles = [article for article in records if article.get("app_preset") in held]
+        self.assertEqual(len(articles), 4)
+        for article in articles:
+            rule = article["calculator"]["rule"]
+            markup = f'<div data-day-calendar="{rule}"></div>'
+            result = build_site.render_calculator_handoff(markup, article)
+            self.assertIn('data-cal-handoff="trips-only"', result)
+        # Removing a released id enables its normal handoff without changing
+        # unrelated live calculators or the older release switch.
+        with tempfile.TemporaryDirectory() as directory, patch.object(build_site, "SOURCE_ROOT", Path(directory)):
+            config = Path(directory) / "data/calculator-handoffs.json"
+            config.parent.mkdir()
+            config.write_text(json.dumps({"enable_3_0_3_trackers": True, "held_presets": []}))
+            markup = '<div data-day-calendar="schengen"></div>'
+            self.assertEqual(build_site.render_calculator_handoff(markup,
+                {"app_preset": "visa-uae-90-180"}), markup)
+
     def test_release_switch_only_affects_trackers_requiring_3_0_3(self):
         cases = [
             ("dayCount", None, True),

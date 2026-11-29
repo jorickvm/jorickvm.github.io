@@ -111,6 +111,7 @@ These pages describe something scheduled to change. The tier cadence would revie
 | 2027-05-13 | 1 | [learn/uk-standard-visitor-visa-180-day-rule.html](/learn/uk-standard-visitor-visa-180-day-rule) | exact-date-required | 3 |
 | 2027-05-20 | 1 | [learn/argentina-tourist-stay.html](/learn/argentina-tourist-stay) | exact-date-required | 3 |
 | 2027-05-20 | 1 | [learn/indonesia-d2-business-visa.html](/learn/indonesia-d2-business-visa) | exact-date-required | 2 |
+| 2027-05-30 | 1 | [learn/uae-visa-waiver-90-180.html](/learn/uae-visa-waiver-90-180) | exact-date-required | 2 |
 
 ## 2027-08
 
@@ -224,6 +225,9 @@ These pages describe something scheduled to change. The tier cadence would revie
 | 2027-11-20 | 2 | [learn/germany-tax-residency.html](/learn/germany-tax-residency) | exact-date-required | 5 |
 | 2027-11-22 | 3 | [learn/countries-visited-map.html](/learn/countries-visited-map) | annual-light-pass | 0 |
 | 2027-11-23 | 3 | [learn/travel-history-from-google-maps-timeline.html](/learn/travel-history-from-google-maps-timeline) | annual-light-pass | 2 |
+| 2027-11-29 | 2 | [learn/chile-tax-residency.html](/learn/chile-tax-residency) | exact-date-required | 2 |
+| 2027-11-29 | 2 | [learn/connecticut-30-day-safe-harbor.html](/learn/connecticut-30-day-safe-harbor) | exact-date-required | 3 |
+| 2027-11-29 | 2 | [learn/new-york-30-day-safe-harbor.html](/learn/new-york-30-day-safe-harbor) | exact-date-required | 3 |
 | 2027-11-30 | 2 | [learn/alabama-tax-residency.html](/learn/alabama-tax-residency) | exact-date-required | 1 |
 | 2027-11-30 | 2 | [learn/arkansas-tax-residency.html](/learn/arkansas-tax-residency) | exact-date-required | 1 |
 | 2027-11-30 | 2 | [learn/delaware-tax-residency.html](/learn/delaware-tax-residency) | exact-date-required | 1 |

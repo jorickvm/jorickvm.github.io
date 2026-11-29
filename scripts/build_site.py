@@ -332,11 +332,13 @@ def render_responsive_images(markup: str) -> str:
 
 def render_calculator_handoff(markup: str, article: dict[str, object]) -> str:
     """Use trips-only export until the app version supporting these presets is available."""
+    config = json.loads((SOURCE_ROOT / "data/calculator-handoffs.json").read_text())
+    if article.get("app_preset") in config.get("held_presets", []):
+        return re.sub(r'(data-day-calendar="[^"]+")', r'\1 data-cal-handoff="trips-only"', markup, count=1)
     if 'data-day-calendar="dayCount"' not in markup and article.get("app_preset") not in {
         "residence-united-arab-emirates-90-days", "residence-barbados", "residence-cambodia",
     }:
         return markup
-    config = json.loads((SOURCE_ROOT / "data/calculator-handoffs.json").read_text())
     enabled = config["enable_3_0_3_trackers"]
     if type(enabled) is not bool:
         raise ValueError("enable_3_0_3_trackers must be true or false")
