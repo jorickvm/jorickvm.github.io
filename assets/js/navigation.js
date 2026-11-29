@@ -63,7 +63,7 @@
     });
   });
 
-  // Every other App Store link shows the header's QR code on hover or
+  // Every other AtlasDays download link shows the header's QR code on hover or
   // keyboard focus, on wide screens with a pointer. The popover is a copy of
   // the header's, so it carries the same image, link and translated caption.
   var headerQr = document.querySelector('.nav-qr-popup');
@@ -107,7 +107,7 @@
         owner = null;
       }, now ? 0 : 120);
     };
-    document.querySelectorAll('a[href^="https://apps.apple.com/"]').forEach(function (link) {
+    document.querySelectorAll('a[href^="https://apps.apple.com/"][href*="/id6760133544"]').forEach(function (link) {
       if (link.closest('.nav-cta-wrap, .hx-final-button, .daycal, .qr-popover')) return;
       link.addEventListener('mouseenter', function () { show(link); });
       link.addEventListener('mouseleave', function () { hide(); });

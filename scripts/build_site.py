@@ -52,7 +52,7 @@ SITE_HEADER_VERSION = "20261125a"
 SITE_FOOTER_VERSION = "20261027h"
 ARTICLE_COMPONENTS_VERSION = "20261125a"
 RULE_CARDS_VERSION = "20261006b"
-NAVIGATION_VERSION = "20261125a"
+NAVIGATION_VERSION = "20261129a"
 
 # Root class that drops the background wash from the app's `.medium` step to
 # `.subtle`, for pages carrying long-form text. See assets/css/tokens.css.
@@ -122,8 +122,8 @@ def version_import_script(rendered: str) -> str:
 # translation stale. Only `href` is rewritten: the smart-banner app-argument,
 # JSON-LD, and llms.txt keep the canonical URL. Each part of the site has its
 # own campaign (`campaign_for`), so the report shows where a download started.
-# The QR code image, assets/qrcode-appstore.png, encodes the same link with
-# `ct=web-qr`: a scan counts as its own campaign on every page.
+# QR codes use the same destination with `ct=web-qr`; assets/qr/ holds
+# the custom product page variants.
 APP_STORE_URL = "https://apps.apple.com/app/atlasdays-track-country-days/id6760133544"
 APP_STORE_CAMPAIGN_URL = "https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct={campaign}&amp;mt=8"
 PRODUCT_PAGES_PATH = SOURCE_ROOT / "data" / "product-pages.json"
@@ -151,6 +151,8 @@ def with_campaign_links(rendered: str, campaign: str, ppid: str | None = None) -
     along with the campaign token, which still opens the custom page.
     """
     url = APP_STORE_CAMPAIGN_URL.format(campaign=campaign) + (f"&amp;ppid={ppid}" if ppid else "")
+    if ppid:
+        rendered = rendered.replace("assets/qrcode-appstore.png", f"assets/qr/{ppid}.png")
     return rendered.replace(f'href="{APP_STORE_URL}"', 'href="' + url + '"')
 
 
@@ -2574,6 +2576,7 @@ def main() -> int:
                 ),
                 guard=True,
                 campaign=campaign_for(str(hub["path"]), hub),
+                ppid=product_page_ppid(str(hub["path"]), None, default_locale_code(), product_pages),
             )
 
     if args.section == "all" and PAGE_DATA_PATH.exists():
