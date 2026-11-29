@@ -32,7 +32,7 @@ class CalculatorHandoffRolloutTests(unittest.TestCase):
         held = json.loads(config_path.read_text())["held_presets"]
         records = json.loads((ROOT / "_site-src/data/articles.json").read_text())["articles"]
         articles = [article for article in records if article.get("app_preset") in held]
-        self.assertEqual(len(articles), 4)
+        self.assertEqual({article["app_preset"] for article in articles}, set(held))
         for article in articles:
             rule = article["calculator"]["rule"]
             markup = f'<div data-day-calendar="{rule}"></div>'

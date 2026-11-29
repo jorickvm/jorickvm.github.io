@@ -228,6 +228,7 @@ These pages describe something scheduled to change. The tier cadence would revie
 | 2027-11-29 | 2 | [learn/chile-tax-residency.html](/learn/chile-tax-residency) | exact-date-required | 2 |
 | 2027-11-29 | 2 | [learn/connecticut-30-day-safe-harbor.html](/learn/connecticut-30-day-safe-harbor) | exact-date-required | 3 |
 | 2027-11-29 | 2 | [learn/new-york-30-day-safe-harbor.html](/learn/new-york-30-day-safe-harbor) | exact-date-required | 3 |
+| 2027-11-29 | 2 | [learn/pennsylvania-30-day-safe-harbor.html](/learn/pennsylvania-30-day-safe-harbor) | exact-date-required | 3 |
 | 2027-11-30 | 2 | [learn/alabama-tax-residency.html](/learn/alabama-tax-residency) | exact-date-required | 1 |
 | 2027-11-30 | 2 | [learn/arkansas-tax-residency.html](/learn/arkansas-tax-residency) | exact-date-required | 1 |
 | 2027-11-30 | 2 | [learn/delaware-tax-residency.html](/learn/delaware-tax-residency) | exact-date-required | 1 |
