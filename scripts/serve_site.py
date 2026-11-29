@@ -19,7 +19,7 @@ from __future__ import annotations
 import argparse
 import os
 from functools import partial
-from http.server import HTTPServer, SimpleHTTPRequestHandler
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 SITE_ROOT = Path(__file__).resolve().parents[1]
@@ -75,7 +75,7 @@ def main() -> int:
         parser.error(f"preview root is not a directory: {site_root}")
 
     handler = partial(PagesHandler, directory=str(site_root))
-    server = HTTPServer((args.host, args.port), handler)
+    server = ThreadingHTTPServer((args.host, args.port), handler)
     print(f"Serving {site_root}")
     print(f"  http://localhost:{args.port}/")
     print(f"  http://localhost:{args.port}/help/")
