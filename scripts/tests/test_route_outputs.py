@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sitemap splitting: the index, the per-locale children, and orphan cleanup."""
+"""Route outputs: the sitemap index, the per-locale children, orphan cleanup, and llms.txt."""
 
 from __future__ import annotations
 
@@ -128,6 +128,48 @@ class OrphanSitemapTests(unittest.TestCase):
             __import__("json").loads(outputs.ROUTES.read_text(encoding="utf-8"))["routes"]
         )
         self.assertEqual(outputs.orphan_sitemaps(set(outputs.sitemap_files(routes))), [])
+
+
+class LlmsPendingPagesTests(unittest.TestCase):
+    """A full build writes pages only after every check, so llms.txt must read queued HTML."""
+
+    PENDING = "ja/learn/route-outputs-pending-only.html"
+
+    def routes(self) -> list[dict[str, object]]:
+        return [
+            route("index.html", "https://atlasdays.app/"),
+            route(self.PENDING, "https://atlasdays.app/ja/learn/route-outputs-pending-only"),
+        ]
+
+    def test_reads_a_page_present_only_in_the_pending_map(self) -> None:
+        self.assertFalse((outputs.ROOT / self.PENDING).exists())
+        rendered = {
+            self.PENDING: (
+                "<!doctype html><html><head><title>保留中のページ</title>"
+                '<meta name="description" content="まだ書き込まれていないページ。"></head><body></body></html>'
+            )
+        }
+        files = outputs.llms_files(self.routes(), rendered)
+        japanese = files[outputs.llms_path("ja")]
+        self.assertIn(
+            "- [保留中のページ](https://atlasdays.app/ja/learn/route-outputs-pending-only): まだ書き込まれていないページ。",
+            japanese,
+        )
+        self.assertIn(outputs.LLMS, files)
+
+    def test_pending_html_wins_over_disk(self) -> None:
+        rendered = {
+            "index.html": (
+                '<html><head><title>Queued home</title><meta name="description" content="Queued summary.">'
+                "</head></html>"
+            )
+        }
+        english = outputs.llms_files([route("index.html", "https://atlasdays.app/")], rendered)[outputs.LLMS]
+        self.assertIn("> Queued summary.", english)
+
+    def test_page_on_neither_side_still_fails(self) -> None:
+        with self.assertRaises(FileNotFoundError):
+            outputs.llms_files(self.routes(), {})
 
 
 if __name__ == "__main__":

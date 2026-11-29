@@ -2651,11 +2651,18 @@ def main() -> int:
 
     if args.section == "all" and ROUTES.exists():
         routes = expanded_routes(json.loads(ROUTES.read_text(encoding="utf-8"))["routes"])
+        # Pages queued above are not on disk yet (a new translation has no file
+        # at all), so llms.txt reads their titles from the queue.
+        queued = {
+            output_path.relative_to(SITE_ROOT).as_posix(): rendered
+            for output_path, rendered in pending
+            if output_path.suffix == ".html"
+        }
         # Each set's delisting guard runs over the set as one document. Per
         # file it would misfire in both directions: sitemap.xml is an index
         # carrying no page URLs at all, and moving a page between locale
         # files is not a delisting. Losing it from every file in the set is.
-        for label, outputs in (("sitemap.xml", sitemap_files(routes)), ("llms.txt", llms_files(routes))):
+        for label, outputs in (("sitemap.xml", sitemap_files(routes)), ("llms.txt", llms_files(routes, queued))):
             previous = "\n".join(
                 path.read_text(encoding="utf-8") for path in outputs if path.exists()
             )
