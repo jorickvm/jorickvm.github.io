@@ -6,7 +6,7 @@
 
 - **Based in**: Tbilisi, Georgia
 
-- **Platforms**: iPhone and iPad, iOS 18 or later. iPhone Duo layouts from version 2.8.
+- **Platforms**: iPhone and iPad, iOS 18 or later. The iPad app also runs on Macs with Apple silicon, macOS 15 or later, from version 3.1. iPhone Duo layouts from version 2.8.
 
 - **First release**: April 2026
 
@@ -38,7 +38,7 @@ AtlasDays helps frequent travelers keep an editable travel history and count day
 
 Trips can be added by hand, imported from Photos, Flighty, Google Timeline or a spreadsheet, or added automatically when AtlasDays detects a country change. Older visits can be recorded with just a year or without dates, or ticked off in the Country Checklist, keeping incomplete history separate from exact day counts.
 
-AtlasDays has no account and no ads. Travel records stay on the device, with optional sync through the user's own iCloud. It is made by Jorick van Meijeren, an independent developer in Tbilisi.
+AtlasDays has no account and no ads. Travel records stay on the device, with optional sync through the user's own iCloud to an iPad or a Mac. It is made by Jorick van Meijeren, an independent developer in Tbilisi.
 
 ## Key features
 
