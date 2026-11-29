@@ -121,6 +121,12 @@
       var qr = a.querySelector('img[src$="/qrcode-appstore.png"]');
       if (qr) qr.src = "/assets/qr/" + page + ".png";
     });
+    // A Learn guide's tracker link counts its downloads with the articles.
+    if (q.c === "learn") document.querySelectorAll('a[href^="https://apps.apple.com/"]').forEach(function (a) {
+      var url = new URL(a.href);
+      if (url.searchParams.has("ct")) url.searchParams.set("ct", "web-article");
+      a.href = url.href;
+    });
     main.querySelectorAll("[data-app-import-open]").forEach(function (a) { a.href = "https://go.atlasdays.app/import/#" + frag; });
     if (!list.length) {
       // A tracker alone: its own heading (and tab title), and no file or note,

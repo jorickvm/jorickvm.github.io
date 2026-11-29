@@ -13,6 +13,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+from collections.abc import Mapping
 from pathlib import Path
 
 from audit_site import PageParser, meta_content
@@ -34,9 +35,17 @@ def arguments() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def page_details(path: str) -> tuple[str, str]:
+def page_details(path: str, rendered: Mapping[str, str] | None = None) -> tuple[str, str]:
+    """A page's title and meta description.
+
+    `rendered` maps site-relative paths to HTML a build has rendered but not
+    yet written; a page missing from it is read from disk.
+    """
+    html = rendered.get(path) if rendered else None
+    if html is None:
+        html = (ROOT / path).read_text(encoding="utf-8")
     parser = PageParser()
-    parser.feed((ROOT / path).read_text(encoding="utf-8"))
+    parser.feed(html)
     descriptions = meta_content(parser, name="description")
     return parser.title, descriptions[0] if descriptions else ""
 
@@ -222,7 +231,9 @@ def short_title(title: str, locale: dict, strings: dict[str, dict[str, str]]) ->
     return title
 
 
-def render_llms(code: str, routes: list[dict[str, object]], published: list[dict]) -> str:
+def render_llms(
+    code: str, routes: list[dict[str, object]], published: list[dict], rendered: Mapping[str, str] | None = None
+) -> str:
     """One locale's llms.txt, in that locale's own language apart from the headings.
 
     Every sentence is existing site copy: the summary is the localized
@@ -236,7 +247,7 @@ def render_llms(code: str, routes: list[dict[str, object]], published: list[dict
     summary = ""
     for index, route in enumerate(routes):
         path = str(route["path"])
-        title, description = page_details(path)
+        title, description = page_details(path, rendered)
         source = split_locale(path)[1]
         if source == "index.html":
             summary = description
@@ -264,15 +275,19 @@ def render_llms(code: str, routes: list[dict[str, object]], published: list[dict
     return "\n".join(lines).rstrip() + "\n"
 
 
-def llms_files(routes: list[dict[str, object]]) -> dict[Path, str]:
+def llms_files(routes: list[dict[str, object]], rendered: Mapping[str, str] | None = None) -> dict[Path, str]:
     """Every llms.txt to write: English at the root, each translation under its prefix.
 
     Split per locale because fetch tools truncate long responses: in a single
     file, a reader would see the English head and never reach its own language.
+    `rendered` is passed through to `page_details`.
     """
     grouped = routes_by_locale(routes)
     published = [load_locales()[code] for code in grouped]
-    return {llms_path(code): render_llms(code, locale_routes, published) for code, locale_routes in grouped.items()}
+    return {
+        llms_path(code): render_llms(code, locale_routes, published, rendered)
+        for code, locale_routes in grouped.items()
+    }
 
 
 def orphan_llms(expected: set[Path]) -> list[Path]:
