@@ -127,14 +127,14 @@
     ]
   }
   </script>
-  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark');var a=false;try{a=new URLSearchParams(location.search).get('from')==='app'}catch(e){}try{var r=new URL(document.referrer);a=a||r.origin===location.origin&&r.searchParams.get('from')==='app'}catch(e){}try{if(a)sessionStorage.setItem('atlasdays-from','app');else a=sessionStorage.getItem('atlasdays-from')==='app'}catch(e){}if(a)d.setAttribute('data-from','app')})()</script>
   <script>window.AtlasDaysPageLocales={"en":{"url":"/learn/ireland-183-day-tax-residency","label":"Read this page in English","dismiss":"Dismiss"},"ja":{"url":"/ja/learn/ireland-183-day-tax-residency","label":"このページを日本語で読む","dismiss":"閉じる"},"nl":{"url":"/nl/learn/ireland-183-day-tax-residency","label":"Lees deze pagina in het Nederlands","dismiss":"Sluiten"},"de":{"url":"/de/learn/ireland-183-day-tax-residency","label":"Diese Seite auf Deutsch lesen","dismiss":"Schließen"},"es":{"url":"/es/learn/ireland-183-day-tax-residency","label":"Lee esta página en español","dismiss":"Cerrar"},"fr":{"url":"/fr/learn/ireland-183-day-tax-residency","label":"Lire cette page en français","dismiss":"Fermer"},"uk":{"url":"/uk/learn/ireland-183-day-tax-residency","label":"Читати цю сторінку українською","dismiss":"Закрити"},"tr":{"url":"/tr/learn/ireland-183-day-tax-residency","label":"Bu sayfayı Türkçe okuyun","dismiss":"Kapat"},"pt":{"url":"/pt/learn/ireland-183-day-tax-residency","label":"Leia esta página em português","dismiss":"Fechar"},"ko":{"url":"/ko/learn/ireland-183-day-tax-residency","label":"이 페이지를 한국어로 읽기","dismiss":"닫기"},"zh-Hant":{"url":"/zh-Hant/learn/ireland-183-day-tax-residency","label":"以繁體中文閱讀本頁","dismiss":"關閉"},"zh-Hans":{"url":"/zh-Hans/learn/ireland-183-day-tax-residency","label":"以简体中文阅读本页","dismiss":"关闭"},"pl":{"url":"/pl/learn/ireland-183-day-tax-residency","label":"Przeczytaj tę stronę po polsku","dismiss":"Zamknij"},"it":{"url":"/it/learn/ireland-183-day-tax-residency","label":"Leggi questa pagina in italiano","dismiss":"Chiudi"}};window.AtlasDaysMatchLocale=function(tag,m){var w=String(tag||'').trim().replace(/_/g,'-').toLowerCase(),c;if(!w)return '';for(c in m)if(c.toLowerCase()===w)return c;var s=function(t){try{return new Intl.Locale(t).maximize().script||''}catch(err){return null}},b=w.split('-')[0],x=s(w);for(c in m){if(c.toLowerCase().split('-')[0]!==b)continue;if(x===null){if(c.indexOf('-')<0)return c;continue}if(s(c)===x)return c}return ''};(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m=window.AtlasDaysPageLocales,e=m[window.AtlasDaysMatchLocale(q,m)];if(e&&e.url!==location.pathname)location.replace(e.url+location.search+location.hash)})()</script>
   <script defer src="../../assets/js/locale-route.js?v=20260830c"></script>
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20260928f" />
   <link rel="stylesheet" href="../../assets/css/article-variants/49dd6e3e3ea5.css?v=20261005a" />
-  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261129b" />
+  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/article-components.css?v=20261129a" />
-  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261006b" />
+  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/site-footer.css?v=20261027h" />
   <link rel="stylesheet" href="../../assets/css/day-calendar.css?v=20261119d" />
 </head>
@@ -151,7 +151,7 @@
       <nav class="top-links" aria-label="Основная навигация">
         <a href="/ru/help/">Справка</a>
         <a href="/ru/learn/" aria-current="page">Правила поездок</a>
-        <a href="/ru/learn/calculators">Калькуляторы</a>
+        <a href="/ru/learn/calculators" data-web-only>Калькуляторы</a>
         <details class="nav-group">
           <summary>
             <span>Примеры использования</span>
@@ -164,7 +164,7 @@
             <a href="/ru/travel-history">История поездок</a>
           </nav>
         </details>
-        <div class="nav-cta-wrap">
+        <div class="nav-cta-wrap" data-web-only>
           <a class="top-cta" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" aria-label="Скачать приложение"><svg class="top-cta-glyph" width="13" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="top-cta-label">Скачать приложение</span></a>
           <a class="nav-qr-popup" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" aria-label="Скачать приложение">
             <img src="../../assets/qr/1a1343d8-332a-4e0b-ad29-931faa87a99c.png" width="164" height="164" alt="" loading="lazy">
@@ -186,7 +186,7 @@
           <a href="/ru/">Главная</a>
           <a href="/ru/help/">Справка</a>
           <a href="/ru/learn/" aria-current="page">Правила поездок</a>
-          <a href="/ru/learn/calculators">Калькуляторы</a>
+          <a href="/ru/learn/calculators" data-web-only>Калькуляторы</a>
           <details class="mobile-nav-group">
             <summary>
               <span>Примеры использования</span>
@@ -212,7 +212,7 @@
       <ul>
         <li><a href="#section-1">Правило</a></li>
         <li><a href="#section-2">Как вести подсчёт</a></li>
-        <li><a href="#calculator">Калькулятор налогового резидентства Ирландии</a></li>
+        <li data-web-only><a href="#calculator">Калькулятор налогового резидентства Ирландии</a></li>
         <li><a href="#280">Почему 280 дней не всегда достаточно</a></li>
         <li><a href="#section-5">Какие дни нужно проверять отдельно</a></li>
         <li><a href="#section-6">Почему резидентство важно</a></li>
@@ -226,14 +226,14 @@
 
     <img class="title-flag" src="/assets/flags/web/ie.webp" alt="Флаг Ирландии" width="56" height="42" />
     <h1>Ирландия: тесты налогового резидентства на 183 и 280 дней</h1>
-    <p class="subtitle">Если вы проводите время в Ирландии и другой стране, дни за два календарных года могут повлиять на налоговое резидентство Ирландии в текущем году. Проверьте свои даты в <a href="#calculator">калькуляторе</a> ниже.</p>
+    <p class="subtitle">Если вы проводите время в Ирландии и другой стране, дни за два календарных года могут повлиять на налоговое резидентство Ирландии в текущем году.<span data-web-only> Проверьте свои даты в <a href="#calculator">калькуляторе</a> ниже.</span></p>
     <p class="verified">Последняя проверка: ноябрь 2026</p>
 
     <div class="tldr">
       <p><strong>Коротко:</strong> Вы становитесь налоговым резидентом Ирландии за год, если находились в стране <strong>183 дня или более в этом налоговом году</strong>. Альтернативный тест — <strong>280 дней или более суммарно за текущий и предыдущий налоговые годы</strong> с <strong>не менее чем 31 днём в текущем году</strong>. Год с 30 днями или менее в этот двухлетний подсчёт не входит. Налоговый год совпадает с календарным. Дни отдельных поездок складываются, и обычно учитывается даже часть дня.</p>
     </div>
 
-    <a class="app-line" data-tracker-preset="residence-ireland-combined" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" data-qr-caption="Сканируйте, чтобы отслеживать на iPhone" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=residence-ireland-combined"><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">Учитывайте дни в Ирландии в AtlasDays</span><span class="app-line-cta">Отслеживать в AtlasDays</span></a>
+    <a class="app-line" data-tracker-preset="residence-ireland-combined" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" data-qr-caption="Сканируйте, чтобы отслеживать на iPhone" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=residence-ireland-combined" data-web-only><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">Учитывайте дни в Ирландии в AtlasDays</span><span class="app-line-cta">Отслеживать в AtlasDays</span></a>
 
     <div class="factbox">
       <dl>
@@ -251,7 +251,7 @@
       <ul>
         <li><a href="#section-1">Правило</a></li>
         <li><a href="#section-2">Как вести подсчёт</a></li>
-        <li><a href="#calculator">Калькулятор налогового резидентства Ирландии</a></li>
+        <li data-web-only><a href="#calculator">Калькулятор налогового резидентства Ирландии</a></li>
         <li><a href="#280">Почему 280 дней не всегда достаточно</a></li>
         <li><a href="#section-5">Какие дни нужно проверять отдельно</a></li>
         <li><a href="#section-6">Почему резидентство важно</a></li>
@@ -278,9 +278,9 @@
       <p><strong>Пример.</strong> Допустим, у вас 150 засчитываемых дней в Ирландии за один год и 140 за следующий.</p>
       <p>Ни один год по отдельности не достигает 183 дней, но за два года выходит 290. Это больше 280, поэтому за второй год вы налоговый резидент Ирландии.</p>
     </div>
-    <h2 id="calculator">Калькулятор налогового резидентства Ирландии</h2>
-    <p>Выберите календарный год и отметьте засчитываемые дни в Ирландии. Результат покажет, набрали ли вы 183 дня за этот год или 280 за него и предыдущий год вместе. Год с 30 днями или менее ничего не добавляет к двухлетнему тесту. Если в этом году было только 30 дней, двухлетний индикатор может показывать 280 или больше, а результат — «Критерий дней не выполнен». Не отмечайте даты, подпадающие под исключение. Выбор статуса резидента, обычное резидентство и резидентство по соглашению проверяются отдельно.</p>
-    <div class="daycal" id="embed-multiYear" data-day-calendar="multiYear" data-cal-placement="embedded" data-cal-preset="{&quot;settings&quot;:{&quot;spec&quot;:&quot;ireland&quot;,&quot;note&quot;:&quot;Ireland tax residence calculator&quot;},&quot;lock&quot;:[],&quot;link&quot;:&quot;multi-ie&quot;,&quot;offer&quot;:&quot;residence-ireland-combined&quot;}">
+    <h2 id="calculator" data-web-only>Калькулятор налогового резидентства Ирландии</h2>
+    <p data-web-only>Выберите календарный год и отметьте засчитываемые дни в Ирландии. Результат покажет, набрали ли вы 183 дня за этот год или 280 за него и предыдущий год вместе. Год с 30 днями или менее ничего не добавляет к двухлетнему тесту. Если в этом году было только 30 дней, двухлетний индикатор может показывать 280 или больше, а результат — «Критерий дней не выполнен». Не отмечайте даты, подпадающие под исключение. Выбор статуса резидента, обычное резидентство и резидентство по соглашению проверяются отдельно.</p>
+    <div class="daycal" id="embed-multiYear" data-day-calendar="multiYear" data-cal-placement="embedded" data-cal-preset="{&quot;settings&quot;:{&quot;spec&quot;:&quot;ireland&quot;,&quot;note&quot;:&quot;Ireland tax residence calculator&quot;},&quot;lock&quot;:[],&quot;link&quot;:&quot;multi-ie&quot;,&quot;offer&quot;:&quot;residence-ireland-combined&quot;}" data-web-only>
       <script type="application/json" data-cal-strings>
 {
   "hintEnd": "Теперь нажмите на другой край поездки.",
@@ -390,7 +390,7 @@
     <h2 id="section-6">Почему резидентство важно</h2>
     <p>Если и резидентство, и домицилий находятся в Ирландии, ирландский налог обычно применяется к общемировым доходам и приросту капитала. Домицилий — страна постоянного дома по общему праву. У резидента с домицилием в другой стране некоторые зарубежные доходы и прирост капитала могут облагаться только при переводе в Ирландию. Нерезидент всё равно может платить налог с ирландских доходов и, при обычном резидентстве, с некоторых зарубежных доходов. Обычное резидентство обычно начинается после трёх последовательных лет налогового резидентства Ирландии и может продолжаться три года после отъезда. Если обе страны считают вас резидентом, проверьте, как применимое соглашение определяет резидентство для своих целей.</p>
 
-    <div class="cta-box">
+    <div class="cta-box" data-web-only>
       <span class="cta-logo">
         <img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="Логотип AtlasDays" width="52" height="52" />
         <img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="Логотип AtlasDays" width="52" height="52" />
@@ -453,7 +453,7 @@
         <div>
           <h2>Полезное</h2>
           <a href="/ru/learn/">Правила поездок</a>
-          <a href="/ru/learn/calculators">Калькуляторы</a>
+          <a href="/ru/learn/calculators" data-web-only>Калькуляторы</a>
           <a href="/ru/learn/guides">Руководства</a>
           <a href="/ru/help/">Справка</a>
         </div>
@@ -475,10 +475,10 @@
 
   <script src="../../assets/js/theme.js?v=20260714a"></script>
   <script>window.AtlasDaysNavStrings={"menuOpen":"Открыть меню навигации","menuClose":"Закрыть меню навигации"};</script>
-  <script src="../../assets/js/navigation.js?v=20261129c"></script>
+  <script src="../../assets/js/navigation.js?v=20261130a"></script>
   <script defer src="../../assets/js/rules/multi-year.js?v=20261029a"></script>
   <script defer src="../../assets/js/calculator-usage.js?v=20261124a" data-endpoint="https://atlasdays-calculator-usage.jorickvm.workers.dev/collect"></script>
-  <script defer src="../../assets/js/day-calendar.js?v=20261120b"></script>
+  <script defer src="../../assets/js/day-calendar.js?v=20261130a"></script>
   <!-- Cloudflare Web Analytics -->
   <script>/* Analytics loader; ?notrack switches it off in this browser, ?notrack=off back on. */
   (function(){var off=false,a=null;try{a=new URLSearchParams(location.search).get('notrack');if(a==='off')localStorage.removeItem('atlasdays-notrack');else if(a!==null)localStorage.setItem('atlasdays-notrack','1');off=!!localStorage.getItem('atlasdays-notrack')}catch(e){}if(a!==null)console.info('AtlasDays analytics '+(off?'off':'on')+' in this browser');if(off)return;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "1488e163b83a4eee81b63340359b6566"}');document.body.appendChild(s)})();

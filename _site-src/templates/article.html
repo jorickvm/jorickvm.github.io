@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 {{METADATA}}
 {{STRUCTURED_DATA}}
-  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>{{LOCALE_ROUTING}}
+  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark');var a=false;try{a=new URLSearchParams(location.search).get('from')==='app'}catch(e){}try{var r=new URL(document.referrer);a=a||r.origin===location.origin&&r.searchParams.get('from')==='app'}catch(e){}try{if(a)sessionStorage.setItem('atlasdays-from','app');else a=sessionStorage.getItem('atlasdays-from')==='app'}catch(e){}if(a)d.setAttribute('data-from','app')})()</script>{{LOCALE_ROUTING}}
 {{STYLESHEETS}}{{HEAD_EXTRA}}
 </head>
 <body>

@@ -127,14 +127,14 @@
     ]
   }
   </script>
-  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark');var a=false;try{a=new URLSearchParams(location.search).get('from')==='app'}catch(e){}try{var r=new URL(document.referrer);a=a||r.origin===location.origin&&r.searchParams.get('from')==='app'}catch(e){}try{if(a)sessionStorage.setItem('atlasdays-from','app');else a=sessionStorage.getItem('atlasdays-from')==='app'}catch(e){}if(a)d.setAttribute('data-from','app')})()</script>
   <script>window.AtlasDaysPageLocales={"en":{"url":"/learn/australia-citizenship-residence-requirement","label":"Read this page in English","dismiss":"Dismiss"},"nl":{"url":"/nl/learn/australia-citizenship-residence-requirement","label":"Lees deze pagina in het Nederlands","dismiss":"Sluiten"},"de":{"url":"/de/learn/australia-citizenship-residence-requirement","label":"Diese Seite auf Deutsch lesen","dismiss":"Schließen"},"es":{"url":"/es/learn/australia-citizenship-residence-requirement","label":"Lee esta página en español","dismiss":"Cerrar"},"fr":{"url":"/fr/learn/australia-citizenship-residence-requirement","label":"Lire cette page en français","dismiss":"Fermer"},"ru":{"url":"/ru/learn/australia-citizenship-residence-requirement","label":"Читать эту страницу на русском","dismiss":"Закрыть"},"uk":{"url":"/uk/learn/australia-citizenship-residence-requirement","label":"Читати цю сторінку українською","dismiss":"Закрити"},"tr":{"url":"/tr/learn/australia-citizenship-residence-requirement","label":"Bu sayfayı Türkçe okuyun","dismiss":"Kapat"},"pt":{"url":"/pt/learn/australia-citizenship-residence-requirement","label":"Leia esta página em português","dismiss":"Fechar"},"ko":{"url":"/ko/learn/australia-citizenship-residence-requirement","label":"이 페이지를 한국어로 읽기","dismiss":"닫기"},"zh-Hant":{"url":"/zh-Hant/learn/australia-citizenship-residence-requirement","label":"以繁體中文閱讀本頁","dismiss":"關閉"},"zh-Hans":{"url":"/zh-Hans/learn/australia-citizenship-residence-requirement","label":"以简体中文阅读本页","dismiss":"关闭"},"pl":{"url":"/pl/learn/australia-citizenship-residence-requirement","label":"Przeczytaj tę stronę po polsku","dismiss":"Zamknij"},"it":{"url":"/it/learn/australia-citizenship-residence-requirement","label":"Leggi questa pagina in italiano","dismiss":"Chiudi"}};window.AtlasDaysMatchLocale=function(tag,m){var w=String(tag||'').trim().replace(/_/g,'-').toLowerCase(),c;if(!w)return '';for(c in m)if(c.toLowerCase()===w)return c;var s=function(t){try{return new Intl.Locale(t).maximize().script||''}catch(err){return null}},b=w.split('-')[0],x=s(w);for(c in m){if(c.toLowerCase().split('-')[0]!==b)continue;if(x===null){if(c.indexOf('-')<0)return c;continue}if(s(c)===x)return c}return ''};(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m=window.AtlasDaysPageLocales,e=m[window.AtlasDaysMatchLocale(q,m)];if(e&&e.url!==location.pathname)location.replace(e.url+location.search+location.hash)})()</script>
   <script defer src="../../assets/js/locale-route.js?v=20260830c"></script>
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20260928f" />
   <link rel="stylesheet" href="../../assets/css/article-variants/49dd6e3e3ea5.css?v=20261005a" />
-  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261129b" />
+  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/article-components.css?v=20261129a" />
-  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261006b" />
+  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/site-footer.css?v=20261027h" />
   <link rel="stylesheet" href="../../assets/css/day-calendar.css?v=20261119d" />
 </head>
@@ -151,7 +151,7 @@
       <nav class="top-links" aria-label="メインナビゲーション">
         <a href="/ja/help/">ヘルプセンター</a>
         <a href="/ja/learn/" aria-current="page">旅行ルール</a>
-        <a href="/ja/learn/calculators">計算機</a>
+        <a href="/ja/learn/calculators" data-web-only>計算機</a>
         <details class="nav-group">
           <summary>
             <span>活用例</span>
@@ -164,7 +164,7 @@
             <a href="/ja/travel-history">旅行履歴</a>
           </nav>
         </details>
-        <div class="nav-cta-wrap">
+        <div class="nav-cta-wrap" data-web-only>
           <a class="top-cta" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" aria-label="アプリを入手"><svg class="top-cta-glyph" width="13" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="top-cta-label">アプリを入手</span></a>
           <a class="nav-qr-popup" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" aria-label="アプリを入手">
             <img src="../../assets/qr/63812983-82c6-4aa2-8078-679f24f007ec.png" width="164" height="164" alt="" loading="lazy">
@@ -186,7 +186,7 @@
           <a href="/ja/">ホーム</a>
           <a href="/ja/help/">ヘルプセンター</a>
           <a href="/ja/learn/" aria-current="page">旅行ルール</a>
-          <a href="/ja/learn/calculators">計算機</a>
+          <a href="/ja/learn/calculators" data-web-only>計算機</a>
           <details class="mobile-nav-group">
             <summary>
               <span>活用例</span>
@@ -212,7 +212,7 @@
       <ul>
         <li><a href="#section-1">規定</a></li>
         <li><a href="#section-2">数え方</a></li>
-        <li><a href="#calculator">オーストラリア市民権の不在日数計算機</a></li>
+        <li data-web-only><a href="#calculator">オーストラリア市民権の不在日数計算機</a></li>
         <li><a href="#section-4">どの領域がオーストラリアに含まれますか？</a></li>
         <li><a href="#section-5">日数以外の要件</a></li>
         <li><a href="#section-6">よくある質問</a></li>
@@ -222,11 +222,11 @@
     <nav class="breadcrumb"><a href="/ja/">AtlasDays</a> / <a href="/ja/learn/">旅行ルール</a> / オーストラリア</nav>
     <img class="title-flag" src="/assets/flags/web/au.webp" alt="オーストラリアの国旗" width="56" height="42" />
     <h1>オーストラリア市民権：国外滞在365日と90日の上限</h1>
-    <p class="subtitle">市民権の一般居住要件には、4年間で365日、最後の1年で90日という2つの国外滞在上限があります。どちらも、合法的な居住と永住資格の要件に加えて適用されます。下の<a href="#calculator">計算機</a>で滞在日数を確認できます。</p>
+    <p class="subtitle">市民権の一般居住要件には、4年間で365日、最後の1年で90日という2つの国外滞在上限があります。どちらも、合法的な居住と永住資格の要件に加えて適用されます。<span data-web-only>下の<a href="#calculator">計算機</a>で滞在日数を確認できます。</span></p>
     <p class="verified">最終確認：2026年9月</p>
     <div class="tldr"><p><strong>要点：</strong>付与によるオーストラリア市民権の申請には、<strong>申請直前の4年間</strong>、有効なビザでオーストラリアに居住し、その<strong>最後の12か月</strong>は永住ビザまたは特別カテゴリー（サブクラス444）ビザを保有している必要があります。この履歴には、4年間の国外滞在が<strong>12か月以内</strong>、最後の12か月が<strong>90日以内</strong>という2つの上限があります。どちらの期間も申請日の直前までを数えます。</p></div>
 
-    <a class="app-line" data-tracker-preset="citizenship-australia-combined" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" data-qr-caption="iPhoneで読み取って記録する" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=citizenship-australia-combined"><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">AtlasDaysで市民権の2つの国外滞在上限を確認</span><span class="app-line-cta">AtlasDaysで記録する</span></a>
+    <a class="app-line" data-tracker-preset="citizenship-australia-combined" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" data-qr-caption="iPhoneで読み取って記録する" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=citizenship-australia-combined" data-web-only><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">AtlasDaysで市民権の2つの国外滞在上限を確認</span><span class="app-line-cta">AtlasDaysで記録する</span></a>
     <div class="factbox"><dl>
       <div><dt>4年間の上限</dt><dd>国外滞在は12か月以内。365日として計算</dd></div><div><dt>最後の1年の上限</dt><dd>国外滞在は90日以内</dd></div>
       <div><dt>1日として数える条件</dt><dd>丸1日オーストラリア国外にいる</dd></div><div><dt>その他の条件</dt><dd>4年間の合法的な居住、最後の12か月は永住ビザまたは対象となる特別カテゴリービザ</dd></div>
@@ -254,9 +254,9 @@
       <p>代わりに2026年9月15日に申請すると、期間は2025年9月15日に始まり、最初の旅行の9月13日と14日が外れます。合計は89日に下がります。4年間の期間も同じ2週間動くため、その合計も再確認します。</p></div>
     <p>内務省は予定申請日の結果を見積もるResidence Calculatorを公開しています。旅行記録のほか、合法的な居住と永住資格の日付も入力します。申請前に入力を確認してください。内務省は自ら保有する記録で判定します。</p>
     <div class="example"><p><strong>両方の合計を確認。</strong>最初の3年間に275日、最後の1年に90日国外にいれば、4年間の合計は365日です。通常の数値上限をどちらも満たします。最初が270日、直近が91日なら全体は361日だけですが、最後の1年を超えます。最初が276日、直近が90日なら合計366日で、長期の上限だけを超えます。</p></div>
-    <h2 id="calculator">オーストラリア市民権の不在日数計算機</h2>
-    <p>オーストラリアを出国した日をタップし、次に帰国した日をタップしてください。計算機は申請日より前の4年間に国外で過ごした丸一日を数え、365日と比べます。2本目のバーでは、その期間のうち直近12か月を90日と比べます。</p>
-    <div class="daycal" id="embed-ukIlr" data-day-calendar="ukIlr" data-cal-placement="embedded" data-cal-preset="{&quot;settings&quot;:{&quot;home&quot;:[&quot;AU&quot;,&quot;CC&quot;,&quot;CX&quot;,&quot;HM&quot;,&quot;NF&quot;],&quot;years&quot;:4,&quot;limit&quot;:365,&quot;recent&quot;:90,&quot;before&quot;:true,&quot;note&quot;:&quot;Australian citizenship absence calculator&quot;},&quot;lock&quot;:[],&quot;link&quot;:&quot;citizenship-au&quot;,&quot;offer&quot;:&quot;citizenship-australia-combined&quot;}">
+    <h2 id="calculator" data-web-only>オーストラリア市民権の不在日数計算機</h2>
+    <p data-web-only>オーストラリアを出国した日をタップし、次に帰国した日をタップしてください。計算機は申請日より前の4年間に国外で過ごした丸一日を数え、365日と比べます。2本目のバーでは、その期間のうち直近12か月を90日と比べます。</p>
+    <div class="daycal" id="embed-ukIlr" data-day-calendar="ukIlr" data-cal-placement="embedded" data-cal-preset="{&quot;settings&quot;:{&quot;home&quot;:[&quot;AU&quot;,&quot;CC&quot;,&quot;CX&quot;,&quot;HM&quot;,&quot;NF&quot;],&quot;years&quot;:4,&quot;limit&quot;:365,&quot;recent&quot;:90,&quot;before&quot;:true,&quot;note&quot;:&quot;Australian citizenship absence calculator&quot;},&quot;lock&quot;:[],&quot;link&quot;:&quot;citizenship-au&quot;,&quot;offer&quot;:&quot;citizenship-australia-combined&quot;}" data-web-only>
       <script type="application/json" data-cal-strings>
 {
   "hintStart": "オーストラリアを出国した日をタップし、次に帰国した日をタップしてください。",
@@ -337,7 +337,7 @@
     <h2 id="section-5">日数以外の要件</h2>
     <p>国外滞在上限は要件の一部にすぎません。4年間の合法的な資格と最後の1年間の永住資格は別の条件であり、付与による市民権には居住以外の要件もあります。どちらかの上限に近い場合は、計算だけでなく、内務省の指針または移民アドバイザーに確認してください。</p>
     <p>同じ国外滞在でも、オーストラリアのほかの制度では異なる期間や基準が適用されます。永住ビザの旅行権限には独自の期間があります。<a href="/ja/learn/australia-resident-return-visa-residence">Resident Return Visaの居住要件</a>を参照してください。税務では所得年度を使い、滞在の数え方も異なります。<a href="/ja/learn/australia-183-day-tax-residency">オーストラリアの183日税務上の居住ルール</a>を参照してください。</p>
-    <div class="cta-box"><span class="cta-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="AtlasDaysのロゴ" width="52" height="52" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="AtlasDaysのロゴ" width="52" height="52" /></span>
+    <div class="cta-box" data-web-only><span class="cta-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="AtlasDaysのロゴ" width="52" height="52" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="AtlasDaysのロゴ" width="52" height="52" /></span>
       <h2>AtlasDaysで市民権の2つの国外滞在上限を確認</h2><p>旅行を一度記録すれば、<strong>オーストラリア帰化の国外滞在日数制限</strong>プリセットが4年間と最後の1年の上限を1つのトラッカーで確認します。データはiPhone上で非公開のまま処理され、どちらかの枠がなくなる前に警告します。</p>
       <a class="cta-btn" data-tracker-preset="citizenship-australia-combined" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" data-qr-caption="iPhoneで読み取って記録する" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=citizenship-australia-combined">AtlasDaysで記録する</a></div>
     <h2 id="section-6">よくある質問</h2>
@@ -388,7 +388,7 @@
         <div>
           <h2>お役立ち情報</h2>
           <a href="/ja/learn/">旅行ルール</a>
-          <a href="/ja/learn/calculators">計算機</a>
+          <a href="/ja/learn/calculators" data-web-only>計算機</a>
           <a href="/ja/learn/guides">ガイド</a>
           <a href="/ja/help/">ヘルプセンター</a>
         </div>
@@ -410,10 +410,10 @@
 
   <script src="../../assets/js/theme.js?v=20260714a"></script>
   <script>window.AtlasDaysNavStrings={"menuOpen":"ナビゲーションメニューを開く","menuClose":"ナビゲーションメニューを閉じる"};</script>
-  <script src="../../assets/js/navigation.js?v=20261129c"></script>
+  <script src="../../assets/js/navigation.js?v=20261130a"></script>
   <script defer src="../../assets/js/rules/uk-ilr.js?v=20261028b"></script>
   <script defer src="../../assets/js/calculator-usage.js?v=20261124a" data-endpoint="https://atlasdays-calculator-usage.jorickvm.workers.dev/collect"></script>
-  <script defer src="../../assets/js/day-calendar.js?v=20261120b"></script>
+  <script defer src="../../assets/js/day-calendar.js?v=20261130a"></script>
   <!-- Cloudflare Web Analytics -->
   <script>/* Analytics loader; ?notrack switches it off in this browser, ?notrack=off back on. */
   (function(){var off=false,a=null;try{a=new URLSearchParams(location.search).get('notrack');if(a==='off')localStorage.removeItem('atlasdays-notrack');else if(a!==null)localStorage.setItem('atlasdays-notrack','1');off=!!localStorage.getItem('atlasdays-notrack')}catch(e){}if(a!==null)console.info('AtlasDays analytics '+(off?'off':'on')+' in this browser');if(off)return;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "1488e163b83a4eee81b63340359b6566"}');document.body.appendChild(s)})();

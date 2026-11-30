@@ -125,14 +125,14 @@
     ]
   }
   </script>
-  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark');var a=false;try{a=new URLSearchParams(location.search).get('from')==='app'}catch(e){}try{var r=new URL(document.referrer);a=a||r.origin===location.origin&&r.searchParams.get('from')==='app'}catch(e){}try{if(a)sessionStorage.setItem('atlasdays-from','app');else a=sessionStorage.getItem('atlasdays-from')==='app'}catch(e){}if(a)d.setAttribute('data-from','app')})()</script>
   <script>window.AtlasDaysPageLocales={"en":{"url":"/learn/nz-super-overseas-absence","label":"Read this page in English","dismiss":"Dismiss"},"ja":{"url":"/ja/learn/nz-super-overseas-absence","label":"このページを日本語で読む","dismiss":"閉じる"},"nl":{"url":"/nl/learn/nz-super-overseas-absence","label":"Lees deze pagina in het Nederlands","dismiss":"Sluiten"},"de":{"url":"/de/learn/nz-super-overseas-absence","label":"Diese Seite auf Deutsch lesen","dismiss":"Schließen"},"es":{"url":"/es/learn/nz-super-overseas-absence","label":"Lee esta página en español","dismiss":"Cerrar"},"fr":{"url":"/fr/learn/nz-super-overseas-absence","label":"Lire cette page en français","dismiss":"Fermer"},"ru":{"url":"/ru/learn/nz-super-overseas-absence","label":"Читать эту страницу на русском","dismiss":"Закрыть"},"uk":{"url":"/uk/learn/nz-super-overseas-absence","label":"Читати цю сторінку українською","dismiss":"Закрити"},"tr":{"url":"/tr/learn/nz-super-overseas-absence","label":"Bu sayfayı Türkçe okuyun","dismiss":"Kapat"},"pt":{"url":"/pt/learn/nz-super-overseas-absence","label":"Leia esta página em português","dismiss":"Fechar"},"ko":{"url":"/ko/learn/nz-super-overseas-absence","label":"이 페이지를 한국어로 읽기","dismiss":"닫기"},"zh-Hant":{"url":"/zh-Hant/learn/nz-super-overseas-absence","label":"以繁體中文閱讀本頁","dismiss":"關閉"},"pl":{"url":"/pl/learn/nz-super-overseas-absence","label":"Przeczytaj tę stronę po polsku","dismiss":"Zamknij"},"it":{"url":"/it/learn/nz-super-overseas-absence","label":"Leggi questa pagina in italiano","dismiss":"Chiudi"}};window.AtlasDaysMatchLocale=function(tag,m){var w=String(tag||'').trim().replace(/_/g,'-').toLowerCase(),c;if(!w)return '';for(c in m)if(c.toLowerCase()===w)return c;var s=function(t){try{return new Intl.Locale(t).maximize().script||''}catch(err){return null}},b=w.split('-')[0],x=s(w);for(c in m){if(c.toLowerCase().split('-')[0]!==b)continue;if(x===null){if(c.indexOf('-')<0)return c;continue}if(s(c)===x)return c}return ''};(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m=window.AtlasDaysPageLocales,e=m[window.AtlasDaysMatchLocale(q,m)];if(e&&e.url!==location.pathname)location.replace(e.url+location.search+location.hash)})()</script>
   <script defer src="../../assets/js/locale-route.js?v=20260830c"></script>
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20260928f" />
   <link rel="stylesheet" href="../../assets/css/article-variants/49dd6e3e3ea5.css?v=20261005a" />
-  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261129b" />
+  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/article-components.css?v=20261129a" />
-  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261006b" />
+  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/site-footer.css?v=20261027h" />
 </head>
 <body>
@@ -148,7 +148,7 @@
       <nav class="top-links" aria-label="主导航">
         <a href="/zh-Hans/help/">帮助中心</a>
         <a href="/zh-Hans/learn/" aria-current="page">旅行规定</a>
-        <a href="/zh-Hans/learn/calculators">计算器</a>
+        <a href="/zh-Hans/learn/calculators" data-web-only>计算器</a>
         <details class="nav-group">
           <summary>
             <span>使用场景</span>
@@ -161,7 +161,7 @@
             <a href="/zh-Hans/travel-history">旅行记录</a>
           </nav>
         </details>
-        <div class="nav-cta-wrap">
+        <div class="nav-cta-wrap" data-web-only>
           <a class="top-cta" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8" aria-label="下载 App"><svg class="top-cta-glyph" width="13" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="top-cta-label">下载 App</span></a>
           <a class="nav-qr-popup" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8" aria-label="下载 App">
             <img src="../../assets/qrcode-appstore.png" width="164" height="164" alt="" loading="lazy">
@@ -183,7 +183,7 @@
           <a href="/zh-Hans/">首页</a>
           <a href="/zh-Hans/help/">帮助中心</a>
           <a href="/zh-Hans/learn/" aria-current="page">旅行规定</a>
-          <a href="/zh-Hans/learn/calculators">计算器</a>
+          <a href="/zh-Hans/learn/calculators" data-web-only>计算器</a>
           <details class="mobile-nav-group">
             <summary>
               <span>使用场景</span>
@@ -227,7 +227,7 @@
       <p><strong>重点：</strong>符合资格的 NZ Super 领取人暂时离境时，在<strong>最多 26 周</strong>（即 <strong>182 天</strong>）的期间内，通常可以继续领取给付。Work and Income 计算离境期间时，不计出境日和返回日。这是每次离境各自适用的期间，不是每年的出行额度。通常居住的要求和返回条件仍然适用。</p>
     </div>
 
-    <a class="app-line" data-tracker-preset="benefit-nz-super-absence" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8" data-qr-caption="扫码后在 iPhone 上追踪" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=benefit-nz-super-absence"><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">用 AtlasDays 追踪 NZ Super 海外停留</span><span class="app-line-cta">在 AtlasDays 中追踪</span></a>
+    <a class="app-line" data-tracker-preset="benefit-nz-super-absence" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8" data-qr-caption="扫码后在 iPhone 上追踪" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=benefit-nz-super-absence" data-web-only><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">用 AtlasDays 追踪 NZ Super 海外停留</span><span class="app-line-cta">在 AtlasDays 中追踪</span></a>
 
     <div class="factbox">
       <dl>
@@ -258,7 +258,7 @@
     <h2 id="section-3">天数之外</h2>
     <p>出行计划以及返回计划的任何变动，都要告知 Work and Income。主要指引要求离境期间仍维持通常居住。如果把日常住所迁往国外，涉及的可能是养老金的可携带安排，或与其他国家签订的协议。接受医疗和从事人道工作，也另有规定。</p><p>额外补助适用的海外期限可能比 NZ Super 本身更短，部分依旧规保留下来的伴侣给付安排也有各自的规则。请逐项确认每一笔给付，不要以为家里的所有给付都会照常发放。返回时，主管机关可能会询问出行日期，以及在国外领取的福利或养老金。请把这些佐证资料和旅行记录放在一起保存。</p>
 
-    <div class="cta-box">
+    <div class="cta-box" data-web-only>
       <span class="cta-logo">
         <img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="AtlasDays 标志" width="52" height="52" />
         <img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="AtlasDays 标志" width="52" height="52" />
@@ -292,7 +292,7 @@
         <a class="rule-card" href="/zh-Hans/learn/new-zealand-183-day-tax-residency"><img class="rule-flag" src="/assets/flags/web/nz.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>新西兰的 183 天税务居民规定</strong></span></a>
         <a class="rule-card" href="/zh-Hans/learn/new-zealand-citizenship-presence-requirement"><img class="rule-flag" src="/assets/flags/web/nz.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>新西兰入籍的 1,350 天居住要求</strong></span></a>
         <a class="rule-card" href="/zh-Hans/learn/residence-permit-citizenship-absence-rules"><span class="rule-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="rule-text"><strong>各国居留许可与入籍离境规定</strong></span></a>
-        <a class="rule-card" href="/zh-Hans/learn/new-zealand-citizenship-calculator"><img class="rule-flag" src="/assets/flags/web/nz.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>新西兰入籍申请停留天数计算器</strong></span></a>
+        <a class="rule-card" href="/zh-Hans/learn/new-zealand-citizenship-calculator" data-web-only><img class="rule-flag" src="/assets/flags/web/nz.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>新西兰入籍申请停留天数计算器</strong></span></a>
         <a class="rule-card" href="/zh-Hans/learn/australia-resident-return-visa-residence"><img class="rule-flag" src="/assets/flags/web/au.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>澳大利亚居民回程签证的 730 天规定</strong></span></a>
       </div>
     </nav>
@@ -320,7 +320,7 @@
         <div>
           <h2>实用资源</h2>
           <a href="/zh-Hans/learn/">旅行规定</a>
-          <a href="/zh-Hans/learn/calculators">计算器</a>
+          <a href="/zh-Hans/learn/calculators" data-web-only>计算器</a>
           <a href="/zh-Hans/learn/guides">指南</a>
           <a href="/zh-Hans/help/">帮助中心</a>
         </div>
@@ -342,7 +342,7 @@
 
   <script src="../../assets/js/theme.js?v=20260714a"></script>
   <script>window.AtlasDaysNavStrings={"menuOpen":"打开导航菜单","menuClose":"关闭导航菜单"};</script>
-  <script src="../../assets/js/navigation.js?v=20261129c"></script>
+  <script src="../../assets/js/navigation.js?v=20261130a"></script>
   <!-- Cloudflare Web Analytics -->
   <script>/* Analytics loader; ?notrack switches it off in this browser, ?notrack=off back on. */
   (function(){var off=false,a=null;try{a=new URLSearchParams(location.search).get('notrack');if(a==='off')localStorage.removeItem('atlasdays-notrack');else if(a!==null)localStorage.setItem('atlasdays-notrack','1');off=!!localStorage.getItem('atlasdays-notrack')}catch(e){}if(a!==null)console.info('AtlasDays analytics '+(off?'off':'on')+' in this browser');if(off)return;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "1488e163b83a4eee81b63340359b6566"}');document.body.appendChild(s)})();

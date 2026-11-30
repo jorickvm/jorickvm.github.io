@@ -126,14 +126,14 @@
     ]
   }
   </script>
-  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark');var a=false;try{a=new URLSearchParams(location.search).get('from')==='app'}catch(e){}try{var r=new URL(document.referrer);a=a||r.origin===location.origin&&r.searchParams.get('from')==='app'}catch(e){}try{if(a)sessionStorage.setItem('atlasdays-from','app');else a=sessionStorage.getItem('atlasdays-from')==='app'}catch(e){}if(a)d.setAttribute('data-from','app')})()</script>
   <script>window.AtlasDaysPageLocales={"en":{"url":"/learn/uk-ilr-absence-limit","label":"Read this page in English","dismiss":"Dismiss"},"ja":{"url":"/ja/learn/uk-ilr-absence-limit","label":"このページを日本語で読む","dismiss":"閉じる"},"nl":{"url":"/nl/learn/uk-ilr-absence-limit","label":"Lees deze pagina in het Nederlands","dismiss":"Sluiten"},"de":{"url":"/de/learn/uk-ilr-absence-limit","label":"Diese Seite auf Deutsch lesen","dismiss":"Schließen"},"fr":{"url":"/fr/learn/uk-ilr-absence-limit","label":"Lire cette page en français","dismiss":"Fermer"},"ru":{"url":"/ru/learn/uk-ilr-absence-limit","label":"Читать эту страницу на русском","dismiss":"Закрыть"},"uk":{"url":"/uk/learn/uk-ilr-absence-limit","label":"Читати цю сторінку українською","dismiss":"Закрити"},"tr":{"url":"/tr/learn/uk-ilr-absence-limit","label":"Bu sayfayı Türkçe okuyun","dismiss":"Kapat"},"pt":{"url":"/pt/learn/uk-ilr-absence-limit","label":"Leia esta página em português","dismiss":"Fechar"},"ko":{"url":"/ko/learn/uk-ilr-absence-limit","label":"이 페이지를 한국어로 읽기","dismiss":"닫기"},"zh-Hant":{"url":"/zh-Hant/learn/uk-ilr-absence-limit","label":"以繁體中文閱讀本頁","dismiss":"關閉"},"zh-Hans":{"url":"/zh-Hans/learn/uk-ilr-absence-limit","label":"以简体中文阅读本页","dismiss":"关闭"},"pl":{"url":"/pl/learn/uk-ilr-absence-limit","label":"Przeczytaj tę stronę po polsku","dismiss":"Zamknij"},"it":{"url":"/it/learn/uk-ilr-absence-limit","label":"Leggi questa pagina in italiano","dismiss":"Chiudi"}};window.AtlasDaysMatchLocale=function(tag,m){var w=String(tag||'').trim().replace(/_/g,'-').toLowerCase(),c;if(!w)return '';for(c in m)if(c.toLowerCase()===w)return c;var s=function(t){try{return new Intl.Locale(t).maximize().script||''}catch(err){return null}},b=w.split('-')[0],x=s(w);for(c in m){if(c.toLowerCase().split('-')[0]!==b)continue;if(x===null){if(c.indexOf('-')<0)return c;continue}if(s(c)===x)return c}return ''};(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m=window.AtlasDaysPageLocales,e=m[window.AtlasDaysMatchLocale(q,m)];if(e&&e.url!==location.pathname)location.replace(e.url+location.search+location.hash)})()</script>
   <script defer src="../../assets/js/locale-route.js?v=20260830c"></script>
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20260928f" />
   <link rel="stylesheet" href="../../assets/css/article-variants/49dd6e3e3ea5.css?v=20261005a" />
-  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261129b" />
+  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/article-components.css?v=20261129a" />
-  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261006b" />
+  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/site-footer.css?v=20261027h" />
 </head>
 <body>
@@ -149,7 +149,7 @@
       <nav class="top-links" aria-label="Navegación principal">
         <a href="/es/help/">Centro de ayuda</a>
         <a href="/es/learn/" aria-current="page">Reglas de viaje</a>
-        <a href="/es/learn/calculators">Calculadoras</a>
+        <a href="/es/learn/calculators" data-web-only>Calculadoras</a>
         <details class="nav-group">
           <summary>
             <span>Casos de uso</span>
@@ -162,7 +162,7 @@
             <a href="/es/travel-history">Historial de viajes</a>
           </nav>
         </details>
-        <div class="nav-cta-wrap">
+        <div class="nav-cta-wrap" data-web-only>
           <a class="top-cta" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" aria-label="Descargar la app"><svg class="top-cta-glyph" width="13" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="top-cta-label">Descargar la app</span></a>
           <a class="nav-qr-popup" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" aria-label="Descargar la app">
             <img src="../../assets/qr/63812983-82c6-4aa2-8078-679f24f007ec.png" width="164" height="164" alt="" loading="lazy">
@@ -184,7 +184,7 @@
           <a href="/es/">Inicio</a>
           <a href="/es/help/">Centro de ayuda</a>
           <a href="/es/learn/" aria-current="page">Reglas de viaje</a>
-          <a href="/es/learn/calculators">Calculadoras</a>
+          <a href="/es/learn/calculators" data-web-only>Calculadoras</a>
           <details class="mobile-nav-group">
             <summary>
               <span>Casos de uso</span>
@@ -225,14 +225,14 @@
     </nav>
     <img class="title-flag" src="/assets/flags/web/gb.webp" alt="Bandera del Reino Unido" width="56" height="42" />
     <h1>Ausencias para el ILR británico: 180 días en cualquier período de 12 meses</h1>
-    <p class="subtitle">El permiso de residencia indefinida (ILR) te permite establecerte de forma permanente en el Reino Unido. En vías como Skilled Worker, tienes que demostrar residencia continuada durante los años exigidos por esa vía. Pasar demasiados días fuera del país durante ese período puede interrumpirla. Comprueba tus propios días con la <a href="/es/learn/uk-ilr-absence-calculator">calculadora</a>.</p>
+    <p class="subtitle">El permiso de residencia indefinida (ILR) te permite establecerte de forma permanente en el Reino Unido. En vías como Skilled Worker, tienes que demostrar residencia continuada durante los años exigidos por esa vía. Pasar demasiados días fuera del país durante ese período puede interrumpirla.<span data-web-only> Comprueba tus propios días con la <a href="/es/learn/uk-ilr-absence-calculator">calculadora</a>.</span></p>
     <p class="verified">Última comprobación: noviembre de 2026</p>
 
     <div class="tldr">
       <p><strong>En resumen:</strong> según la regla móvil ordinaria del Appendix Continuous Residence, no puedes pasar <strong>más de 180 días fuera del Reino Unido en cualquier período de 12 meses</strong>. La ventana es móvil y no se reinicia el 1 de enero ni en el aniversario de tu visado. Solo cuentan los <strong>días completos</strong> fuera, así que las fechas de salida y regreso no son días de ausencia.</p>
     </div>
 
-    <a class="app-line" data-tracker-preset="citizenship-uk-ilr-absence" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" data-qr-caption="Escanea para llevar el control en tu iPhone" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=citizenship-uk-ilr-absence"><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">Controla tus ausencias del Reino Unido con AtlasDays</span><span class="app-line-cta">Llevar el control en AtlasDays</span></a>
+    <a class="app-line" data-tracker-preset="citizenship-uk-ilr-absence" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" data-qr-caption="Escanea para llevar el control en tu iPhone" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=citizenship-uk-ilr-absence" data-web-only><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">Controla tus ausencias del Reino Unido con AtlasDays</span><span class="app-line-cta">Llevar el control en AtlasDays</span></a>
     <div class="factbox">
       <dl>
         <div><dt>Límite</dt><dd>Como máximo 180 días fuera del Reino Unido en cualquier período de 12 meses</dd></div>
@@ -266,7 +266,7 @@
       <p><strong>Los mismos viajes, una semana menos.</strong> Si vuelves del segundo viaje el 25 de enero, este dura 84 días y la peor ventana de 12 meses contiene <strong>175 días</strong>, dentro del límite.</p>
     </div>
     <p>Para comprobar un historial, toma cada ventana de 12 meses que pueda contener la mayor acumulación de ausencias y suma todos los días completos fuera de ella. Un viaje que cruza el borde de una ventana solo aporta los días comprendidos dentro.</p>
-    <p class="calc-callout">La <a href="/es/learn/uk-ilr-absence-calculator">calculadora de ausencias para el ILR</a> suma los días completos en un período de 12 meses que termina en la fecha elegida. En el ejemplo, seleccionar el 1 de marzo incluye ambos viajes. Para evaluar todo tu historial, repite la comprobación en períodos anteriores dentro del período computable, sobre todo cuando varias ausencias están próximas entre sí.</p>
+    <p class="calc-callout" data-web-only>La <a href="/es/learn/uk-ilr-absence-calculator">calculadora de ausencias para el ILR</a> suma los días completos en un período de 12 meses que termina en la fecha elegida. En el ejemplo, seleccionar el 1 de marzo incluye ambos viajes. Para evaluar todo tu historial, repite la comprobación en períodos anteriores dentro del período computable, sobre todo cuando varias ausencias están próximas entre sí.</p>
 
     <h2 id="cuenta-los-d-as-completos-fuera-del-pa-s">Cuenta los días completos fuera del país</h2>
     <p>La guía del Home Office solo cuenta los días completos fuera del Reino Unido. Una ausencia de menos de 24 horas no cuenta, ni tampoco las fechas de salida y regreso. La propia guía ofrece un ejemplo: si inicias el regreso al Reino Unido el día 180 de una ausencia y llegas el día 181, el día 181 no se considera ausencia y el total no supera 180.</p>
@@ -300,7 +300,7 @@
     <h2 id="m-s-all-del-recuento-de-d-as">Más allá del recuento de días</h2>
     <p>El recuento de ausencias es una parte de la residencia continuada. También debes acreditar residencia legal que cumpla los requisitos. Según la vía, para la residencia permanente pueden pedirte pruebas de inglés, conocimientos sobre la vida en el Reino Unido e idoneidad. La regla de ausencias del ILR también es independiente de <a href="/es/learn/uk-citizenship-absence-limits">los límites de 450 y 90 días para la ciudadanía</a>, <a href="/es/learn/uk-standard-visitor-visa-180-day-rule">las reglas de estancia para visitantes</a> y el <a href="/es/learn/uk-statutory-residence-test">Statutory Residence Test fiscal</a>. Cada regla cuenta de forma distinta los mismos viajes.</p>
 
-    <div class="cta-box">
+    <div class="cta-box" data-web-only>
       <span class="cta-logo">
         <img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="Logo de AtlasDays" width="52" height="52" />
         <img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="Logo de AtlasDays" width="52" height="52" />
@@ -334,9 +334,9 @@
         <a class="rule-card" href="/es/learn/uk-citizenship-absence-limits"><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>Ciudadanía británica: los límites de ausencia de 450 y 90 días</strong></span></a>
         <a class="rule-card" href="/es/learn/uk-standard-visitor-visa-180-day-rule"><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>Límite de estancia de visitantes en el Reino Unido: seis meses por visita</strong></span></a>
         <a class="rule-card" href="/es/learn/uk-statutory-residence-test"><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>Statutory Residence Test del Reino Unido: lo que conviene saber si viajas</strong></span></a>
-        <a class="rule-card" href="/es/learn/uk-ilr-absence-calculator"><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>Calculadora de ausencias para el ILR: 180 días en cualquier período de 12 meses</strong></span></a>
+        <a class="rule-card" href="/es/learn/uk-ilr-absence-calculator" data-web-only><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>Calculadora de ausencias para el ILR: 180 días en cualquier período de 12 meses</strong></span></a>
         <a class="rule-card" href="/es/learn/residence-permit-citizenship-absence-rules"><span class="rule-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="rule-text"><strong>Permisos de residencia y ciudadanía: límites de ausencia por país</strong></span></a>
-        <a class="rule-card" href="/es/learn/uk-citizenship-absence-calculator"><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>Calculadora de ausencias para la ciudadanía británica</strong></span></a>
+        <a class="rule-card" href="/es/learn/uk-citizenship-absence-calculator" data-web-only><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>Calculadora de ausencias para la ciudadanía británica</strong></span></a>
       </div>
     </nav>
   </article>
@@ -363,7 +363,7 @@
         <div>
           <h2>Recursos</h2>
           <a href="/es/learn/">Reglas de viaje</a>
-          <a href="/es/learn/calculators">Calculadoras</a>
+          <a href="/es/learn/calculators" data-web-only>Calculadoras</a>
           <a href="/es/learn/guides">Guías</a>
           <a href="/es/help/">Centro de ayuda</a>
         </div>
@@ -385,7 +385,7 @@
 
   <script src="../../assets/js/theme.js?v=20260714a"></script>
   <script>window.AtlasDaysNavStrings={"menuOpen":"Abrir el menú de navegación","menuClose":"Cerrar el menú de navegación"};</script>
-  <script src="../../assets/js/navigation.js?v=20261129c"></script>
+  <script src="../../assets/js/navigation.js?v=20261130a"></script>
   <!-- Cloudflare Web Analytics -->
   <script>/* Analytics loader; ?notrack switches it off in this browser, ?notrack=off back on. */
   (function(){var off=false,a=null;try{a=new URLSearchParams(location.search).get('notrack');if(a==='off')localStorage.removeItem('atlasdays-notrack');else if(a!==null)localStorage.setItem('atlasdays-notrack','1');off=!!localStorage.getItem('atlasdays-notrack')}catch(e){}if(a!==null)console.info('AtlasDays analytics '+(off?'off':'on')+' in this browser');if(off)return;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "1488e163b83a4eee81b63340359b6566"}');document.body.appendChild(s)})();

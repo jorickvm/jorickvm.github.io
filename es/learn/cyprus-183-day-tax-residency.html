@@ -127,14 +127,14 @@
     ]
   }
   </script>
-  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark');var a=false;try{a=new URLSearchParams(location.search).get('from')==='app'}catch(e){}try{var r=new URL(document.referrer);a=a||r.origin===location.origin&&r.searchParams.get('from')==='app'}catch(e){}try{if(a)sessionStorage.setItem('atlasdays-from','app');else a=sessionStorage.getItem('atlasdays-from')==='app'}catch(e){}if(a)d.setAttribute('data-from','app')})()</script>
   <script>window.AtlasDaysPageLocales={"en":{"url":"/learn/cyprus-183-day-tax-residency","label":"Read this page in English","dismiss":"Dismiss"},"ja":{"url":"/ja/learn/cyprus-183-day-tax-residency","label":"このページを日本語で読む","dismiss":"閉じる"},"nl":{"url":"/nl/learn/cyprus-183-day-tax-residency","label":"Lees deze pagina in het Nederlands","dismiss":"Sluiten"},"de":{"url":"/de/learn/cyprus-183-day-tax-residency","label":"Diese Seite auf Deutsch lesen","dismiss":"Schließen"},"fr":{"url":"/fr/learn/cyprus-183-day-tax-residency","label":"Lire cette page en français","dismiss":"Fermer"},"ru":{"url":"/ru/learn/cyprus-183-day-tax-residency","label":"Читать эту страницу на русском","dismiss":"Закрыть"},"uk":{"url":"/uk/learn/cyprus-183-day-tax-residency","label":"Читати цю сторінку українською","dismiss":"Закрити"},"tr":{"url":"/tr/learn/cyprus-183-day-tax-residency","label":"Bu sayfayı Türkçe okuyun","dismiss":"Kapat"},"pt":{"url":"/pt/learn/cyprus-183-day-tax-residency","label":"Leia esta página em português","dismiss":"Fechar"},"ko":{"url":"/ko/learn/cyprus-183-day-tax-residency","label":"이 페이지를 한국어로 읽기","dismiss":"닫기"},"zh-Hant":{"url":"/zh-Hant/learn/cyprus-183-day-tax-residency","label":"以繁體中文閱讀本頁","dismiss":"關閉"},"zh-Hans":{"url":"/zh-Hans/learn/cyprus-183-day-tax-residency","label":"以简体中文阅读本页","dismiss":"关闭"},"pl":{"url":"/pl/learn/cyprus-183-day-tax-residency","label":"Przeczytaj tę stronę po polsku","dismiss":"Zamknij"},"it":{"url":"/it/learn/cyprus-183-day-tax-residency","label":"Leggi questa pagina in italiano","dismiss":"Chiudi"}};window.AtlasDaysMatchLocale=function(tag,m){var w=String(tag||'').trim().replace(/_/g,'-').toLowerCase(),c;if(!w)return '';for(c in m)if(c.toLowerCase()===w)return c;var s=function(t){try{return new Intl.Locale(t).maximize().script||''}catch(err){return null}},b=w.split('-')[0],x=s(w);for(c in m){if(c.toLowerCase().split('-')[0]!==b)continue;if(x===null){if(c.indexOf('-')<0)return c;continue}if(s(c)===x)return c}return ''};(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m=window.AtlasDaysPageLocales,e=m[window.AtlasDaysMatchLocale(q,m)];if(e&&e.url!==location.pathname)location.replace(e.url+location.search+location.hash)})()</script>
   <script defer src="../../assets/js/locale-route.js?v=20260830c"></script>
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20260928f" />
   <link rel="stylesheet" href="../../assets/css/article-variants/49dd6e3e3ea5.css?v=20261005a" />
-  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261129b" />
+  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/article-components.css?v=20261129a" />
-  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261006b" />
+  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/site-footer.css?v=20261027h" />
 </head>
 <body>
@@ -150,7 +150,7 @@
       <nav class="top-links" aria-label="Navegación principal">
         <a href="/es/help/">Centro de ayuda</a>
         <a href="/es/learn/" aria-current="page">Reglas de viaje</a>
-        <a href="/es/learn/calculators">Calculadoras</a>
+        <a href="/es/learn/calculators" data-web-only>Calculadoras</a>
         <details class="nav-group">
           <summary>
             <span>Casos de uso</span>
@@ -163,7 +163,7 @@
             <a href="/es/travel-history">Historial de viajes</a>
           </nav>
         </details>
-        <div class="nav-cta-wrap">
+        <div class="nav-cta-wrap" data-web-only>
           <a class="top-cta" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" aria-label="Descargar la app"><svg class="top-cta-glyph" width="13" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="top-cta-label">Descargar la app</span></a>
           <a class="nav-qr-popup" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" aria-label="Descargar la app">
             <img src="../../assets/qr/1a1343d8-332a-4e0b-ad29-931faa87a99c.png" width="164" height="164" alt="" loading="lazy">
@@ -185,7 +185,7 @@
           <a href="/es/">Inicio</a>
           <a href="/es/help/">Centro de ayuda</a>
           <a href="/es/learn/" aria-current="page">Reglas de viaje</a>
-          <a href="/es/learn/calculators">Calculadoras</a>
+          <a href="/es/learn/calculators" data-web-only>Calculadoras</a>
           <details class="mobile-nav-group">
             <summary>
               <span>Casos de uso</span>
@@ -222,14 +222,14 @@
 
     <img class="title-flag" src="/assets/flags/web/cy.webp" alt="Bandera de Chipre" width="56" height="42" />
     <h1>La regla de los 183 días para la residencia fiscal en Chipre</h1>
-    <p class="subtitle">Más de 183 días en un año natural te convierten en residente fiscal chipriota, y una regla independiente de 60 días también puede hacerte residente. Así funciona el recuento exactamente. Comprueba tus propios días con la <a href="/es/learn/183-day-rule-calculator?country=CY&amp;period=calendar&amp;resident=184">calculadora</a>.</p>
+    <p class="subtitle">Más de 183 días en un año natural te convierten en residente fiscal chipriota, y una regla independiente de 60 días también puede hacerte residente. Así funciona el recuento exactamente.<span data-web-only> Comprueba tus propios días con la <a href="/es/learn/183-day-rule-calculator?country=CY&amp;period=calendar&amp;resident=184">calculadora</a>.</span></p>
     <p class="verified">Última verificación: 12 de noviembre de 2026</p>
 
     <div class="tldr">
       <p><strong>En breve:</strong> pasas a ser residente fiscal chipriota si estás <strong>más de 183 días</strong> en Chipre durante un <strong>año natural</strong>. Incluye la llegada y excluye la salida. Una visita en el mismo día cuenta dentro; salir y volver el mismo día cuenta fuera. No es simplemente contar noches. Exactamente 183 días computados quedan por debajo de esta prueba; 184 la cumplen. Una <strong>regla de 60 días</strong> separada también puede hacerte residente desde 60 días si cumples condiciones adicionales.</p>
     </div>
 
-    <a class="app-line" data-tracker-preset="residence-cyprus" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" data-qr-caption="Escanea para llevar el control en tu iPhone" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=residence-cyprus"><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">AtlasDays controla la regla chipriota de los 183 días automáticamente</span><span class="app-line-cta">Llevar el control en AtlasDays</span></a>
+    <a class="app-line" data-tracker-preset="residence-cyprus" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" data-qr-caption="Escanea para llevar el control en tu iPhone" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=residence-cyprus" data-web-only><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">AtlasDays controla la regla chipriota de los 183 días automáticamente</span><span class="app-line-cta">Llevar el control en AtlasDays</span></a>
 
     <div class="factbox">
       <dl>
@@ -260,12 +260,12 @@
       <p><strong>Ejemplo.</strong> Supón que vuelas a Chipre y que, contando el día de llegada dentro y el de salida fuera, tus estancias del año suman exactamente 183 días.</p>
       <p>No basta: la regla exige <em>más de</em> 183 días. Si el cómputo legal es 183, no se cumple la prueba principal. Un día computado más eleva el total a 184 y la cumple. Comprueba los movimientos en un mismo día por separado, en lugar de sustituirlos por el total de noches.</p>
     </div>
-    <p class="calc-callout">Cuenta tus propios días en la <a href="/es/learn/183-day-rule-calculator?country=CY&amp;period=calendar&amp;resident=184">calculadora de los 183 días</a>. Se abre directamente con la regla de Chipre: toca los días en que estuviste allí.</p>
+    <p class="calc-callout" data-web-only>Cuenta tus propios días en la <a href="/es/learn/183-day-rule-calculator?country=CY&amp;period=calendar&amp;resident=184">calculadora de los 183 días</a>. Se abre directamente con la regla de Chipre: toca los días en que estuviste allí.</p>
 
     <h2 id="m-s-all-del-recuento-de-d-as">Más allá del recuento de días</h2>
     <p>El recuento de 183 días es una vía de entrada, no la única. Chipre tiene además una <strong>regla de 60 días</strong>, y las dos pruebas son alternativas: cumplir cualquiera de ellas te convierte en residente fiscal. Por la regla de 60 días eres residente en el año si, en ese mismo año, cumples las cuatro condiciones siguientes: permaneces al menos 60 días en Chipre; no permaneces más de 183 días en ningún otro país concreto; ejerces una actividad en Chipre, estás empleado en Chipre o desempeñas un cargo en una entidad residente fiscal en Chipre en algún momento del año; y mantienes en Chipre una vivienda permanente en propiedad o alquilada. Hasta 2025 se aplicaba una quinta condición, no ser residente fiscal de ningún otro país; la reforma fiscal de 2026 la eliminó con efecto desde el 1 de enero de 2026. Si durante el año termina la actividad, el empleo o el cargo que cumple los requisitos en Chipre, la vía de 60 días deja de aplicarse ese año. Si incumples cualquiera de las cuatro, la regla de 60 días no se aplica, aunque puedes seguir siendo residente por la regla de 183 días. Y si otro país también te reclama como residente, un convenio de doble imposición resuelve la cuestión mediante criterios de desempate como la vivienda permanente y el centro de intereses vitales.</p>
 
-    <div class="cta-box">
+    <div class="cta-box" data-web-only>
       <span class="cta-logo">
         <img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="AtlasDays logo" width="52" height="52" />
         <img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="AtlasDays logo" width="52" height="52" />
@@ -297,7 +297,7 @@
       <h2 id="related-cyprus-183-day-tax-residency">Artículos relacionados</h2>
       <div class="rule-cards">
         <a class="rule-card" href="/es/learn/cyprus-citizenship-final-year-absence"><img class="rule-flag" src="/assets/flags/web/cy.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>Nacionalidad chipriota: el límite de 90 días de ausencia en el último año</strong></span></a>
-        <a class="rule-card" href="/es/learn/183-day-rule-calculator"><span class="rule-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5Z"/></svg></span><span class="rule-text"><strong>Calculadora de 183 días para la residencia fiscal</strong></span></a>
+        <a class="rule-card" href="/es/learn/183-day-rule-calculator" data-web-only><span class="rule-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5Z"/></svg></span><span class="rule-text"><strong>Calculadora de 183 días para la residencia fiscal</strong></span></a>
         <a class="rule-card" href="/es/learn/183-day-tax-residency-rule"><span class="rule-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="rule-text"><strong>Regla de 183 días para la residencia fiscal: cómo se cuentan</strong></span></a>
         <a class="rule-card" href="/es/learn/tax-residency-by-country"><span class="rule-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4.5h9l3 3v12H6z"/><path d="M9 11h6M9 14.5h6"/></svg></span><span class="rule-text"><strong>Residencia fiscal por país</strong></span></a>
         <a class="rule-card" href="/es/learn/greece-183-day-tax-residency"><img class="rule-flag" src="/assets/flags/web/gr.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>La regla de los 183 días para la residencia fiscal en Grecia</strong></span></a>
@@ -328,7 +328,7 @@
         <div>
           <h2>Recursos</h2>
           <a href="/es/learn/">Reglas de viaje</a>
-          <a href="/es/learn/calculators">Calculadoras</a>
+          <a href="/es/learn/calculators" data-web-only>Calculadoras</a>
           <a href="/es/learn/guides">Guías</a>
           <a href="/es/help/">Centro de ayuda</a>
         </div>
@@ -350,7 +350,7 @@
 
   <script src="../../assets/js/theme.js?v=20260714a"></script>
   <script>window.AtlasDaysNavStrings={"menuOpen":"Abrir el menú de navegación","menuClose":"Cerrar el menú de navegación"};</script>
-  <script src="../../assets/js/navigation.js?v=20261129c"></script>
+  <script src="../../assets/js/navigation.js?v=20261130a"></script>
   <!-- Cloudflare Web Analytics -->
   <script>/* Analytics loader; ?notrack switches it off in this browser, ?notrack=off back on. */
   (function(){var off=false,a=null;try{a=new URLSearchParams(location.search).get('notrack');if(a==='off')localStorage.removeItem('atlasdays-notrack');else if(a!==null)localStorage.setItem('atlasdays-notrack','1');off=!!localStorage.getItem('atlasdays-notrack')}catch(e){}if(a!==null)console.info('AtlasDays analytics '+(off?'off':'on')+' in this browser');if(off)return;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "1488e163b83a4eee81b63340359b6566"}');document.body.appendChild(s)})();

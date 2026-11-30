@@ -127,14 +127,14 @@
     ]
   }
   </script>
-  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark');var a=false;try{a=new URLSearchParams(location.search).get('from')==='app'}catch(e){}try{var r=new URL(document.referrer);a=a||r.origin===location.origin&&r.searchParams.get('from')==='app'}catch(e){}try{if(a)sessionStorage.setItem('atlasdays-from','app');else a=sessionStorage.getItem('atlasdays-from')==='app'}catch(e){}if(a)d.setAttribute('data-from','app')})()</script>
   <script>window.AtlasDaysPageLocales={"en":{"url":"/learn/ireland-183-day-tax-residency","label":"Read this page in English","dismiss":"Dismiss"},"ja":{"url":"/ja/learn/ireland-183-day-tax-residency","label":"このページを日本語で読む","dismiss":"閉じる"},"nl":{"url":"/nl/learn/ireland-183-day-tax-residency","label":"Lees deze pagina in het Nederlands","dismiss":"Sluiten"},"de":{"url":"/de/learn/ireland-183-day-tax-residency","label":"Diese Seite auf Deutsch lesen","dismiss":"Schließen"},"fr":{"url":"/fr/learn/ireland-183-day-tax-residency","label":"Lire cette page en français","dismiss":"Fermer"},"ru":{"url":"/ru/learn/ireland-183-day-tax-residency","label":"Читать эту страницу на русском","dismiss":"Закрыть"},"uk":{"url":"/uk/learn/ireland-183-day-tax-residency","label":"Читати цю сторінку українською","dismiss":"Закрити"},"tr":{"url":"/tr/learn/ireland-183-day-tax-residency","label":"Bu sayfayı Türkçe okuyun","dismiss":"Kapat"},"pt":{"url":"/pt/learn/ireland-183-day-tax-residency","label":"Leia esta página em português","dismiss":"Fechar"},"ko":{"url":"/ko/learn/ireland-183-day-tax-residency","label":"이 페이지를 한국어로 읽기","dismiss":"닫기"},"zh-Hant":{"url":"/zh-Hant/learn/ireland-183-day-tax-residency","label":"以繁體中文閱讀本頁","dismiss":"關閉"},"zh-Hans":{"url":"/zh-Hans/learn/ireland-183-day-tax-residency","label":"以简体中文阅读本页","dismiss":"关闭"},"pl":{"url":"/pl/learn/ireland-183-day-tax-residency","label":"Przeczytaj tę stronę po polsku","dismiss":"Zamknij"},"it":{"url":"/it/learn/ireland-183-day-tax-residency","label":"Leggi questa pagina in italiano","dismiss":"Chiudi"}};window.AtlasDaysMatchLocale=function(tag,m){var w=String(tag||'').trim().replace(/_/g,'-').toLowerCase(),c;if(!w)return '';for(c in m)if(c.toLowerCase()===w)return c;var s=function(t){try{return new Intl.Locale(t).maximize().script||''}catch(err){return null}},b=w.split('-')[0],x=s(w);for(c in m){if(c.toLowerCase().split('-')[0]!==b)continue;if(x===null){if(c.indexOf('-')<0)return c;continue}if(s(c)===x)return c}return ''};(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m=window.AtlasDaysPageLocales,e=m[window.AtlasDaysMatchLocale(q,m)];if(e&&e.url!==location.pathname)location.replace(e.url+location.search+location.hash)})()</script>
   <script defer src="../../assets/js/locale-route.js?v=20260830c"></script>
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20260928f" />
   <link rel="stylesheet" href="../../assets/css/article-variants/49dd6e3e3ea5.css?v=20261005a" />
-  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261129b" />
+  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/article-components.css?v=20261129a" />
-  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261006b" />
+  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/site-footer.css?v=20261027h" />
   <link rel="stylesheet" href="../../assets/css/day-calendar.css?v=20261119d" />
 </head>
@@ -151,7 +151,7 @@
       <nav class="top-links" aria-label="Navegación principal">
         <a href="/es/help/">Centro de ayuda</a>
         <a href="/es/learn/" aria-current="page">Reglas de viaje</a>
-        <a href="/es/learn/calculators">Calculadoras</a>
+        <a href="/es/learn/calculators" data-web-only>Calculadoras</a>
         <details class="nav-group">
           <summary>
             <span>Casos de uso</span>
@@ -164,7 +164,7 @@
             <a href="/es/travel-history">Historial de viajes</a>
           </nav>
         </details>
-        <div class="nav-cta-wrap">
+        <div class="nav-cta-wrap" data-web-only>
           <a class="top-cta" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" aria-label="Descargar la app"><svg class="top-cta-glyph" width="13" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="top-cta-label">Descargar la app</span></a>
           <a class="nav-qr-popup" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" aria-label="Descargar la app">
             <img src="../../assets/qr/1a1343d8-332a-4e0b-ad29-931faa87a99c.png" width="164" height="164" alt="" loading="lazy">
@@ -186,7 +186,7 @@
           <a href="/es/">Inicio</a>
           <a href="/es/help/">Centro de ayuda</a>
           <a href="/es/learn/" aria-current="page">Reglas de viaje</a>
-          <a href="/es/learn/calculators">Calculadoras</a>
+          <a href="/es/learn/calculators" data-web-only>Calculadoras</a>
           <details class="mobile-nav-group">
             <summary>
               <span>Casos de uso</span>
@@ -212,7 +212,7 @@
       <ul>
         <li><a href="#la-regla">La regla</a></li>
         <li><a href="#c-mo-contarlo">Cómo contarlo</a></li>
-        <li><a href="#calculator">Calculadora de residencia fiscal en Irlanda</a></li>
+        <li data-web-only><a href="#calculator">Calculadora de residencia fiscal en Irlanda</a></li>
         <li><a href="#por-qu-280-d-as-no-siempre-bastan">Por qué 280 días no siempre bastan</a></li>
         <li><a href="#qu-d-as-registrados-pueden-exigir-una-revisi-n-aparte">Qué días registrados pueden exigir una revisión aparte</a></li>
         <li><a href="#por-qu-importa-la-residencia">Por qué importa la residencia</a></li>
@@ -226,14 +226,14 @@
 
     <img class="title-flag" src="/assets/flags/web/ie.webp" alt="Bandera de Irlanda" width="56" height="42" />
     <h1>Las pruebas irlandesas de residencia fiscal de 183 y 280 días</h1>
-    <p class="subtitle">Si repartes tu tiempo entre Irlanda y otro país, los días de dos años naturales pueden influir en si eres residente fiscal irlandés el año en curso. Comprueba tus propios días con la <a href="#calculator">calculadora</a> de abajo.</p>
+    <p class="subtitle">Si repartes tu tiempo entre Irlanda y otro país, los días de dos años naturales pueden influir en si eres residente fiscal irlandés el año en curso.<span data-web-only> Comprueba tus propios días con la <a href="#calculator">calculadora</a> de abajo.</span></p>
     <p class="verified">Última comprobación: noviembre de 2026</p>
 
     <div class="tldr">
       <p><strong>En resumen:</strong> eres residente fiscal irlandés si tu presencia en Irlanda suma <strong>183 días o más en ese año fiscal</strong>. La alternativa es sumar <strong>280 días o más entre el año fiscal en curso y el anterior</strong>, con <strong>al menos 31 días en el año en curso</strong>. Un año de 30 días o menos no cuenta en ese cálculo de dos años. El año fiscal irlandés coincide con el año natural. Las estancias separadas se suman y normalmente cuenta cualquier fracción de día.</p>
     </div>
 
-    <a class="app-line" data-tracker-preset="residence-ireland-combined" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" data-qr-caption="Escanea para llevar el control en tu iPhone" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=residence-ireland-combined"><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">Lleva tu recuento de días en Irlanda en AtlasDays</span><span class="app-line-cta">Llevar el control en AtlasDays</span></a>
+    <a class="app-line" data-tracker-preset="residence-ireland-combined" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" data-qr-caption="Escanea para llevar el control en tu iPhone" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=residence-ireland-combined" data-web-only><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">Lleva tu recuento de días en Irlanda en AtlasDays</span><span class="app-line-cta">Llevar el control en AtlasDays</span></a>
 
     <div class="factbox">
       <dl>
@@ -251,7 +251,7 @@
       <ul>
         <li><a href="#la-regla">La regla</a></li>
         <li><a href="#c-mo-contarlo">Cómo contarlo</a></li>
-        <li><a href="#calculator">Calculadora de residencia fiscal en Irlanda</a></li>
+        <li data-web-only><a href="#calculator">Calculadora de residencia fiscal en Irlanda</a></li>
         <li><a href="#por-qu-280-d-as-no-siempre-bastan">Por qué 280 días no siempre bastan</a></li>
         <li><a href="#qu-d-as-registrados-pueden-exigir-una-revisi-n-aparte">Qué días registrados pueden exigir una revisión aparte</a></li>
         <li><a href="#por-qu-importa-la-residencia">Por qué importa la residencia</a></li>
@@ -278,9 +278,9 @@
       <p><strong>Ejemplo.</strong> Supón que tienes 150 días computables en Irlanda un año y 140 el siguiente.</p>
       <p>Ninguno de los dos años llega por sí solo a 183, pero entre los dos suman 290 días. Eso supera los 280, así que eres residente fiscal irlandés en el segundo año.</p>
     </div>
-    <h2 id="calculator">Calculadora de residencia fiscal en Irlanda</h2>
-    <p>Elige el año natural y marca tus días computables en Irlanda. El resultado indica si llegas a 183 días en ese año o a 280 entre ese año y el anterior. Un año con 30 días o menos no aporta días al criterio de dos años. Si solo tienes 30 días este año, la barra de dos años puede mostrar 280 o más aunque el resultado siga indicando «Prueba de días no cumplida». Excluye las fechas de viaje a las que se aplique una excepción. La opción de tributar como residente, la residencia ordinaria y la residencia según un convenio requieren comprobaciones separadas.</p>
-    <div class="daycal" id="embed-multiYear" data-day-calendar="multiYear" data-cal-placement="embedded" data-cal-preset="{&quot;settings&quot;:{&quot;spec&quot;:&quot;ireland&quot;,&quot;note&quot;:&quot;Ireland tax residence calculator&quot;},&quot;lock&quot;:[],&quot;link&quot;:&quot;multi-ie&quot;,&quot;offer&quot;:&quot;residence-ireland-combined&quot;}">
+    <h2 id="calculator" data-web-only>Calculadora de residencia fiscal en Irlanda</h2>
+    <p data-web-only>Elige el año natural y marca tus días computables en Irlanda. El resultado indica si llegas a 183 días en ese año o a 280 entre ese año y el anterior. Un año con 30 días o menos no aporta días al criterio de dos años. Si solo tienes 30 días este año, la barra de dos años puede mostrar 280 o más aunque el resultado siga indicando «Prueba de días no cumplida». Excluye las fechas de viaje a las que se aplique una excepción. La opción de tributar como residente, la residencia ordinaria y la residencia según un convenio requieren comprobaciones separadas.</p>
+    <div class="daycal" id="embed-multiYear" data-day-calendar="multiYear" data-cal-placement="embedded" data-cal-preset="{&quot;settings&quot;:{&quot;spec&quot;:&quot;ireland&quot;,&quot;note&quot;:&quot;Ireland tax residence calculator&quot;},&quot;lock&quot;:[],&quot;link&quot;:&quot;multi-ie&quot;,&quot;offer&quot;:&quot;residence-ireland-combined&quot;}" data-web-only>
       <script type="application/json" data-cal-strings>
 {
   "hintEnd": "Ahora toca el otro extremo de la estancia.",
@@ -386,7 +386,7 @@
     <h2 id="por-qu-importa-la-residencia">Por qué importa la residencia</h2>
     <p>Si eres residente y tienes tu domicilio en Irlanda, el impuesto irlandés suele aplicarse a tus rentas y ganancias mundiales. Tu domicilio es el país que consideras tu hogar permanente conforme al derecho general. Si eres residente pero tu domicilio está fuera, ciertas rentas y ganancias extranjeras quizá solo tributen cuando se transfieran a Irlanda. Una persona no residente aún puede tributar por rentas irlandesas y, si se aplica la residencia ordinaria, por algunas rentas extranjeras. La residencia ordinaria suele empezar tras tres años consecutivos de residencia fiscal irlandesa y puede continuar tres años después de salir. Si ambos países te consideran residente, consulta las reglas de residencia del convenio aplicable.</p>
 
-    <div class="cta-box">
+    <div class="cta-box" data-web-only>
       <span class="cta-logo">
         <img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="AtlasDays logo" width="52" height="52" />
         <img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="AtlasDays logo" width="52" height="52" />
@@ -449,7 +449,7 @@
         <div>
           <h2>Recursos</h2>
           <a href="/es/learn/">Reglas de viaje</a>
-          <a href="/es/learn/calculators">Calculadoras</a>
+          <a href="/es/learn/calculators" data-web-only>Calculadoras</a>
           <a href="/es/learn/guides">Guías</a>
           <a href="/es/help/">Centro de ayuda</a>
         </div>
@@ -471,10 +471,10 @@
 
   <script src="../../assets/js/theme.js?v=20260714a"></script>
   <script>window.AtlasDaysNavStrings={"menuOpen":"Abrir el menú de navegación","menuClose":"Cerrar el menú de navegación"};</script>
-  <script src="../../assets/js/navigation.js?v=20261129c"></script>
+  <script src="../../assets/js/navigation.js?v=20261130a"></script>
   <script defer src="../../assets/js/rules/multi-year.js?v=20261029a"></script>
   <script defer src="../../assets/js/calculator-usage.js?v=20261124a" data-endpoint="https://atlasdays-calculator-usage.jorickvm.workers.dev/collect"></script>
-  <script defer src="../../assets/js/day-calendar.js?v=20261120b"></script>
+  <script defer src="../../assets/js/day-calendar.js?v=20261130a"></script>
   <!-- Cloudflare Web Analytics -->
   <script>/* Analytics loader; ?notrack switches it off in this browser, ?notrack=off back on. */
   (function(){var off=false,a=null;try{a=new URLSearchParams(location.search).get('notrack');if(a==='off')localStorage.removeItem('atlasdays-notrack');else if(a!==null)localStorage.setItem('atlasdays-notrack','1');off=!!localStorage.getItem('atlasdays-notrack')}catch(e){}if(a!==null)console.info('AtlasDays analytics '+(off?'off':'on')+' in this browser');if(off)return;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "1488e163b83a4eee81b63340359b6566"}');document.body.appendChild(s)})();

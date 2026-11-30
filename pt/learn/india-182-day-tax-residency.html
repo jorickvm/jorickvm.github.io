@@ -127,14 +127,14 @@
     ]
   }
   </script>
-  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark');var a=false;try{a=new URLSearchParams(location.search).get('from')==='app'}catch(e){}try{var r=new URL(document.referrer);a=a||r.origin===location.origin&&r.searchParams.get('from')==='app'}catch(e){}try{if(a)sessionStorage.setItem('atlasdays-from','app');else a=sessionStorage.getItem('atlasdays-from')==='app'}catch(e){}if(a)d.setAttribute('data-from','app')})()</script>
   <script>window.AtlasDaysPageLocales={"en":{"url":"/learn/india-182-day-tax-residency","label":"Read this page in English","dismiss":"Dismiss"},"ja":{"url":"/ja/learn/india-182-day-tax-residency","label":"このページを日本語で読む","dismiss":"閉じる"},"nl":{"url":"/nl/learn/india-182-day-tax-residency","label":"Lees deze pagina in het Nederlands","dismiss":"Sluiten"},"de":{"url":"/de/learn/india-182-day-tax-residency","label":"Diese Seite auf Deutsch lesen","dismiss":"Schließen"},"es":{"url":"/es/learn/india-182-day-tax-residency","label":"Lee esta página en español","dismiss":"Cerrar"},"fr":{"url":"/fr/learn/india-182-day-tax-residency","label":"Lire cette page en français","dismiss":"Fermer"},"ru":{"url":"/ru/learn/india-182-day-tax-residency","label":"Читать эту страницу на русском","dismiss":"Закрыть"},"uk":{"url":"/uk/learn/india-182-day-tax-residency","label":"Читати цю сторінку українською","dismiss":"Закрити"},"tr":{"url":"/tr/learn/india-182-day-tax-residency","label":"Bu sayfayı Türkçe okuyun","dismiss":"Kapat"},"ko":{"url":"/ko/learn/india-182-day-tax-residency","label":"이 페이지를 한국어로 읽기","dismiss":"닫기"},"zh-Hant":{"url":"/zh-Hant/learn/india-182-day-tax-residency","label":"以繁體中文閱讀本頁","dismiss":"關閉"},"zh-Hans":{"url":"/zh-Hans/learn/india-182-day-tax-residency","label":"以简体中文阅读本页","dismiss":"关闭"},"pl":{"url":"/pl/learn/india-182-day-tax-residency","label":"Przeczytaj tę stronę po polsku","dismiss":"Zamknij"},"it":{"url":"/it/learn/india-182-day-tax-residency","label":"Leggi questa pagina in italiano","dismiss":"Chiudi"}};window.AtlasDaysMatchLocale=function(tag,m){var w=String(tag||'').trim().replace(/_/g,'-').toLowerCase(),c;if(!w)return '';for(c in m)if(c.toLowerCase()===w)return c;var s=function(t){try{return new Intl.Locale(t).maximize().script||''}catch(err){return null}},b=w.split('-')[0],x=s(w);for(c in m){if(c.toLowerCase().split('-')[0]!==b)continue;if(x===null){if(c.indexOf('-')<0)return c;continue}if(s(c)===x)return c}return ''};(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m=window.AtlasDaysPageLocales,e=m[window.AtlasDaysMatchLocale(q,m)];if(e&&e.url!==location.pathname)location.replace(e.url+location.search+location.hash)})()</script>
   <script defer src="../../assets/js/locale-route.js?v=20260830c"></script>
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20260928f" />
   <link rel="stylesheet" href="../../assets/css/article-variants/49dd6e3e3ea5.css?v=20261005a" />
-  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261129b" />
+  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/article-components.css?v=20261129a" />
-  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261006b" />
+  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/site-footer.css?v=20261027h" />
   <link rel="stylesheet" href="../../assets/css/day-calendar.css?v=20261119d" />
 </head>
@@ -151,7 +151,7 @@
       <nav class="top-links" aria-label="Navegação principal">
         <a href="/pt/help/">Central de ajuda</a>
         <a href="/pt/learn/" aria-current="page">Regras de viagem</a>
-        <a href="/pt/learn/calculators">Calculadoras</a>
+        <a href="/pt/learn/calculators" data-web-only>Calculadoras</a>
         <details class="nav-group">
           <summary>
             <span>Casos de uso</span>
@@ -164,7 +164,7 @@
             <a href="/pt/travel-history">Histórico de viagens</a>
           </nav>
         </details>
-        <div class="nav-cta-wrap">
+        <div class="nav-cta-wrap" data-web-only>
           <a class="top-cta" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" aria-label="Baixar o app"><svg class="top-cta-glyph" width="13" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="top-cta-label">Baixar o app</span></a>
           <a class="nav-qr-popup" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" aria-label="Baixar o app">
             <img src="../../assets/qr/1a1343d8-332a-4e0b-ad29-931faa87a99c.png" width="164" height="164" alt="" loading="lazy">
@@ -186,7 +186,7 @@
           <a href="/pt/">Início</a>
           <a href="/pt/help/">Central de ajuda</a>
           <a href="/pt/learn/" aria-current="page">Regras de viagem</a>
-          <a href="/pt/learn/calculators">Calculadoras</a>
+          <a href="/pt/learn/calculators" data-web-only>Calculadoras</a>
           <details class="mobile-nav-group">
             <summary>
               <span>Casos de uso</span>
@@ -213,7 +213,7 @@
         <li><a href="#a-regra">A regra</a></li>
         <li><a href="#qual-segundo-teste-se-aplica-a-voc">Qual segundo teste se aplica a você</a></li>
         <li><a href="#como-fazer-a-contagem">Como fazer a contagem</a></li>
-        <li><a href="#calculator">Calculadora de residência fiscal na Índia</a></li>
+        <li data-web-only><a href="#calculator">Calculadora de residência fiscal na Índia</a></li>
         <li><a href="#residente-rnor-ou-n-o-residente">Residente, RNOR ou não residente</a></li>
         <li><a href="#al-m-da-contagem-de-dias">Além da contagem de dias</a></li>
         <li><a href="#perguntas-frequentes">Perguntas frequentes</a></li>
@@ -226,14 +226,14 @@
 
     <img class="title-flag" src="/assets/flags/web/in.webp" alt="Bandeira da Índia" width="56" height="42" />
     <h1>Residência fiscal na Índia: a regra dos 182 dias para NRIs</h1>
-    <p class="subtitle">Se você mora fora da Índia e passa um tempo no país, a duração da estadia pode mudar quais rendimentos são tributados na Índia. O país avalia a residência fiscal em cada ano fiscal, de abril a março. Confira seus próprios dias na <a href="#calculator">calculadora</a> abaixo.</p>
+    <p class="subtitle">Se você mora fora da Índia e passa um tempo no país, a duração da estadia pode mudar quais rendimentos são tributados na Índia. O país avalia a residência fiscal em cada ano fiscal, de abril a março.<span data-web-only> Confira seus próprios dias na <a href="#calculator">calculadora</a> abaixo.</span></p>
     <p class="verified">Última verificação: novembro de 2026</p>
 
     <div class="tldr">
       <p><strong>Resumo:</strong> você tem residência fiscal na Índia se passar <strong>182 dias ou mais</strong> no país em um <strong>ano fiscal (de 1º de abril a 31 de março)</strong>. Um segundo teste geralmente começa em <strong>60 dias</strong> neste ano se você também passou pelo menos 365 dias na Índia nos quatro anos fiscais anteriores. Para cidadãos indianos e pessoas de origem indiana que vêm do exterior para visitar, esse segundo teste só vale se a renda contada pela regra passar de <strong>₹15 lakh (1,5 milhão de rúpias)</strong>, e começa em <strong>120 dias</strong> em vez de 60. Uma regra separada de <strong>residência presumida</strong> pode se aplicar a certos cidadãos indianos sem estadia mínima.</p>
     </div>
 
-    <a class="app-line" data-tracker-preset="residence-india-combined" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" data-qr-caption="Escaneie para acompanhar no iPhone" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=residence-india-combined"><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">Acompanhe seus dias na Índia no AtlasDays</span><span class="app-line-cta">Acompanhar no AtlasDays</span></a>
+    <a class="app-line" data-tracker-preset="residence-india-combined" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" data-qr-caption="Escaneie para acompanhar no iPhone" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=residence-india-combined" data-web-only><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">Acompanhe seus dias na Índia no AtlasDays</span><span class="app-line-cta">Acompanhar no AtlasDays</span></a>
 
     <div class="factbox">
       <dl>
@@ -252,7 +252,7 @@
         <li><a href="#a-regra">A regra</a></li>
         <li><a href="#qual-segundo-teste-se-aplica-a-voc">Qual segundo teste se aplica a você</a></li>
         <li><a href="#como-fazer-a-contagem">Como fazer a contagem</a></li>
-        <li><a href="#calculator">Calculadora de residência fiscal na Índia</a></li>
+        <li data-web-only><a href="#calculator">Calculadora de residência fiscal na Índia</a></li>
         <li><a href="#residente-rnor-ou-n-o-residente">Residente, RNOR ou não residente</a></li>
         <li><a href="#al-m-da-contagem-de-dias">Além da contagem de dias</a></li>
         <li><a href="#perguntas-frequentes">Perguntas frequentes</a></li>
@@ -312,9 +312,9 @@
       <p><strong>Exemplo.</strong> Suponha que você visite a Índia de 1º de outubro de 2026 a 31 de março de 2027 e conte as duas datas de viagem para planejar. São 182 dias no ano fiscal 2026–27. Se as duas datas contarem na declaração, você cumpre o primeiro teste.</p>
       <p>Se sair em 30 de março, são 181 dias pela mesma hipótese de contagem. Suponha que você seja cidadão indiano em visita do exterior, sem outras estadias na Índia neste ano. Com renda indiana de até ₹15 lakh, nenhum teste de dias é cumprido. Com renda acima de ₹15 lakh e pelo menos 365 dias contáveis na Índia nos quatro anos fiscais anteriores, 181 dias atendem ao teste de 120 dias. A Índia considera você residente, mas não residente ordinário, nesse caso.</p>
     </div>
-    <h2 id="calculator">Calculadora de residência fiscal na Índia</h2>
-    <p>Escolha o ano fiscal e informe as estadias. A calculadora inclui as duas datas de viagem e usa o período de 1º de abril a 31 de março. Com pelo menos 365 dias válidos em quatro anos e as opções pertinentes, o limiar de 182 cai para 60 ou 120. A opção de ficar abaixo mostra a maior contagem abaixo do limiar, como 181 para um limiar de 182. A opção de atingir a meta mostra o limiar. Use a opção de trabalho no exterior apenas se você tem cidadania indiana e sai para trabalhar fora ou como tripulante elegível. A residência presumida e os tratados exigem verificação separada.</p>
-    <div class="daycal" id="embed-multiYear" data-day-calendar="multiYear" data-cal-placement="embedded" data-cal-preset="{&quot;settings&quot;:{&quot;spec&quot;:&quot;india&quot;,&quot;note&quot;:&quot;India tax residence calculator&quot;},&quot;lock&quot;:[],&quot;link&quot;:&quot;multi-in&quot;,&quot;offer&quot;:&quot;residence-india-combined&quot;}">
+    <h2 id="calculator" data-web-only>Calculadora de residência fiscal na Índia</h2>
+    <p data-web-only>Escolha o ano fiscal e informe as estadias. A calculadora inclui as duas datas de viagem e usa o período de 1º de abril a 31 de março. Com pelo menos 365 dias válidos em quatro anos e as opções pertinentes, o limiar de 182 cai para 60 ou 120. A opção de ficar abaixo mostra a maior contagem abaixo do limiar, como 181 para um limiar de 182. A opção de atingir a meta mostra o limiar. Use a opção de trabalho no exterior apenas se você tem cidadania indiana e sai para trabalhar fora ou como tripulante elegível. A residência presumida e os tratados exigem verificação separada.</p>
+    <div class="daycal" id="embed-multiYear" data-day-calendar="multiYear" data-cal-placement="embedded" data-cal-preset="{&quot;settings&quot;:{&quot;spec&quot;:&quot;india&quot;,&quot;note&quot;:&quot;India tax residence calculator&quot;},&quot;lock&quot;:[],&quot;link&quot;:&quot;multi-in&quot;,&quot;offer&quot;:&quot;residence-india-combined&quot;}" data-web-only>
       <script type="application/json" data-cal-strings>
 {
   "hintEnd": "Toque na outra ponta da estadia.",
@@ -439,7 +439,7 @@
     <h2 id="al-m-da-contagem-de-dias">Além da contagem de dias</h2>
     <p>Se você tem cidadania indiana, renda indiana acima de ₹15 lakh e não atende aos testes de dias, a Índia presume sua residência se você não estiver sujeito a imposto em nenhum outro país por domicílio, residência ou critério semelhante. Isso diz respeito à obrigação legal, que pode ser diferente do imposto efetivamente pago. Se dois países considerarem você residente, confira as regras de residência do tratado aplicável. A residência para contas bancárias e investimentos, como contas NRE e NRO, é definida por outra lei, a Foreign Exchange Management Act, com teste próprio. Quem visita sem cidadania indiana também precisa observar os limites de visto. Veja <a href="/pt/learn/india-tourist-visa-stay-limits">os limites de estadia do visto de turismo da Índia</a>.</p>
 
-    <div class="cta-box">
+    <div class="cta-box" data-web-only>
       <span class="cta-logo">
         <img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="Logo do AtlasDays" width="52" height="52" />
         <img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="Logo do AtlasDays" width="52" height="52" />
@@ -502,7 +502,7 @@
         <div>
           <h2>Recursos</h2>
           <a href="/pt/learn/">Regras de viagem</a>
-          <a href="/pt/learn/calculators">Calculadoras</a>
+          <a href="/pt/learn/calculators" data-web-only>Calculadoras</a>
           <a href="/pt/learn/guides">Guias</a>
           <a href="/pt/help/">Central de ajuda</a>
         </div>
@@ -524,10 +524,10 @@
 
   <script src="../../assets/js/theme.js?v=20260714a"></script>
   <script>window.AtlasDaysNavStrings={"menuOpen":"Abrir o menu de navegação","menuClose":"Fechar o menu de navegação"};</script>
-  <script src="../../assets/js/navigation.js?v=20261129c"></script>
+  <script src="../../assets/js/navigation.js?v=20261130a"></script>
   <script defer src="../../assets/js/rules/multi-year.js?v=20261029a"></script>
   <script defer src="../../assets/js/calculator-usage.js?v=20261124a" data-endpoint="https://atlasdays-calculator-usage.jorickvm.workers.dev/collect"></script>
-  <script defer src="../../assets/js/day-calendar.js?v=20261120b"></script>
+  <script defer src="../../assets/js/day-calendar.js?v=20261130a"></script>
   <!-- Cloudflare Web Analytics -->
   <script>/* Analytics loader; ?notrack switches it off in this browser, ?notrack=off back on. */
   (function(){var off=false,a=null;try{a=new URLSearchParams(location.search).get('notrack');if(a==='off')localStorage.removeItem('atlasdays-notrack');else if(a!==null)localStorage.setItem('atlasdays-notrack','1');off=!!localStorage.getItem('atlasdays-notrack')}catch(e){}if(a!==null)console.info('AtlasDays analytics '+(off?'off':'on')+' in this browser');if(off)return;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "1488e163b83a4eee81b63340359b6566"}');document.body.appendChild(s)})();

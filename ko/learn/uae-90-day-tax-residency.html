@@ -127,14 +127,14 @@
     ]
   }
   </script>
-  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark');var a=false;try{a=new URLSearchParams(location.search).get('from')==='app'}catch(e){}try{var r=new URL(document.referrer);a=a||r.origin===location.origin&&r.searchParams.get('from')==='app'}catch(e){}try{if(a)sessionStorage.setItem('atlasdays-from','app');else a=sessionStorage.getItem('atlasdays-from')==='app'}catch(e){}if(a)d.setAttribute('data-from','app')})()</script>
   <script>window.AtlasDaysPageLocales={"en":{"url":"/learn/uae-90-day-tax-residency","label":"Read this page in English","dismiss":"Dismiss"},"ja":{"url":"/ja/learn/uae-90-day-tax-residency","label":"このページを日本語で読む","dismiss":"閉じる"},"nl":{"url":"/nl/learn/uae-90-day-tax-residency","label":"Lees deze pagina in het Nederlands","dismiss":"Sluiten"},"de":{"url":"/de/learn/uae-90-day-tax-residency","label":"Diese Seite auf Deutsch lesen","dismiss":"Schließen"},"es":{"url":"/es/learn/uae-90-day-tax-residency","label":"Lee esta página en español","dismiss":"Cerrar"},"fr":{"url":"/fr/learn/uae-90-day-tax-residency","label":"Lire cette page en français","dismiss":"Fermer"},"ru":{"url":"/ru/learn/uae-90-day-tax-residency","label":"Читать эту страницу на русском","dismiss":"Закрыть"},"uk":{"url":"/uk/learn/uae-90-day-tax-residency","label":"Читати цю сторінку українською","dismiss":"Закрити"},"tr":{"url":"/tr/learn/uae-90-day-tax-residency","label":"Bu sayfayı Türkçe okuyun","dismiss":"Kapat"},"pt":{"url":"/pt/learn/uae-90-day-tax-residency","label":"Leia esta página em português","dismiss":"Fechar"},"zh-Hant":{"url":"/zh-Hant/learn/uae-90-day-tax-residency","label":"以繁體中文閱讀本頁","dismiss":"關閉"},"zh-Hans":{"url":"/zh-Hans/learn/uae-90-day-tax-residency","label":"以简体中文阅读本页","dismiss":"关闭"},"pl":{"url":"/pl/learn/uae-90-day-tax-residency","label":"Przeczytaj tę stronę po polsku","dismiss":"Zamknij"},"it":{"url":"/it/learn/uae-90-day-tax-residency","label":"Leggi questa pagina in italiano","dismiss":"Chiudi"}};window.AtlasDaysMatchLocale=function(tag,m){var w=String(tag||'').trim().replace(/_/g,'-').toLowerCase(),c;if(!w)return '';for(c in m)if(c.toLowerCase()===w)return c;var s=function(t){try{return new Intl.Locale(t).maximize().script||''}catch(err){return null}},b=w.split('-')[0],x=s(w);for(c in m){if(c.toLowerCase().split('-')[0]!==b)continue;if(x===null){if(c.indexOf('-')<0)return c;continue}if(s(c)===x)return c}return ''};(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m=window.AtlasDaysPageLocales,e=m[window.AtlasDaysMatchLocale(q,m)];if(e&&e.url!==location.pathname)location.replace(e.url+location.search+location.hash)})()</script>
   <script defer src="../../assets/js/locale-route.js?v=20260830c"></script>
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20260928f" />
   <link rel="stylesheet" href="../../assets/css/article-variants/49dd6e3e3ea5.css?v=20261005a" />
-  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261129b" />
+  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/article-components.css?v=20261129a" />
-  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261006b" />
+  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/site-footer.css?v=20261027h" />
   <link rel="stylesheet" href="../../assets/css/day-calendar.css?v=20261119d" />
 </head>
@@ -151,7 +151,7 @@
       <nav class="top-links" aria-label="기본 탐색 메뉴">
         <a href="/ko/help/">도움말 센터</a>
         <a href="/ko/learn/" aria-current="page">여행 규정</a>
-        <a href="/ko/learn/calculators">계산기</a>
+        <a href="/ko/learn/calculators" data-web-only>계산기</a>
         <details class="nav-group">
           <summary>
             <span>활용 사례</span>
@@ -164,7 +164,7 @@
             <a href="/ko/travel-history">여행 기록</a>
           </nav>
         </details>
-        <div class="nav-cta-wrap">
+        <div class="nav-cta-wrap" data-web-only>
           <a class="top-cta" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" aria-label="앱 받기"><svg class="top-cta-glyph" width="13" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="top-cta-label">앱 받기</span></a>
           <a class="nav-qr-popup" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" aria-label="앱 받기">
             <img src="../../assets/qr/1a1343d8-332a-4e0b-ad29-931faa87a99c.png" width="164" height="164" alt="" loading="lazy">
@@ -186,7 +186,7 @@
           <a href="/ko/">홈</a>
           <a href="/ko/help/">도움말 센터</a>
           <a href="/ko/learn/" aria-current="page">여행 규정</a>
-          <a href="/ko/learn/calculators">계산기</a>
+          <a href="/ko/learn/calculators" data-web-only>계산기</a>
           <details class="mobile-nav-group">
             <summary>
               <span>활용 사례</span>
@@ -217,7 +217,7 @@
         <li><a href="#90">연말을 걸친 90일 체류</a></li>
         <li><a href="#90-2">같은 90일이라도 결론이 다를 수 있습니다</a></li>
         <li><a href="#section-7">결과를 적용하기 전에</a></li>
-        <li><a href="#calculator">체류일 확인</a></li>
+        <li data-web-only><a href="#calculator">체류일 확인</a></li>
         <li><a href="#section-9">자주 묻는 질문</a></li>
       </ul>
     </nav>
@@ -225,11 +225,11 @@
     <nav class="breadcrumb"><a href="/ko/">AtlasDays</a> / <a href="/ko/learn/">여행 규정</a> / 아랍에미리트</nav>
     <img class="title-flag" src="/assets/flags/web/ae.webp" alt="아랍에미리트 국기" width="56" height="42" />
     <h1>UAE 90일 세법상 거주 요건: 누가 해당할까요?</h1>
-    <p class="subtitle">UAE의 90일 세법상 거주 경로는 실제 체류 외에도 거주 자격과 주거지, 고용 또는 사업 조건을 요구합니다. 90일만으로는 충분하지 않습니다. 아래 <a href="#calculator">계산기</a>로 체류 일수를 확인할 수 있습니다.</p>
+    <p class="subtitle">UAE의 90일 세법상 거주 경로는 실제 체류 외에도 거주 자격과 주거지, 고용 또는 사업 조건을 요구합니다. 90일만으로는 충분하지 않습니다.<span data-web-only> 아래 <a href="#calculator">계산기</a>로 체류 일수를 확인할 수 있습니다.</span></p>
     <p class="verified">최종 확인: 2026년 11월 19일</p>
     <div class="tldr"><p>90일은 여러 요건 중 하나입니다. 이 경로를 적용하기 전에 거주 자격과 주거지, 고용 또는 사업 조건을 확인하십시오.</p></div>
 
-    <a class="app-line" data-tracker-preset="residence-united-arab-emirates-90-days" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" data-qr-caption="스캔하여 iPhone에서 관리하기" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=residence-united-arab-emirates-90-days"><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">AtlasDays로 계속 기록하기</span><span class="app-line-cta">AtlasDays에서 관리하기</span></a>
+    <a class="app-line" data-tracker-preset="residence-united-arab-emirates-90-days" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" data-qr-caption="스캔하여 iPhone에서 관리하기" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=residence-united-arab-emirates-90-days" data-web-only><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">AtlasDays로 계속 기록하기</span><span class="app-line-cta">AtlasDays에서 관리하기</span></a>
     <div class="factbox"><dl>
       <div><dt>체류</dt><dd>90일 이상</dd></div>
       <div><dt>산정 기간</dt><dd>연속된 12개월</dd></div>
@@ -246,7 +246,7 @@
         <li><a href="#90">연말을 걸친 90일 체류</a></li>
         <li><a href="#90-2">같은 90일이라도 결론이 다를 수 있습니다</a></li>
         <li><a href="#section-7">결과를 적용하기 전에</a></li>
-        <li><a href="#calculator">체류일 확인</a></li>
+        <li data-web-only><a href="#calculator">체류일 확인</a></li>
         <li><a href="#section-9">자주 묻는 질문</a></li>
       </ul>
     </details>
@@ -268,9 +268,9 @@
     <h2 id="section-7">결과를 적용하기 전에</h2>
     <ul><li>판정받으려는 정확한 12개월 기간을 확인합니다.</li><li>가장 긴 체류만이 아니라 모든 방문과 이동일이 기록되었는지 확인합니다.</li><li>국내법상 거주 판정과 특정 조세조약 또는 증명서의 요건을 구분합니다.</li><li>예외적 사정으로 출국할 수 없었다면 날짜를 임의로 조정하지 말고 증빙을 보관하고 FTA의 처리 방식을 확인합니다.</li></ul>
 
-<h2 id="calculator">체류일 확인</h2>
-<p>90일 체류 요건만 확인합니다. 거주 자격, 주거지, 고용, 사업 또는 조약상 자격은 확인하지 않습니다. 입력한 예정 체류도 포함됩니다.</p>
-<div class="daycal" id="embed-days183" data-day-calendar="days183" data-cal-placement="embedded" data-cal-preset="{&quot;settings&quot;:{&quot;country&quot;:&quot;AE&quot;,&quot;linkedCountry&quot;:&quot;AE&quot;,&quot;periodType&quot;:&quot;rolling&quot;,&quot;limit&quot;:90,&quot;residentAt&quot;:90,&quot;goal&quot;:&quot;reach&quot;},&quot;lock&quot;:[&quot;country&quot;,&quot;periodType&quot;,&quot;limitInput&quot;],&quot;link&quot;:&quot;183-ae-90&quot;,&quot;offer&quot;:&quot;residence-united-arab-emirates-90-days&quot;}">
+<h2 id="calculator" data-web-only>체류일 확인</h2>
+<p data-web-only>90일 체류 요건만 확인합니다. 거주 자격, 주거지, 고용, 사업 또는 조약상 자격은 확인하지 않습니다. 입력한 예정 체류도 포함됩니다.</p>
+<div class="daycal" id="embed-days183" data-day-calendar="days183" data-cal-placement="embedded" data-cal-preset="{&quot;settings&quot;:{&quot;country&quot;:&quot;AE&quot;,&quot;linkedCountry&quot;:&quot;AE&quot;,&quot;periodType&quot;:&quot;rolling&quot;,&quot;limit&quot;:90,&quot;residentAt&quot;:90,&quot;goal&quot;:&quot;reach&quot;},&quot;lock&quot;:[&quot;country&quot;,&quot;periodType&quot;,&quot;limitInput&quot;],&quot;link&quot;:&quot;183-ae-90&quot;,&quot;offer&quot;:&quot;residence-united-arab-emirates-90-days&quot;}" data-web-only>
       <script type="application/json" data-cal-strings>
 {
   "days": "일수",
@@ -417,7 +417,7 @@
         </div>
       </dialog>
     </div>
-    <div class="cta-box">
+    <div class="cta-box" data-web-only>
       <span class="cta-logo">
         <img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="AtlasDays 로고" width="52" height="52" />
         <img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="AtlasDays 로고" width="52" height="52" />
@@ -480,7 +480,7 @@
         <div>
           <h2>도움말 및 자료</h2>
           <a href="/ko/learn/">여행 규정</a>
-          <a href="/ko/learn/calculators">계산기</a>
+          <a href="/ko/learn/calculators" data-web-only>계산기</a>
           <a href="/ko/learn/guides">가이드</a>
           <a href="/ko/help/">도움말 센터</a>
         </div>
@@ -502,7 +502,7 @@
 
   <script src="../../assets/js/theme.js?v=20260714a"></script>
   <script>window.AtlasDaysNavStrings={"menuOpen":"탐색 메뉴 열기","menuClose":"탐색 메뉴 닫기"};</script>
-  <script src="../../assets/js/navigation.js?v=20261129c"></script>
+  <script src="../../assets/js/navigation.js?v=20261130a"></script>
   <script defer src="../../assets/js/rules/days-183.js?v=20261113b"></script>
   <script defer src="../../assets/js/calculator-usage.js?v=20261124a" data-endpoint="https://atlasdays-calculator-usage.jorickvm.workers.dev/collect"></script>
   <script defer src="../../assets/js/day-calendar.js?v=20261120c"></script>

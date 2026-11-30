@@ -127,14 +127,14 @@
     ]
   }
   </script>
-  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark');var a=false;try{a=new URLSearchParams(location.search).get('from')==='app'}catch(e){}try{var r=new URL(document.referrer);a=a||r.origin===location.origin&&r.searchParams.get('from')==='app'}catch(e){}try{if(a)sessionStorage.setItem('atlasdays-from','app');else a=sessionStorage.getItem('atlasdays-from')==='app'}catch(e){}if(a)d.setAttribute('data-from','app')})()</script>
   <script>window.AtlasDaysPageLocales={"en":{"url":"/learn/australia-citizenship-residence-requirement","label":"Read this page in English","dismiss":"Dismiss"},"ja":{"url":"/ja/learn/australia-citizenship-residence-requirement","label":"このページを日本語で読む","dismiss":"閉じる"},"nl":{"url":"/nl/learn/australia-citizenship-residence-requirement","label":"Lees deze pagina in het Nederlands","dismiss":"Sluiten"},"de":{"url":"/de/learn/australia-citizenship-residence-requirement","label":"Diese Seite auf Deutsch lesen","dismiss":"Schließen"},"es":{"url":"/es/learn/australia-citizenship-residence-requirement","label":"Lee esta página en español","dismiss":"Cerrar"},"fr":{"url":"/fr/learn/australia-citizenship-residence-requirement","label":"Lire cette page en français","dismiss":"Fermer"},"ru":{"url":"/ru/learn/australia-citizenship-residence-requirement","label":"Читать эту страницу на русском","dismiss":"Закрыть"},"uk":{"url":"/uk/learn/australia-citizenship-residence-requirement","label":"Читати цю сторінку українською","dismiss":"Закрити"},"tr":{"url":"/tr/learn/australia-citizenship-residence-requirement","label":"Bu sayfayı Türkçe okuyun","dismiss":"Kapat"},"pt":{"url":"/pt/learn/australia-citizenship-residence-requirement","label":"Leia esta página em português","dismiss":"Fechar"},"ko":{"url":"/ko/learn/australia-citizenship-residence-requirement","label":"이 페이지를 한국어로 읽기","dismiss":"닫기"},"zh-Hans":{"url":"/zh-Hans/learn/australia-citizenship-residence-requirement","label":"以简体中文阅读本页","dismiss":"关闭"},"pl":{"url":"/pl/learn/australia-citizenship-residence-requirement","label":"Przeczytaj tę stronę po polsku","dismiss":"Zamknij"},"it":{"url":"/it/learn/australia-citizenship-residence-requirement","label":"Leggi questa pagina in italiano","dismiss":"Chiudi"}};window.AtlasDaysMatchLocale=function(tag,m){var w=String(tag||'').trim().replace(/_/g,'-').toLowerCase(),c;if(!w)return '';for(c in m)if(c.toLowerCase()===w)return c;var s=function(t){try{return new Intl.Locale(t).maximize().script||''}catch(err){return null}},b=w.split('-')[0],x=s(w);for(c in m){if(c.toLowerCase().split('-')[0]!==b)continue;if(x===null){if(c.indexOf('-')<0)return c;continue}if(s(c)===x)return c}return ''};(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m=window.AtlasDaysPageLocales,e=m[window.AtlasDaysMatchLocale(q,m)];if(e&&e.url!==location.pathname)location.replace(e.url+location.search+location.hash)})()</script>
   <script defer src="../../assets/js/locale-route.js?v=20260830c"></script>
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20260928f" />
   <link rel="stylesheet" href="../../assets/css/article-variants/49dd6e3e3ea5.css?v=20261005a" />
-  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261129b" />
+  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/article-components.css?v=20261129a" />
-  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261006b" />
+  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/site-footer.css?v=20261027h" />
   <link rel="stylesheet" href="../../assets/css/day-calendar.css?v=20261119d" />
 </head>
@@ -151,7 +151,7 @@
       <nav class="top-links" aria-label="主要導覽">
         <a href="/zh-Hant/help/">說明中心</a>
         <a href="/zh-Hant/learn/" aria-current="page">旅行規定</a>
-        <a href="/zh-Hant/learn/calculators">計算機</a>
+        <a href="/zh-Hant/learn/calculators" data-web-only>計算機</a>
         <details class="nav-group">
           <summary>
             <span>使用情境</span>
@@ -164,7 +164,7 @@
             <a href="/zh-Hant/travel-history">旅行紀錄</a>
           </nav>
         </details>
-        <div class="nav-cta-wrap">
+        <div class="nav-cta-wrap" data-web-only>
           <a class="top-cta" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" aria-label="下載 App"><svg class="top-cta-glyph" width="13" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="top-cta-label">下載 App</span></a>
           <a class="nav-qr-popup" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" aria-label="下載 App">
             <img src="../../assets/qr/63812983-82c6-4aa2-8078-679f24f007ec.png" width="164" height="164" alt="" loading="lazy">
@@ -186,7 +186,7 @@
           <a href="/zh-Hant/">首頁</a>
           <a href="/zh-Hant/help/">說明中心</a>
           <a href="/zh-Hant/learn/" aria-current="page">旅行規定</a>
-          <a href="/zh-Hant/learn/calculators">計算機</a>
+          <a href="/zh-Hant/learn/calculators" data-web-only>計算機</a>
           <details class="mobile-nav-group">
             <summary>
               <span>使用情境</span>
@@ -212,7 +212,7 @@
       <ul>
         <li><a href="#section-1">規定</a></li>
         <li><a href="#section-2">怎麼計算</a></li>
-        <li><a href="#calculator">澳洲入籍離境天數計算機</a></li>
+        <li data-web-only><a href="#calculator">澳洲入籍離境天數計算機</a></li>
         <li><a href="#section-4">哪些領土算澳洲？</a></li>
         <li><a href="#section-5">不只計算天數</a></li>
         <li><a href="#section-6">常見問題</a></li>
@@ -221,10 +221,10 @@
     <script>(function(){var a=[].slice.call(document.currentScript.previousElementSibling.querySelectorAll('a'));function on(){var y=innerHeight*0.3,c=0;a.forEach(function(l,i){var e=document.getElementById(l.hash.slice(1));if(e&&e.getBoundingClientRect().top<y)c=i});a.forEach(function(l,i){if(i===c)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current')})}addEventListener('scroll',on,{passive:true});on()})();</script>
     <nav class="breadcrumb"><a href="/zh-Hant/">AtlasDays</a> / <a href="/zh-Hant/learn/">旅行規定</a> / 澳洲</nav>
     <img class="title-flag" src="/assets/flags/web/au.webp" alt="澳洲國旗" width="56" height="42" />
-    <h1>澳洲入籍：離境 365 天與 90 天上限</h1><p class="subtitle">澳洲入籍的一般居住要求有兩項離境上限：四年內 365 天、最後一年 90 天。合法居住與永久居留身分的要求仍需另外符合。可以用下方的<a href="#calculator">計算機</a>檢查停留日期。</p><p class="verified">最後核實：2026 年 9 月</p>
+    <h1>澳洲入籍：離境 365 天與 90 天上限</h1><p class="subtitle">澳洲入籍的一般居住要求有兩項離境上限：四年內 365 天、最後一年 90 天。合法居住與永久居留身分的要求仍需另外符合。<span data-web-only>可以用下方的<a href="#calculator">計算機</a>檢查停留日期。</span></p><p class="verified">最後核實：2026 年 9 月</p>
     <div class="tldr"><p><strong>簡單說：</strong>申請授予澳洲公民身分，必須在<strong>申請前連續 4 年</strong>持有效簽證居住於澳洲，並在<strong>最後 12 個月</strong>持有永久簽證或特別類別（子類別 444）簽證。這段紀錄還有兩項離境上限：4 年內在澳洲境外不得超過 <strong>12 個月</strong>，最後 12 個月不得超過 <strong>90 天</strong>。兩個期間都緊接申請日往回計算。</p></div>
 
-    <a class="app-line" data-tracker-preset="citizenship-australia-combined" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" data-qr-caption="掃描後在 iPhone 上追蹤" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=citizenship-australia-combined"><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">AtlasDays 一次追蹤兩項澳洲入籍離境上限</span><span class="app-line-cta">在 AtlasDays 中追蹤</span></a>
+    <a class="app-line" data-tracker-preset="citizenship-australia-combined" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" data-qr-caption="掃描後在 iPhone 上追蹤" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=citizenship-australia-combined" data-web-only><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">AtlasDays 一次追蹤兩項澳洲入籍離境上限</span><span class="app-line-cta">在 AtlasDays 中追蹤</span></a>
     <div class="factbox"><dl><div><dt>四年額度</dt><dd>離境不超過 12 個月，以 365 天計算</dd></div><div><dt>最後一年額度</dt><dd>離境不超過 90 天</dd></div><div><dt>一天何時算離境</dt><dd>整天都在澳洲境外</dd></div><div><dt>其他條件</dt><dd>4 年合法居住；最後 12 個月持永久簽證或符合資格的特別類別簽證</dd></div><div><dt>適用對象</dt><dd>申請授予公民身分的永久居民</dd></div><div class="legal-basis"><dt>法源依據</dt><dd>《2007 年澳洲公民法》第 22 條及其離境條文</dd></div></dl></div>
     <h2 id="section-1">規定</h2><p>一般居住要求有四個條件，都從申請日往回計算：</p><ul><li><strong>在澳洲 4 年。</strong>申請前 4 年必須持有效簽證居住於澳洲，且未曾在澳洲非法居留。</li><li><strong>以永久居民身分居住 12 個月。</strong>這 4 年的最後一年必須持永久簽證，或特別類別（子類別 444）簽證。</li><li><strong>4 年內離境最多 12 個月。</strong>整段 4 年期間的離境合計不得超過 12 個月。</li><li><strong>最後一年離境最多 90 天。</strong>申請前 12 個月的離境合計不得超過 90 天。</li></ul>
     <p>內政部公布的一般居住程序把 12 個月離境額度計為 <strong>365 天</strong>。4 年的日曆期間仍可能包含閏日；即使其中有閏年，額度也不會變成 366 天。兩項上限各自獨立。4 年總數遠低於 12 個月，不能補救最後一年 91 天；最後一年很少離境，也不能補救 4 年總數超標。</p><p>兩者都不是日曆年，而是從申請日往回算，因此申請日期一變，答案也會改變。多等兩週，可能讓一些較早的離境退出最後一年的期間。</p>
@@ -232,9 +232,9 @@
     <div class="example"><p><strong>例子。</strong>預計在 2026 年 9 月 1 日申請，最後一年期間就是 2025 年 9 月 1 日至 2026 年 8 月 31 日。期間內有三趟旅行。</p><p>2025 年 9 月 12 日出境、10 月 11 日返回：整天離境 28 天。2025 年 12 月 20 日出境、2026 年 1 月 12 日返回：22 天。2026 年 5 月 3 日出境、6 月 14 日返回：41 天。合計 91 天，超出一天。</p><p>若改在 2026 年 9 月 15 日申請，期間從 2025 年 9 月 15 日開始，第一趟行程中的 9 月 13、14 日便退出期間，總數降為 89 天。4 年期間也會移動相同的兩週，所以該總數也要重新確認。</p></div>
     <p>內政部提供 Residence Calculator，可估算預定申請日的結果。除了旅行紀錄，也要輸入合法居住和永久居留日期。送件前請檢查輸入資料；內政部會使用自己的紀錄作出評估。</p>
     <div class="example"><p><strong>兩項總數都要查。</strong>前 3 年離境 275 天，最後一年 90 天，4 年總數為 365 天，兩項一般數字上限都剛好符合。前期 270 天、最近 91 天，總數只有 361 天，但最後一年超標。前期 276 天、最近 90 天，總數 366 天，只有較長期間超標。</p></div>
-    <h2 id="calculator">澳洲入籍離境天數計算機</h2>
-    <p>先點選離開澳洲的日期，再點選返回日期。計算機會計算申請日期前四年內離境的完整天數，並和 365 天相比。第二條進度條會把這段期間的最近 12 個月和 90 天相比。</p>
-    <div class="daycal" id="embed-ukIlr" data-day-calendar="ukIlr" data-cal-placement="embedded" data-cal-preset="{&quot;settings&quot;:{&quot;home&quot;:[&quot;AU&quot;,&quot;CC&quot;,&quot;CX&quot;,&quot;HM&quot;,&quot;NF&quot;],&quot;years&quot;:4,&quot;limit&quot;:365,&quot;recent&quot;:90,&quot;before&quot;:true,&quot;note&quot;:&quot;Australian citizenship absence calculator&quot;},&quot;lock&quot;:[],&quot;link&quot;:&quot;citizenship-au&quot;,&quot;offer&quot;:&quot;citizenship-australia-combined&quot;}">
+    <h2 id="calculator" data-web-only>澳洲入籍離境天數計算機</h2>
+    <p data-web-only>先點選離開澳洲的日期，再點選返回日期。計算機會計算申請日期前四年內離境的完整天數，並和 365 天相比。第二條進度條會把這段期間的最近 12 個月和 90 天相比。</p>
+    <div class="daycal" id="embed-ukIlr" data-day-calendar="ukIlr" data-cal-placement="embedded" data-cal-preset="{&quot;settings&quot;:{&quot;home&quot;:[&quot;AU&quot;,&quot;CC&quot;,&quot;CX&quot;,&quot;HM&quot;,&quot;NF&quot;],&quot;years&quot;:4,&quot;limit&quot;:365,&quot;recent&quot;:90,&quot;before&quot;:true,&quot;note&quot;:&quot;Australian citizenship absence calculator&quot;},&quot;lock&quot;:[],&quot;link&quot;:&quot;citizenship-au&quot;,&quot;offer&quot;:&quot;citizenship-australia-combined&quot;}" data-web-only>
       <script type="application/json" data-cal-strings>
 {
   "hintStart": "先點選離開澳洲的日期，再點選返回日期。",
@@ -312,7 +312,7 @@
 
     <h2 id="section-4">哪些領土算澳洲？</h2><p>《澳洲公民法》的地理定義包括外部領土。因此，在諾福克島、聖誕島、科科斯（基林）群島，或赫德島和麥克唐納群島停留，並不會自動成為這項判定的海外離境。對較少見的領土行程要保留確切地點，包括澳洲南極領地；只寫「南極洲」無法確認造訪的是哪一區。</p>
     <h2 id="section-5">不只計算天數</h2><p>離境上限只是整項要求的一部分。4 年的合法身分和最後一年的永久居留是不同條件，授予公民身分的要求也不只居住。日期接近任一上限時，應查閱內政部指引或諮詢移民顧問，不能只靠算術。</p><p>同樣的境外停留也會影響澳洲其他制度，但各制度適用的期間和計算方式不同。永久簽證的旅行權利有自己的期間，請參閱<a href="/zh-Hant/learn/australia-resident-return-visa-residence">居民返回簽證的居住要求</a>。稅務採用所得年度，計算方式又不同，請參閱<a href="/zh-Hant/learn/australia-183-day-tax-residency">澳洲 183 天稅務居民規定</a>。</p>
-    <div class="cta-box"><span class="cta-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="AtlasDays 標誌" width="52" height="52" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="AtlasDays 標誌" width="52" height="52" /></span><h2>AtlasDays 一次追蹤兩項澳洲入籍離境上限</h2><p>行程只要記錄一次，<strong>澳洲入籍離境天數上限</strong>預設就會把 4 年與最後一年的額度放在同一個追蹤器中。資料在 iPhone 上私密處理，任一額度快用完時就會提醒。</p><a class="cta-btn" data-tracker-preset="citizenship-australia-combined" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" data-qr-caption="掃描後在 iPhone 上追蹤" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=citizenship-australia-combined">在 AtlasDays 中追蹤</a></div>
+    <div class="cta-box" data-web-only><span class="cta-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="AtlasDays 標誌" width="52" height="52" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="AtlasDays 標誌" width="52" height="52" /></span><h2>AtlasDays 一次追蹤兩項澳洲入籍離境上限</h2><p>行程只要記錄一次，<strong>澳洲入籍離境天數上限</strong>預設就會把 4 年與最後一年的額度放在同一個追蹤器中。資料在 iPhone 上私密處理，任一額度快用完時就會提醒。</p><a class="cta-btn" data-tracker-preset="citizenship-australia-combined" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" data-qr-caption="掃描後在 iPhone 上追蹤" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=citizenship-australia-combined">在 AtlasDays 中追蹤</a></div>
     <h2 id="section-6">常見問題</h2><h3>申請入籍前最多可在澳洲境外幾天？</h3><p>申請前 12 個月最多 90 天，申請前 4 年合計最多 12 個月。</p><h3>90 天上限按日曆年計算嗎？</h3><p>不是。它從申請日往回計算，會隨申請日期移動，1 月 1 日不會重設。</p><h3>離境會中斷 4 年居住期間嗎？</h3><p>4 年內可以合計離境 12 個月，最後一年不得超過 90 天；但整段期間仍必須持有效簽證居住於澳洲。</p>
 
     <aside class="article-trust">
@@ -358,7 +358,7 @@
         <div>
           <h2>實用資源</h2>
           <a href="/zh-Hant/learn/">旅行規定</a>
-          <a href="/zh-Hant/learn/calculators">計算機</a>
+          <a href="/zh-Hant/learn/calculators" data-web-only>計算機</a>
           <a href="/zh-Hant/learn/guides">指南</a>
           <a href="/zh-Hant/help/">說明中心</a>
         </div>
@@ -380,10 +380,10 @@
 
   <script src="../../assets/js/theme.js?v=20260714a"></script>
   <script>window.AtlasDaysNavStrings={"menuOpen":"開啟導覽選單","menuClose":"關閉導覽選單"};</script>
-  <script src="../../assets/js/navigation.js?v=20261129c"></script>
+  <script src="../../assets/js/navigation.js?v=20261130a"></script>
   <script defer src="../../assets/js/rules/uk-ilr.js?v=20261028b"></script>
   <script defer src="../../assets/js/calculator-usage.js?v=20261124a" data-endpoint="https://atlasdays-calculator-usage.jorickvm.workers.dev/collect"></script>
-  <script defer src="../../assets/js/day-calendar.js?v=20261120b"></script>
+  <script defer src="../../assets/js/day-calendar.js?v=20261130a"></script>
   <!-- Cloudflare Web Analytics -->
   <script>/* Analytics loader; ?notrack switches it off in this browser, ?notrack=off back on. */
   (function(){var off=false,a=null;try{a=new URLSearchParams(location.search).get('notrack');if(a==='off')localStorage.removeItem('atlasdays-notrack');else if(a!==null)localStorage.setItem('atlasdays-notrack','1');off=!!localStorage.getItem('atlasdays-notrack')}catch(e){}if(a!==null)console.info('AtlasDays analytics '+(off?'off':'on')+' in this browser');if(off)return;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "1488e163b83a4eee81b63340359b6566"}');document.body.appendChild(s)})();

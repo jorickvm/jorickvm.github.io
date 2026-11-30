@@ -125,14 +125,14 @@
     ]
   }
   </script>
-  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark');var a=false;try{a=new URLSearchParams(location.search).get('from')==='app'}catch(e){}try{var r=new URL(document.referrer);a=a||r.origin===location.origin&&r.searchParams.get('from')==='app'}catch(e){}try{if(a)sessionStorage.setItem('atlasdays-from','app');else a=sessionStorage.getItem('atlasdays-from')==='app'}catch(e){}if(a)d.setAttribute('data-from','app')})()</script>
   <script>window.AtlasDaysPageLocales={"ja":{"url":"/ja/learn/uae-visa-waiver-90-180","label":"このページを日本語で読む","dismiss":"閉じる"},"nl":{"url":"/nl/learn/uae-visa-waiver-90-180","label":"Lees deze pagina in het Nederlands","dismiss":"Sluiten"},"de":{"url":"/de/learn/uae-visa-waiver-90-180","label":"Diese Seite auf Deutsch lesen","dismiss":"Schließen"},"es":{"url":"/es/learn/uae-visa-waiver-90-180","label":"Lee esta página en español","dismiss":"Cerrar"},"fr":{"url":"/fr/learn/uae-visa-waiver-90-180","label":"Lire cette page en français","dismiss":"Fermer"},"ru":{"url":"/ru/learn/uae-visa-waiver-90-180","label":"Читать эту страницу на русском","dismiss":"Закрыть"},"uk":{"url":"/uk/learn/uae-visa-waiver-90-180","label":"Читати цю сторінку українською","dismiss":"Закрити"},"tr":{"url":"/tr/learn/uae-visa-waiver-90-180","label":"Bu sayfayı Türkçe okuyun","dismiss":"Kapat"},"pt":{"url":"/pt/learn/uae-visa-waiver-90-180","label":"Leia esta página em português","dismiss":"Fechar"},"ko":{"url":"/ko/learn/uae-visa-waiver-90-180","label":"이 페이지를 한국어로 읽기","dismiss":"닫기"},"zh-Hant":{"url":"/zh-Hant/learn/uae-visa-waiver-90-180","label":"以繁體中文閱讀本頁","dismiss":"關閉"},"zh-Hans":{"url":"/zh-Hans/learn/uae-visa-waiver-90-180","label":"以简体中文阅读本页","dismiss":"关闭"},"pl":{"url":"/pl/learn/uae-visa-waiver-90-180","label":"Przeczytaj tę stronę po polsku","dismiss":"Zamknij"},"it":{"url":"/it/learn/uae-visa-waiver-90-180","label":"Leggi questa pagina in italiano","dismiss":"Chiudi"}};window.AtlasDaysMatchLocale=function(tag,m){var w=String(tag||'').trim().replace(/_/g,'-').toLowerCase(),c;if(!w)return '';for(c in m)if(c.toLowerCase()===w)return c;var s=function(t){try{return new Intl.Locale(t).maximize().script||''}catch(err){return null}},b=w.split('-')[0],x=s(w);for(c in m){if(c.toLowerCase().split('-')[0]!==b)continue;if(x===null){if(c.indexOf('-')<0)return c;continue}if(s(c)===x)return c}return ''};(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m=window.AtlasDaysPageLocales,e=m[window.AtlasDaysMatchLocale(q,m)];if(e&&e.url!==location.pathname)location.replace(e.url+location.search+location.hash)})()</script>
   <script defer src="../assets/js/locale-route.js?v=20260830c"></script>
   <link rel="stylesheet" href="../assets/css/tokens.css?v=20260928f" />
   <link rel="stylesheet" href="../assets/css/article-variants/49dd6e3e3ea5.css?v=20261005a" />
-  <link rel="stylesheet" href="../assets/css/site-header.css?v=20261129b" />
+  <link rel="stylesheet" href="../assets/css/site-header.css?v=20261130a" />
   <link rel="stylesheet" href="../assets/css/article-components.css?v=20261129a" />
-  <link rel="stylesheet" href="../assets/css/rule-cards.css?v=20261006b" />
+  <link rel="stylesheet" href="../assets/css/rule-cards.css?v=20261130a" />
   <link rel="stylesheet" href="../assets/css/site-footer.css?v=20261027h" />
   <link rel="stylesheet" href="../assets/css/day-calendar.css?v=20261119d" />
 </head>
@@ -149,7 +149,7 @@
       <nav class="top-links" aria-label="Primary">
         <a href="/help/">Help Center</a>
         <a href="/learn/" aria-current="page">Travel Rules</a>
-        <a href="/learn/calculators">Calculators</a>
+        <a href="/learn/calculators" data-web-only>Calculators</a>
         <details class="nav-group">
           <summary>
             <span>Use cases</span>
@@ -162,7 +162,7 @@
             <a href="/travel-history">Travel history</a>
           </nav>
         </details>
-        <div class="nav-cta-wrap">
+        <div class="nav-cta-wrap" data-web-only>
           <a class="top-cta" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8" aria-label="Get the app"><svg class="top-cta-glyph" width="13" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="top-cta-label">Get the app</span></a>
           <a class="nav-qr-popup" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8" aria-label="Get the app">
             <img src="../assets/qrcode-appstore.png" width="164" height="164" alt="" loading="lazy">
@@ -184,7 +184,7 @@
           <a href="/">Home</a>
           <a href="/help/">Help Center</a>
           <a href="/learn/" aria-current="page">Travel Rules</a>
-          <a href="/learn/calculators">Calculators</a>
+          <a href="/learn/calculators" data-web-only>Calculators</a>
           <details class="mobile-nav-group">
             <summary>
               <span>Use cases</span>
@@ -212,7 +212,7 @@
         <li><a href="#an-oman-break-pauses-the-count-it-does-not-erase-it">An Oman break pauses the count; it does not erase it</a></li>
         <li><a href="#check-the-whole-intended-stay">Check the whole intended stay</a></li>
         <li><a href="#dubai-and-abu-dhabi-share-the-same-country-count">Dubai and Abu Dhabi share the same country count</a></li>
-        <li><a href="#calculator">UAE 90/180 visa-waiver calculator</a></li>
+        <li data-web-only><a href="#calculator">UAE 90/180 visa-waiver calculator</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
     </nav>
@@ -220,11 +220,11 @@
     <nav class="breadcrumb"><a href="/">AtlasDays</a> / <a href="/learn/">Travel Rules</a> / United Arab Emirates</nav>
 <img class="title-flag" src="../assets/flags/web/ae.webp" alt="Flag of United Arab Emirates" width="56" height="42" />
 <h1>UAE 90/180 Rule: Does an Oman Trip Reset Your Days?</h1>
-<p class="subtitle">A trip to Oman does not reset the UAE’s rolling 90/180 visa-waiver allowance. Check which permission applies, then test a split-visit itinerary. Check your own dates in the <a href="#calculator">calculator</a> below.</p>
+<p class="subtitle">A trip to Oman does not reset the UAE’s rolling 90/180 visa-waiver allowance. Check which permission applies, then test a split-visit itinerary.<span data-web-only> Check your own dates in the <a href="#calculator">calculator</a> below.</span></p>
 <p class="verified">Last verified: <time datetime="2026-11-29">29 November 2026</time></p>
 <div class="tldr"><p>If your UAE visa-waiver permission allows 90 days in any 180 days, leaving for Oman does not start a fresh allowance. Earlier UAE visits remain in the moving window.</p></div>
 
-    <a class="app-line" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8"><span class="app-line-logo"><img class="logo-dark" src="../assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="../assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">Keep counting with AtlasDays</span><span class="app-line-cta">Get the app</span></a>
+    <a class="app-line" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8" data-web-only><span class="app-line-logo"><img class="logo-dark" src="../assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="../assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">Keep counting with AtlasDays</span><span class="app-line-cta">Get the app</span></a>
 <div class="factbox"><dl><div><dt>Allowance</dt><dd>Up to 90 days</dd></div><div><dt>Window</dt><dd>Any 180 days, including the check date</dd></div><div><dt>Scope</dt><dd>The rolling 90/180 visa-waiver route</dd></div><div><dt>Travel days</dt><dd>Arrival and departure both count</dd></div>
         <div class="legal-basis"><dt>Legal basis</dt><dd>EU–UAE visa-waiver agreement, Article 4 and joint declaration</dd></div>
       </dl></div>
@@ -240,9 +240,9 @@
 <h2 id="dubai-and-abu-dhabi-share-the-same-country-count">Dubai and Abu Dhabi share the same country count</h2>
 <p>Changing emirates is not a departure from the UAE. Keep visits to Dubai, Abu Dhabi and the other emirates in one UAE record. You do not get a separate 90-day allowance for each emirate.</p>
 <p>The visa waiver does not itself authorize paid activity or guarantee entry. Use the official source panel below to confirm the applicable permission. A shorter granted stay still matters.</p>
-<h2 id="calculator">UAE 90/180 visa-waiver calculator</h2>
-<p>Enter only UAE stays for this rolling route, including future visits you want to test. The calculator counts days; it does not identify which immigration permission you hold.</p>
-<div class="daycal" id="embed-schengen" data-day-calendar="schengen" data-cal-placement="embedded" data-cal-handoff="trips-only" data-cal-preset="{&quot;settings&quot;:{&quot;only&quot;:&quot;AE&quot;,&quot;note&quot;:&quot;UAE 90/180 calculator&quot;},&quot;lock&quot;:[],&quot;link&quot;:&quot;uae-90-180&quot;,&quot;offer&quot;:&quot;visa-uae-90-180&quot;}">
+<h2 id="calculator" data-web-only>UAE 90/180 visa-waiver calculator</h2>
+<p data-web-only>Enter only UAE stays for this rolling route, including future visits you want to test. The calculator counts days; it does not identify which immigration permission you hold.</p>
+<div class="daycal" id="embed-schengen" data-day-calendar="schengen" data-cal-placement="embedded" data-cal-handoff="trips-only" data-cal-preset="{&quot;settings&quot;:{&quot;only&quot;:&quot;AE&quot;,&quot;note&quot;:&quot;UAE 90/180 calculator&quot;},&quot;lock&quot;:[],&quot;link&quot;:&quot;uae-90-180&quot;,&quot;offer&quot;:&quot;visa-uae-90-180&quot;}" data-web-only>
       <script type="application/json" data-cal-strings>
 {
   "hintStart": "Tap a day to add a stay.",
@@ -324,7 +324,7 @@
         </div>
       </dialog>
     </div>
-    <div class="cta-box">
+    <div class="cta-box" data-web-only>
       <span class="cta-logo">
         <img class="logo-dark" src="../assets/brand/logo_dark.png?v=20260325a" alt="AtlasDays logo" width="52" height="52" />
         <img class="logo-light" src="../assets/brand/logo_light.png?v=20260325a" alt="AtlasDays logo" width="52" height="52" />
@@ -389,7 +389,7 @@
         <div>
           <h2>Resources</h2>
           <a href="/learn/">Travel Rules</a>
-          <a href="/learn/calculators">Calculators</a>
+          <a href="/learn/calculators" data-web-only>Calculators</a>
           <a href="/learn/guides">Guides</a>
           <a href="/help/">Help Center</a>
         </div>
@@ -411,10 +411,10 @@
 
   <script src="../assets/js/theme.js?v=20260714a"></script>
   <script>window.AtlasDaysNavStrings={"menuOpen":"Open navigation menu","menuClose":"Close navigation menu"};</script>
-  <script src="../assets/js/navigation.js?v=20261129c"></script>
+  <script src="../assets/js/navigation.js?v=20261130a"></script>
   <script defer src="../assets/js/rules/schengen.js?v=20261028a"></script>
   <script defer src="../assets/js/calculator-usage.js?v=20261124a" data-endpoint="https://atlasdays-calculator-usage.jorickvm.workers.dev/collect"></script>
-  <script defer src="../assets/js/day-calendar.js?v=20261120b"></script>
+  <script defer src="../assets/js/day-calendar.js?v=20261130a"></script>
   <!-- Cloudflare Web Analytics -->
   <script>/* Analytics loader; ?notrack switches it off in this browser, ?notrack=off back on. */
   (function(){var off=false,a=null;try{a=new URLSearchParams(location.search).get('notrack');if(a==='off')localStorage.removeItem('atlasdays-notrack');else if(a!==null)localStorage.setItem('atlasdays-notrack','1');off=!!localStorage.getItem('atlasdays-notrack')}catch(e){}if(a!==null)console.info('AtlasDays analytics '+(off?'off':'on')+' in this browser');if(off)return;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "1488e163b83a4eee81b63340359b6566"}');document.body.appendChild(s)})();

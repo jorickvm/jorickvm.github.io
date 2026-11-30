@@ -55,8 +55,7 @@
     /* ---- Import popup ---- */
 
     var appleTouch = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    var inApp = false;
-    try { inApp = new URLSearchParams(location.search).get("from") === "app" || sessionStorage.getItem("atlasdays-from") === "app"; } catch (e) {}
+    var inApp = document.documentElement.getAttribute("data-from") === "app";
     function fragment() { return "v=3&c=countries&u=" + selected().join(","); }
     // Anonymous stage counts, shared with the calculators. No country is sent.
     var measure = window.AtlasDaysCalculatorUsage

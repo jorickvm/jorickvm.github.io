@@ -7,6 +7,11 @@
    page's own <style> block so it wins the cascade against inline header
    rules. Pages do not carry their own copy of the header styles. */
 
+/* Inside the AtlasDays app's own browser (html[data-from="app"], set in the
+   page head) the reader already has the app: blocks that only sell it or
+   point to the web calculators are marked data-web-only and left out. */
+html[data-from="app"] [data-web-only] { display: none !important; }
+
 .skip-link {
   position: fixed;
   top: -80px;

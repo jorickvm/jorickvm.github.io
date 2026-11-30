@@ -48,11 +48,11 @@ CLUSTER_DATA_PATH = SOURCE_ROOT / "data" / "content-clusters.json"
 TITLE_EXCEPTIONS_PATH = SOURCE_ROOT / "data" / "title-exceptions.json"
 BUILD_VERSION = "20260928f"
 VARIANT_VERSIONS = {("article", "help20260802"): "20261129a", ("hub", "92c3adc0daf3"): "20260928f", ("article", "49dd6e3e3ea5"): "20261005a", ("article", "88b8694b8f2d"): "20261005a", ("page", "press"): "20261022b"}
-SITE_HEADER_VERSION = "20261129b"
+SITE_HEADER_VERSION = "20261130a"
 SITE_FOOTER_VERSION = "20261027h"
 ARTICLE_COMPONENTS_VERSION = "20261129a"
-RULE_CARDS_VERSION = "20261006b"
-NAVIGATION_VERSION = "20261129c"
+RULE_CARDS_VERSION = "20261130a"
+NAVIGATION_VERSION = "20261130a"
 
 # Root class that drops the background wash from the app's `.medium` step to
 # `.subtle`, for pages carrying long-form text. See assets/css/tokens.css.
@@ -2055,7 +2055,9 @@ def render_calculator_intro(
         intro = m.group(1).rstrip()
         # Chinese and Japanese run sentences together after a full-width stop.
         space = "" if intro.endswith(("。", "！", "？")) else " "
-        return f'<p class="subtitle">{intro}{space}{sentence}</p>'
+        if key == "learn.countries_map_intro":
+            return f'<p class="subtitle">{intro}{space}{sentence}</p>'
+        return f'<p class="subtitle">{intro}<span data-web-only>{space}{sentence}</span></p>'
 
     content, found = re.subn(r'<p class="subtitle">(.*?)</p>', extend, content, count=1, flags=re.S)
     if not found:
@@ -2155,6 +2157,44 @@ def render_tracker_cta(content: str, article: dict[str, object], source_path: st
         line = line.replace("{{t:cta.get_app}}", "{{t:cta.track_this}}")
         content = content[:start] + line + content[end:]
     return content
+
+
+# Blocks marked data-web-only are left out inside the app's own browser
+# (html[data-from="app"], assets/css/site-header.css): that reader already has
+# the app, so the App Store boxes and lines, and the web calculators with
+# every card that leads to one, have nothing to offer there.
+WEB_ONLY_BLOCK = re.compile(r'<(div|a|p)\b([^>]*\bclass="(?:cta-box|app-line|calc-callout)\b[^"]*"[^>]*)>')
+WEB_ONLY_CARD = re.compile(
+    r'<a\b([^>]*\bclass="rule-card\b[^"]*"[^>]*\bhref="[^"]*/learn/(?:[a-z0-9-]+-calculator|calculators)(?:[?#][^"]*)?"[^>]*)>'
+)
+
+
+def mark_web_only(markup: str, source_path: str) -> str:
+    def mark(m: re.Match[str]) -> str:
+        tag = m.group(0)
+        return tag if " data-web-only" in tag else tag[:-1] + " data-web-only>"
+
+    markup = WEB_ONLY_BLOCK.sub(mark, markup)
+    # On the calculators hub the cards are the page.
+    if source_path != "learn/calculators.html":
+        markup = WEB_ONLY_CARD.sub(mark, markup)
+    if source_path in CALCULATOR_PAGES:
+        # The calculator is the page itself.
+        return markup
+    # An embedded calculator: its heading, the lines that introduce it, the
+    # calculator, and the contents entry that jumps to it.
+    heading = re.search(r'<h2\b[^>]*\bid="calculator"[^>]*>', markup)
+    if heading:
+        embed = re.compile(r'<div class="daycal"[^>]*>').search(markup, heading.end())
+        if not embed:
+            raise SystemExit(f"{source_path}: the calculator heading has no calculator after it")
+        between = re.sub(r"<p\b[^>]*>", mark, markup[heading.end():embed.start()])
+        markup = (
+            markup[:heading.start()] + mark(heading) + between
+            + mark(embed) + markup[embed.end():]
+        )
+        markup = markup.replace('<li><a href="#calculator">', '<li data-web-only><a href="#calculator">')
+    return markup
 
 
 def render_country_checklist(content: str, code: str) -> str:
@@ -2292,7 +2332,7 @@ def render_article(
         raise SystemExit(f"Unresolved template markers for {article['path']}: {leftovers}")
     rendered = render_calculator_handoff(rendered, article)
     rendered = localize(rendered, locale, strings, available_routes=available, context=str(article["path"]))
-    return render_calculator_usage(render_web_flags(rendered), source_path, prefix).rstrip() + "\n"
+    return render_calculator_usage(mark_web_only(render_web_flags(rendered), source_path), source_path, prefix).rstrip() + "\n"
 
 
 APP_CATALOG_PATH = SOURCE_ROOT / "data" / "app-catalog.json"
@@ -2490,7 +2530,7 @@ def render_hub(
         ),
         "{{SEARCH_SCRIPT}}": (
             f"  <script>window.AtlasDaysSearchStrings={search_copy};</script>\n"
-            f'  <script src="{prefix}assets/js/search.js?v=20261113a"></script>'
+            f'  <script src="{prefix}assets/js/search.js?v=20261130a"></script>'
             if family == "hub" else ""
         ),
         "{{ASSET_PREFIX}}": prefix,
@@ -2506,7 +2546,7 @@ def render_hub(
     rendered = rendered.replace("{{NAV_SCRIPT}}", nav_script)
     rendered = rendered.replace("{{LANGUAGE_SWITCHER}}", switcher)
     rendered = localize(rendered, locale, strings, available_routes=available, context=str(hub["path"]))
-    return render_calculator_usage(render_responsive_images(render_web_flags(rendered)), source_path, prefix).rstrip() + "\n"
+    return render_calculator_usage(mark_web_only(render_responsive_images(render_web_flags(rendered)), source_path), source_path, prefix).rstrip() + "\n"
 
 
 def main() -> int:

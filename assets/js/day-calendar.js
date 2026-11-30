@@ -173,16 +173,9 @@
   var ENGINE_SRC = (document.currentScript && document.currentScript.src) || "";
   var LINK = { universal: "https://go.atlasdays.app/import/#", scheme: "atlasdays://import#", maxStays: 150, maxQrStays: 60 };
   var appleTouch = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  // The app adds from=app to every atlasdays.app address it opens; a page one
-  // tap further still sees it in its referrer. Kept for the browser session.
-  var inApp = (function () {
-    var seen = false, here = false, before = false;
-    try { seen = sessionStorage.getItem("atlasdays-from") === "app"; } catch (e) {}
-    try { here = new URLSearchParams(location.search).get("from") === "app"; } catch (e) {}
-    try { var r = new URL(document.referrer); before = r.origin === location.origin && r.searchParams.get("from") === "app"; } catch (e) {}
-    if (here || before) { seen = true; try { sessionStorage.setItem("atlasdays-from", "app"); } catch (e) {} }
-    return seen;
-  })();
+  // The app adds from=app to every atlasdays.app address it opens; the page
+  // head keeps it for the browser session and marks <html data-from="app">.
+  var inApp = document.documentElement.getAttribute("data-from") === "app";
   // v=1&c=183&b=2026-01-05&n=…&s=ES:0:19,PT:19:8: each stay is its country,
   // its first day counted from b, and its length in days after that day.
   // p=residence-portugal,goal:stay,year:2026 is the tracker the app offers

@@ -134,14 +134,14 @@
     ]
   }
   </script>
-  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark');var a=false;try{a=new URLSearchParams(location.search).get('from')==='app'}catch(e){}try{var r=new URL(document.referrer);a=a||r.origin===location.origin&&r.searchParams.get('from')==='app'}catch(e){}try{if(a)sessionStorage.setItem('atlasdays-from','app');else a=sessionStorage.getItem('atlasdays-from')==='app'}catch(e){}if(a)d.setAttribute('data-from','app')})()</script>
   <script>window.AtlasDaysPageLocales={"en":{"url":"/learn/uk-citizenship-absence-limits","label":"Read this page in English","dismiss":"Dismiss"},"ja":{"url":"/ja/learn/uk-citizenship-absence-limits","label":"このページを日本語で読む","dismiss":"閉じる"},"nl":{"url":"/nl/learn/uk-citizenship-absence-limits","label":"Lees deze pagina in het Nederlands","dismiss":"Sluiten"},"de":{"url":"/de/learn/uk-citizenship-absence-limits","label":"Diese Seite auf Deutsch lesen","dismiss":"Schließen"},"es":{"url":"/es/learn/uk-citizenship-absence-limits","label":"Lee esta página en español","dismiss":"Cerrar"},"fr":{"url":"/fr/learn/uk-citizenship-absence-limits","label":"Lire cette page en français","dismiss":"Fermer"},"ru":{"url":"/ru/learn/uk-citizenship-absence-limits","label":"Читать эту страницу на русском","dismiss":"Закрыть"},"uk":{"url":"/uk/learn/uk-citizenship-absence-limits","label":"Читати цю сторінку українською","dismiss":"Закрити"},"tr":{"url":"/tr/learn/uk-citizenship-absence-limits","label":"Bu sayfayı Türkçe okuyun","dismiss":"Kapat"},"pt":{"url":"/pt/learn/uk-citizenship-absence-limits","label":"Leia esta página em português","dismiss":"Fechar"},"ko":{"url":"/ko/learn/uk-citizenship-absence-limits","label":"이 페이지를 한국어로 읽기","dismiss":"닫기"},"zh-Hant":{"url":"/zh-Hant/learn/uk-citizenship-absence-limits","label":"以繁體中文閱讀本頁","dismiss":"關閉"},"pl":{"url":"/pl/learn/uk-citizenship-absence-limits","label":"Przeczytaj tę stronę po polsku","dismiss":"Zamknij"},"it":{"url":"/it/learn/uk-citizenship-absence-limits","label":"Leggi questa pagina in italiano","dismiss":"Chiudi"}};window.AtlasDaysMatchLocale=function(tag,m){var w=String(tag||'').trim().replace(/_/g,'-').toLowerCase(),c;if(!w)return '';for(c in m)if(c.toLowerCase()===w)return c;var s=function(t){try{return new Intl.Locale(t).maximize().script||''}catch(err){return null}},b=w.split('-')[0],x=s(w);for(c in m){if(c.toLowerCase().split('-')[0]!==b)continue;if(x===null){if(c.indexOf('-')<0)return c;continue}if(s(c)===x)return c}return ''};(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m=window.AtlasDaysPageLocales,e=m[window.AtlasDaysMatchLocale(q,m)];if(e&&e.url!==location.pathname)location.replace(e.url+location.search+location.hash)})()</script>
   <script defer src="../../assets/js/locale-route.js?v=20260830c"></script>
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20260928f" />
   <link rel="stylesheet" href="../../assets/css/article-variants/49dd6e3e3ea5.css?v=20261005a" />
-  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261129b" />
+  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/article-components.css?v=20261129a" />
-  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261006b" />
+  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/site-footer.css?v=20261027h" />
 </head>
 <body>
@@ -157,7 +157,7 @@
       <nav class="top-links" aria-label="主导航">
         <a href="/zh-Hans/help/">帮助中心</a>
         <a href="/zh-Hans/learn/" aria-current="page">旅行规定</a>
-        <a href="/zh-Hans/learn/calculators">计算器</a>
+        <a href="/zh-Hans/learn/calculators" data-web-only>计算器</a>
         <details class="nav-group">
           <summary>
             <span>使用场景</span>
@@ -170,7 +170,7 @@
             <a href="/zh-Hans/travel-history">旅行记录</a>
           </nav>
         </details>
-        <div class="nav-cta-wrap">
+        <div class="nav-cta-wrap" data-web-only>
           <a class="top-cta" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" aria-label="下载 App"><svg class="top-cta-glyph" width="13" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="top-cta-label">下载 App</span></a>
           <a class="nav-qr-popup" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" aria-label="下载 App">
             <img src="../../assets/qr/63812983-82c6-4aa2-8078-679f24f007ec.png" width="164" height="164" alt="" loading="lazy">
@@ -192,7 +192,7 @@
           <a href="/zh-Hans/">首页</a>
           <a href="/zh-Hans/help/">帮助中心</a>
           <a href="/zh-Hans/learn/" aria-current="page">旅行规定</a>
-          <a href="/zh-Hans/learn/calculators">计算器</a>
+          <a href="/zh-Hans/learn/calculators" data-web-only>计算器</a>
           <details class="mobile-nav-group">
             <summary>
               <span>使用场景</span>
@@ -230,11 +230,11 @@
     <nav class="breadcrumb"><a href="/zh-Hans/">AtlasDays</a> / <a href="/zh-Hans/learn/">旅行规定</a> / 英国</nav>
     <img class="title-flag" src="/assets/flags/web/gb.webp" alt="英国国旗" width="56" height="42" />
     <h1>英国入籍：离境 450 天与 90 天上限</h1>
-    <p class="subtitle">英国归化会同时检查较长期的旅行记录与最近一年。以下说明两项离境上限、哪些地区计为境内停留，以及申请日期为何重要。可以用<a href="/zh-Hans/learn/uk-citizenship-absence-calculator">计算器</a>检查停留日期。</p>
+    <p class="subtitle">英国归化会同时检查较长期的旅行记录与最近一年。以下说明两项离境上限、哪些地区计为境内停留，以及申请日期为何重要。<span data-web-only>可以用<a href="/zh-Hans/learn/uk-citizenship-absence-calculator">计算器</a>检查停留日期。</span></p>
     <p class="verified">最后核实：2026 年 10 月</p>
     <div class="tldr"><p><strong>简单说：</strong>一般 5 年途径通常允许 5 年内<strong>整天离境最多 450 天</strong>，最后 <strong>12 个月最多 90 天</strong>。若与英国公民结婚或缔结民事伴侣关系，上限是 <strong>3 年内 270 天</strong>，最后 12 个月同样是 90 天。无论哪条途径，两项上限都适用，最后一年也都包含在总数内，不是额外额度。出境日和入境日不计入境外停留天数。</p></div>
 
-    <a class="app-line" data-tracker-preset="citizenship-uk-naturalisation-combined" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" data-qr-caption="扫码后在 iPhone 上追踪" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=citizenship-uk-naturalisation-combined"><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">AtlasDays 一次追踪英国两项离境上限</span><span class="app-line-cta">在 AtlasDays 中追踪</span></a>
+    <a class="app-line" data-tracker-preset="citizenship-uk-naturalisation-combined" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" data-qr-caption="扫码后在 iPhone 上追踪" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=citizenship-uk-naturalisation-combined" data-web-only><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">AtlasDays 一次追踪英国两项离境上限</span><span class="app-line-cta">在 AtlasDays 中追踪</span></a>
     <div class="factbox"><dl>
       <div><dt>一般途径</dt><dd>5 年内离境 450 天；最后一年 90 天</dd></div>
       <div><dt>配偶或民事伴侣途径</dt><dd>3 年内离境 270 天；最后一年 90 天</dd></div>
@@ -308,7 +308,7 @@
       <p><strong>一趟旅行。</strong>6 月 1 日出境、6 月 10 日入境，整天在境外的日子是 6 月 2 日至 9 日，共<strong>八天</strong>。6 月 1 日出境、6 月 2 日入境，整天离境为 0 天。</p>
       <p><strong>跨越期间边界的旅行。</strong>如果最后一年从 1 月 6 日开始，1 月 2 日至 10 日的离境会有五天落入该期间：1 月 6、7、8、9、10 日。较早的日子仍可能计入较长的资格期间。这里假设 1 月 2 日之前已出境、1 月 10 日之后才入境，因此列出的日期都是整天离境。</p>
     </div>
-    <p id="calculator" class="calc-callout">使用<a href="/zh-Hans/learn/uk-citizenship-absence-calculator">英国入籍申请离境天数计算器</a>核对日期，包括计划行程。</p>
+    <p id="calculator" class="calc-callout" data-web-only>使用<a href="/zh-Hans/learn/uk-citizenship-absence-calculator">英国入籍申请离境天数计算器</a>核对日期，包括计划行程。</p>
 
     <h2 id="section-5">海峡群岛和马恩岛为何计入</h2>
     <p>就国籍法而言，相关英国领土包括海峡群岛和马恩岛。这些王室属地在一般地理意义上不是英国的一部分，但在这项判定中，在当地的日子计为境内停留。包括泽西与根西两个行政区，以及马恩岛。</p>
@@ -320,7 +320,7 @@
     <p>内政部可对超额离境行使裁量，其案件审理人员指引说明了具体做法。若整段期间的总数超出上限不超过 30 天，只要其他方面都符合要求，审理人员通常不会追究超出的部分：一般途径即最多 480 天，配偶途径最多 300 天。最后 12 个月内，配偶途径最多 100 天通常不予追究；一般途径在符合今后计划要求时也是如此。</p>
     <p>超出更多时（一般途径最多 900 天，配偶途径最多 540 天），需要在英国已有稳定的住所、工作、家庭和财务，另外还要有理由，例如王室服务，或有力的工作或家庭情况。超过这个范围，就不太可能获得裁量。以上都不是自动的额度：依赖裁量的申请会逐案审查，并需要佐证材料。</p>
     <p>合法居住、移民身份、语言与知识要求、良好品格，以及该途径的其他条件仍需分别符合。入籍离境上限也不同于 <a href="/zh-Hans/learn/uk-ilr-absence-limit">ILR 连续居住</a>、<a href="/zh-Hans/learn/uk-standard-visitor-visa-180-day-rule">访客停留规定</a>和<a href="/zh-Hans/learn/uk-statutory-residence-test">税务上的法定居住判定</a>。同一份旅行记录可支持不同判定，不代表这些规定可以互换。</p>
-    <div class="cta-box">
+    <div class="cta-box" data-web-only>
       <span class="cta-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="AtlasDays 标志" width="52" height="52" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="AtlasDays 标志" width="52" height="52" /></span>
       <h2>AtlasDays 一次追踪英国两项离境上限</h2>
       <p>行程只要记录一次，再选择途径：“一般”或“配偶或民事伴侣”。<strong>英国入籍离境天数上限</strong>预设就会同时检查整段期间与最后一年的额度。数据在 iPhone 上私密处理，任一额度快用完时就会提醒。</p>
@@ -352,9 +352,9 @@
         <a class="rule-card" href="/zh-Hans/learn/uk-ilr-absence-limit"><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>英国永久居留 (ILR) 离境规定：任意 12 个月内不得超过 180 天</strong></span></a>
         <a class="rule-card" href="/zh-Hans/learn/uk-standard-visitor-visa-180-day-rule"><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>英国访客停留上限：每次访问 6 个月</strong></span></a>
         <a class="rule-card" href="/zh-Hans/learn/uk-statutory-residence-test"><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>英国法定居住判定：旅行者需要知道的事</strong></span></a>
-        <a class="rule-card" href="/zh-Hans/learn/uk-ilr-absence-calculator"><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>英国永久居留 (ILR) 离境天数计算器：任意 12 个月内 180 天</strong></span></a>
+        <a class="rule-card" href="/zh-Hans/learn/uk-ilr-absence-calculator" data-web-only><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>英国永久居留 (ILR) 离境天数计算器：任意 12 个月内 180 天</strong></span></a>
         <a class="rule-card" href="/zh-Hans/learn/residence-permit-citizenship-absence-rules"><span class="rule-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="rule-text"><strong>各国居留许可与入籍离境规定</strong></span></a>
-        <a class="rule-card" href="/zh-Hans/learn/uk-citizenship-absence-calculator"><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>英国入籍申请离境天数计算器</strong></span></a>
+        <a class="rule-card" href="/zh-Hans/learn/uk-citizenship-absence-calculator" data-web-only><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>英国入籍申请离境天数计算器</strong></span></a>
       </div>
     </nav>
   </article>
@@ -381,7 +381,7 @@
         <div>
           <h2>实用资源</h2>
           <a href="/zh-Hans/learn/">旅行规定</a>
-          <a href="/zh-Hans/learn/calculators">计算器</a>
+          <a href="/zh-Hans/learn/calculators" data-web-only>计算器</a>
           <a href="/zh-Hans/learn/guides">指南</a>
           <a href="/zh-Hans/help/">帮助中心</a>
         </div>
@@ -403,7 +403,7 @@
 
   <script src="../../assets/js/theme.js?v=20260714a"></script>
   <script>window.AtlasDaysNavStrings={"menuOpen":"打开导航菜单","menuClose":"关闭导航菜单"};</script>
-  <script src="../../assets/js/navigation.js?v=20261129c"></script>
+  <script src="../../assets/js/navigation.js?v=20261130a"></script>
   <!-- Cloudflare Web Analytics -->
   <script>/* Analytics loader; ?notrack switches it off in this browser, ?notrack=off back on. */
   (function(){var off=false,a=null;try{a=new URLSearchParams(location.search).get('notrack');if(a==='off')localStorage.removeItem('atlasdays-notrack');else if(a!==null)localStorage.setItem('atlasdays-notrack','1');off=!!localStorage.getItem('atlasdays-notrack')}catch(e){}if(a!==null)console.info('AtlasDays analytics '+(off?'off':'on')+' in this browser');if(off)return;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "1488e163b83a4eee81b63340359b6566"}');document.body.appendChild(s)})();

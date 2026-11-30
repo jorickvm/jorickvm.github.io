@@ -132,14 +132,14 @@
     ]
   }
   </script>
-  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark');var a=false;try{a=new URLSearchParams(location.search).get('from')==='app'}catch(e){}try{var r=new URL(document.referrer);a=a||r.origin===location.origin&&r.searchParams.get('from')==='app'}catch(e){}try{if(a)sessionStorage.setItem('atlasdays-from','app');else a=sessionStorage.getItem('atlasdays-from')==='app'}catch(e){}if(a)d.setAttribute('data-from','app')})()</script>
   <script>window.AtlasDaysPageLocales={"en":{"url":"/learn/183-day-tax-residency-rule","label":"Read this page in English","dismiss":"Dismiss"},"nl":{"url":"/nl/learn/183-day-tax-residency-rule","label":"Lees deze pagina in het Nederlands","dismiss":"Sluiten"},"de":{"url":"/de/learn/183-day-tax-residency-rule","label":"Diese Seite auf Deutsch lesen","dismiss":"Schließen"},"es":{"url":"/es/learn/183-day-tax-residency-rule","label":"Lee esta página en español","dismiss":"Cerrar"},"fr":{"url":"/fr/learn/183-day-tax-residency-rule","label":"Lire cette page en français","dismiss":"Fermer"},"ru":{"url":"/ru/learn/183-day-tax-residency-rule","label":"Читать эту страницу на русском","dismiss":"Закрыть"},"uk":{"url":"/uk/learn/183-day-tax-residency-rule","label":"Читати цю сторінку українською","dismiss":"Закрити"},"tr":{"url":"/tr/learn/183-day-tax-residency-rule","label":"Bu sayfayı Türkçe okuyun","dismiss":"Kapat"},"pt":{"url":"/pt/learn/183-day-tax-residency-rule","label":"Leia esta página em português","dismiss":"Fechar"},"ko":{"url":"/ko/learn/183-day-tax-residency-rule","label":"이 페이지를 한국어로 읽기","dismiss":"닫기"},"zh-Hant":{"url":"/zh-Hant/learn/183-day-tax-residency-rule","label":"以繁體中文閱讀本頁","dismiss":"關閉"},"zh-Hans":{"url":"/zh-Hans/learn/183-day-tax-residency-rule","label":"以简体中文阅读本页","dismiss":"关闭"},"pl":{"url":"/pl/learn/183-day-tax-residency-rule","label":"Przeczytaj tę stronę po polsku","dismiss":"Zamknij"},"it":{"url":"/it/learn/183-day-tax-residency-rule","label":"Leggi questa pagina in italiano","dismiss":"Chiudi"}};window.AtlasDaysMatchLocale=function(tag,m){var w=String(tag||'').trim().replace(/_/g,'-').toLowerCase(),c;if(!w)return '';for(c in m)if(c.toLowerCase()===w)return c;var s=function(t){try{return new Intl.Locale(t).maximize().script||''}catch(err){return null}},b=w.split('-')[0],x=s(w);for(c in m){if(c.toLowerCase().split('-')[0]!==b)continue;if(x===null){if(c.indexOf('-')<0)return c;continue}if(s(c)===x)return c}return ''};(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m=window.AtlasDaysPageLocales,e=m[window.AtlasDaysMatchLocale(q,m)];if(e&&e.url!==location.pathname)location.replace(e.url+location.search+location.hash)})()</script>
   <script defer src="../../assets/js/locale-route.js?v=20260830c"></script>
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20260928f" />
   <link rel="stylesheet" href="../../assets/css/article-variants/49dd6e3e3ea5.css?v=20261005a" />
-  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261129b" />
+  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/article-components.css?v=20261129a" />
-  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261006b" />
+  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/site-footer.css?v=20261027h" />
 </head>
 <body>
@@ -155,7 +155,7 @@
       <nav class="top-links" aria-label="メインナビゲーション">
         <a href="/ja/help/">ヘルプセンター</a>
         <a href="/ja/learn/" aria-current="page">旅行ルール</a>
-        <a href="/ja/learn/calculators">計算機</a>
+        <a href="/ja/learn/calculators" data-web-only>計算機</a>
         <details class="nav-group">
           <summary>
             <span>活用例</span>
@@ -168,7 +168,7 @@
             <a href="/ja/travel-history">旅行履歴</a>
           </nav>
         </details>
-        <div class="nav-cta-wrap">
+        <div class="nav-cta-wrap" data-web-only>
           <a class="top-cta" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" aria-label="アプリを入手"><svg class="top-cta-glyph" width="13" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="top-cta-label">アプリを入手</span></a>
           <a class="nav-qr-popup" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" aria-label="アプリを入手">
             <img src="../../assets/qr/1a1343d8-332a-4e0b-ad29-931faa87a99c.png" width="164" height="164" alt="" loading="lazy">
@@ -190,7 +190,7 @@
           <a href="/ja/">ホーム</a>
           <a href="/ja/help/">ヘルプセンター</a>
           <a href="/ja/learn/" aria-current="page">旅行ルール</a>
-          <a href="/ja/learn/calculators">計算機</a>
+          <a href="/ja/learn/calculators" data-web-only>計算機</a>
           <details class="mobile-nav-group">
             <summary>
               <span>活用例</span>
@@ -231,14 +231,14 @@
     </nav>
 
     <h1>税務上の居住を決める183日ルールと日数の数え方</h1>
-    <p class="subtitle">1つの国に183日滞在すると、その国の税務上の居住者となる場合があります。ただし、183日目で基準に達するのか、どの12か月を集計するのか、何を1日と数えるのかは国ごとに異なります。米国では計算式を使います。<a href="/ja/learn/183-day-rule-calculator">計算機</a>で滞在日数を確認できます。</p>
+    <p class="subtitle">1つの国に183日滞在すると、その国の税務上の居住者となる場合があります。ただし、183日目で基準に達するのか、どの12か月を集計するのか、何を1日と数えるのかは国ごとに異なります。米国では計算式を使います。<span data-web-only><a href="/ja/learn/183-day-rule-calculator">計算機</a>で滞在日数を確認できます。</span></p>
     <p class="verified">最終確認：2026年9月</p>
 
     <div class="tldr">
     <p><strong>要点：</strong>多くの国では、滞在日数がおよそ半年、通常は<strong>183日</strong>という基準に達すると、税務上の居住者になります。結果を左右するのは3点です。基準が<strong>183日以上</strong>（英国、カナダ）か<strong>183日を超えること</strong>（スペイン、ポルトガル）か、集計期間が<strong>暦年、各国の課税年度、任意の12か月間</strong>のどれか、そして1日の一部でも数えるのか深夜0時の滞在だけを数えるのかです。米国は<strong>3年間の日数に重みを付ける計算式</strong>を使います。また、183日未満なら必ず非居住者になるわけではありません。住居、家族、経済的なつながりによって居住者になることもあります。</p>
     </div>
 
-    <a class="app-line" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c"><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">AtlasDaysで183日を自動集計</span><span class="app-line-cta">アプリを入手</span></a>
+    <a class="app-line" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" data-web-only><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">AtlasDaysで183日を自動集計</span><span class="app-line-cta">アプリを入手</span></a>
     <div class="factbox">
       <dl>
     <div><dt>ルールの性質</dt><dd>国際共通の規則ではなく、各国の税法に基づく滞在日数の判定</dd></div>
@@ -283,7 +283,7 @@
     <div class="example">
     <p><strong>同じ冬でも異なる結果。</strong>2025年9月23日から12月31日までの100日と、2026年1月1日から4月10日までのさらに100日を同じ国で過ごしたとします。スペインのような暦年方式では各年100日で、基準を大きく下回ります。ポルトガルのローリング方式では、2025年9月23日からの12か月間に<strong>200日</strong>が入り、183日を超えるため、日数による判定を満たします。</p>
     </div>
-    <p class="calc-callout"><a href="/ja/learn/183-day-rule-calculator">183日ルール計算機</a>は3つの方式すべてで数えられます。国と期間を選び、滞在をタップしてください。</p>
+    <p class="calc-callout" data-web-only><a href="/ja/learn/183-day-rule-calculator">183日ルール計算機</a>は3つの方式すべてで数えられます。国と期間を選び、滞在をタップしてください。</p>
 
     <h2 id="1">何を1日と数えるか</h2>
     <p>数える日の定義も国によって異なります。カナダは国内で過ごした日を、1日の一部であっても数えます。オーストラリアは到着日と出発日を含め、実際に国内にいた日をすべて数えます。英国は、一部の乗り継ぎ日を除き、その日の終わりである深夜0時に英国にいた場合だけ数えます。キプロスは到着日を国内の日、出発日を国外の日とし、ポルトガルは宿泊を伴う日を数えます。</p>
@@ -334,7 +334,7 @@
     <h2 id="section-8">日数のほかに確認すべきこと</h2>
     <p>税務上の居住と在留資格は別です。在留許可だけで税務上の居住者になるわけではなく、ビザなし滞在や<a href="/ja/learn/digital-nomad-visa-day-limits">デジタルノマドビザ</a>でも日数の判定は続きます。税務上の居住は、どの国が全世界所得に課税できるかを決めます。所得自体の扱い、条約による軽減、特別制度については、その国の税務当局や専門家に確認する必要があります。自分で管理できるのは記録です。各国への正確な到着日と出発日を、その都度残しましょう。</p>
 
-    <div class="cta-box">
+    <div class="cta-box" data-web-only>
       <span class="cta-logo">
         <img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="AtlasDaysのロゴ" width="52" height="52" />
         <img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="AtlasDaysのロゴ" width="52" height="52" />
@@ -397,7 +397,7 @@
         <div>
           <h2>お役立ち情報</h2>
           <a href="/ja/learn/">旅行ルール</a>
-          <a href="/ja/learn/calculators">計算機</a>
+          <a href="/ja/learn/calculators" data-web-only>計算機</a>
           <a href="/ja/learn/guides">ガイド</a>
           <a href="/ja/help/">ヘルプセンター</a>
         </div>
@@ -419,7 +419,7 @@
 
   <script src="../../assets/js/theme.js?v=20260714a"></script>
   <script>window.AtlasDaysNavStrings={"menuOpen":"ナビゲーションメニューを開く","menuClose":"ナビゲーションメニューを閉じる"};</script>
-  <script src="../../assets/js/navigation.js?v=20261129c"></script>
+  <script src="../../assets/js/navigation.js?v=20261130a"></script>
   <!-- Cloudflare Web Analytics -->
   <script>/* Analytics loader; ?notrack switches it off in this browser, ?notrack=off back on. */
   (function(){var off=false,a=null;try{a=new URLSearchParams(location.search).get('notrack');if(a==='off')localStorage.removeItem('atlasdays-notrack');else if(a!==null)localStorage.setItem('atlasdays-notrack','1');off=!!localStorage.getItem('atlasdays-notrack')}catch(e){}if(a!==null)console.info('AtlasDays analytics '+(off?'off':'on')+' in this browser');if(off)return;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "1488e163b83a4eee81b63340359b6566"}');document.body.appendChild(s)})();

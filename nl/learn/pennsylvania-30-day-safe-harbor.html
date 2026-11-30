@@ -127,14 +127,14 @@
     ]
   }
   </script>
-  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark');var a=false;try{a=new URLSearchParams(location.search).get('from')==='app'}catch(e){}try{var r=new URL(document.referrer);a=a||r.origin===location.origin&&r.searchParams.get('from')==='app'}catch(e){}try{if(a)sessionStorage.setItem('atlasdays-from','app');else a=sessionStorage.getItem('atlasdays-from')==='app'}catch(e){}if(a)d.setAttribute('data-from','app')})()</script>
   <script>window.AtlasDaysPageLocales={"en":{"url":"/learn/pennsylvania-30-day-safe-harbor","label":"Read this page in English","dismiss":"Dismiss"},"ja":{"url":"/ja/learn/pennsylvania-30-day-safe-harbor","label":"このページを日本語で読む","dismiss":"閉じる"},"de":{"url":"/de/learn/pennsylvania-30-day-safe-harbor","label":"Diese Seite auf Deutsch lesen","dismiss":"Schließen"},"es":{"url":"/es/learn/pennsylvania-30-day-safe-harbor","label":"Lee esta página en español","dismiss":"Cerrar"},"fr":{"url":"/fr/learn/pennsylvania-30-day-safe-harbor","label":"Lire cette page en français","dismiss":"Fermer"},"ru":{"url":"/ru/learn/pennsylvania-30-day-safe-harbor","label":"Читать эту страницу на русском","dismiss":"Закрыть"},"uk":{"url":"/uk/learn/pennsylvania-30-day-safe-harbor","label":"Читати цю сторінку українською","dismiss":"Закрити"},"tr":{"url":"/tr/learn/pennsylvania-30-day-safe-harbor","label":"Bu sayfayı Türkçe okuyun","dismiss":"Kapat"},"pt":{"url":"/pt/learn/pennsylvania-30-day-safe-harbor","label":"Leia esta página em português","dismiss":"Fechar"},"ko":{"url":"/ko/learn/pennsylvania-30-day-safe-harbor","label":"이 페이지를 한국어로 읽기","dismiss":"닫기"},"zh-Hant":{"url":"/zh-Hant/learn/pennsylvania-30-day-safe-harbor","label":"以繁體中文閱讀本頁","dismiss":"關閉"},"zh-Hans":{"url":"/zh-Hans/learn/pennsylvania-30-day-safe-harbor","label":"以简体中文阅读本页","dismiss":"关闭"},"pl":{"url":"/pl/learn/pennsylvania-30-day-safe-harbor","label":"Przeczytaj tę stronę po polsku","dismiss":"Zamknij"},"it":{"url":"/it/learn/pennsylvania-30-day-safe-harbor","label":"Leggi questa pagina in italiano","dismiss":"Chiudi"}};window.AtlasDaysMatchLocale=function(tag,m){var w=String(tag||'').trim().replace(/_/g,'-').toLowerCase(),c;if(!w)return '';for(c in m)if(c.toLowerCase()===w)return c;var s=function(t){try{return new Intl.Locale(t).maximize().script||''}catch(err){return null}},b=w.split('-')[0],x=s(w);for(c in m){if(c.toLowerCase().split('-')[0]!==b)continue;if(x===null){if(c.indexOf('-')<0)return c;continue}if(s(c)===x)return c}return ''};(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m=window.AtlasDaysPageLocales,e=m[window.AtlasDaysMatchLocale(q,m)];if(e&&e.url!==location.pathname)location.replace(e.url+location.search+location.hash)})()</script>
   <script defer src="../../assets/js/locale-route.js?v=20260830c"></script>
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20260928f" />
   <link rel="stylesheet" href="../../assets/css/article-variants/49dd6e3e3ea5.css?v=20261005a" />
-  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261129b" />
+  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/article-components.css?v=20261129a" />
-  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261006b" />
+  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/site-footer.css?v=20261027h" />
   <link rel="stylesheet" href="../../assets/css/day-calendar.css?v=20261119d" />
 </head>
@@ -151,7 +151,7 @@
       <nav class="top-links" aria-label="Hoofdnavigatie">
         <a href="/nl/help/">Helpcentrum</a>
         <a href="/nl/learn/" aria-current="page">Reisregels</a>
-        <a href="/nl/learn/calculators">Calculators</a>
+        <a href="/nl/learn/calculators" data-web-only>Calculators</a>
         <details class="nav-group">
           <summary>
             <span>Toepassingen</span>
@@ -164,7 +164,7 @@
             <a href="/nl/travel-history">Reisgeschiedenis</a>
           </nav>
         </details>
-        <div class="nav-cta-wrap">
+        <div class="nav-cta-wrap" data-web-only>
           <a class="top-cta" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" aria-label="Download de app"><svg class="top-cta-glyph" width="13" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="top-cta-label">Download de app</span></a>
           <a class="nav-qr-popup" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" aria-label="Download de app">
             <img src="../../assets/qr/1a1343d8-332a-4e0b-ad29-931faa87a99c.png" width="164" height="164" alt="" loading="lazy">
@@ -186,7 +186,7 @@
           <a href="/nl/">Home</a>
           <a href="/nl/help/">Helpcentrum</a>
           <a href="/nl/learn/" aria-current="page">Reisregels</a>
-          <a href="/nl/learn/calculators">Calculators</a>
+          <a href="/nl/learn/calculators" data-web-only>Calculators</a>
           <details class="mobile-nav-group">
             <summary>
               <span>Toepassingen</span>
@@ -213,7 +213,7 @@
         <li><a href="#wie-komt-in-aanmerking-voor-de-30-dagenregeling">Wie komt in aanmerking voor de 30-dagenregeling?</a></li>
         <li><a href="#waarom-dezelfde-30-dagen-anders-kunnen-uitpakken">Waarom dezelfde 30 dagen anders kunnen uitpakken</a></li>
         <li><a href="#hoe-tel-je-bezoeken-voor-de-limiet">Hoe tel je bezoeken voor de limiet?</a></li>
-        <li><a href="#calculator">Controleer je dagen in Pennsylvania</a></li>
+        <li data-web-only><a href="#calculator">Controleer je dagen in Pennsylvania</a></li>
         <li><a href="#wat-moet-je-controleren-voordat-je-aanspraak-maakt-op-de-uitzondering">Wat moet je controleren voordat je aanspraak maakt op de uitzondering?</a></li>
         <li><a href="#veelgestelde-vragen">Veelgestelde vragen</a></li>
       </ul>
@@ -222,11 +222,11 @@
     <nav class="breadcrumb"><a href="/nl/">AtlasDays</a> / <a href="/nl/learn/">Reisregels</a> / Pennsylvania</nav>
 <img class="title-flag" src="/assets/flags/web/us-pa.webp" alt="Vlag van Pennsylvania" width="56" height="42" />
 <h1>Pennsylvania: 30-dagenregeling voor fiscaal inwonerschap</h1>
-<p class="subtitle">Buiten Pennsylvania wonen betekent niet altijd dat je er geen fiscaal inwoner meer bent. De 30-dagenregeling biedt een uitzondering als je ook aan twee voorwaarden over je woningen voldoet. Controleer je eigen dagen met de <a href="#calculator">calculator</a> hieronder.</p>
+<p class="subtitle">Buiten Pennsylvania wonen betekent niet altijd dat je er geen fiscaal inwoner meer bent. De 30-dagenregeling biedt een uitzondering als je ook aan twee voorwaarden over je woningen voldoet.<span data-web-only> Controleer je eigen dagen met de <a href="#calculator">calculator</a> hieronder.</span></p>
 <p class="verified">Laatst gecontroleerd: <time datetime="2026-11-29">november 2026</time></p>
 <div class="tldr"><p>Deze regel geldt voor mensen die elders wonen, maar van wie het <strong>domicilie</strong>, de blijvende woonplaats in juridische zin, in Pennsylvania blijft. Pennsylvania behandelt hen normaal als inwoners voor de inkomstenbelasting van de staat. Met deze uitzondering kun je voor een belastingjaar als niet-inwoner worden behandeld als je aan alle drie de onderstaande voorwaarden voldoet.</p></div>
 
-    <a class="app-line" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c"><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">Blijf tellen met AtlasDays</span><span class="app-line-cta">Download de app</span></a>
+    <a class="app-line" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c" data-web-only><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">Blijf tellen met AtlasDays</span><span class="app-line-cta">Download de app</span></a>
 <h2 id="wie-komt-in-aanmerking-voor-de-30-dagenregeling">Wie komt in aanmerking voor de 30-dagenregeling?</h2>
 <p>Je moet voor hetzelfde belastingjaar aan alle drie de voorwaarden voldoen:</p>
 <ol>
@@ -255,9 +255,9 @@
 <div class="example"><p><strong>Drie bezoeken in één jaar:</strong> 1–12 januari is 12 dagen, 1–10 maart is 10 en 1–8 juli is 8. Samen is dat <strong>30 dagen</strong>. De tussenliggende periodes starten geen nieuwe limiet. Nog één dag op bezoek brengt het totaal op 31, boven de limiet.</p></div>
 <p>Bepaalde dagen waarop je uitsluitend voor vervoer in de staat bent, kunnen buiten de telling blijven: aanwezigheid uitsluitend om op een vliegtuig, schip, trein of bus naar een bestemming buiten de staat te stappen, of om per auto, vliegtuig of trein door Pennsylvania naar een bestemming erbuiten te reizen. Een afzonderlijk familiebezoek valt daar niet onder. Bewaar het reisschema dat een uitsluiting onderbouwt.</p>
 <p>De limiet geldt voor je <strong>belastingjaar</strong>, de periode waarop je belastingaangifte betrekking heeft. Gebruik je een kalenderjaar, tel dan de bezoeken van 1 januari tot en met 31 december op. Gebruikt je federale aangifte een afwijkend boekjaar, neem dan die periode; de calculator hieronder werkt alleen met kalenderjaren.</p>
-<h2 id="calculator">Controleer je dagen in Pennsylvania</h2>
-<p>Voer je bezoeken voor één kalenderjaar in om te zien hoeveel van de 30 dagen je hebt gebruikt. Laat vervoers- of doorreisdatums alleen weg als ze aan de bovenstaande regel voldoen. Een totaal van 30 of minder betekent dat je aan de dagvoorwaarde voldoet; beide woningvoorwaarden moet je nog steeds aantonen.</p>
-<div class="daycal" id="embed-days183" data-day-calendar="days183" data-cal-placement="embedded" data-cal-handoff="trips-only" data-cal-preset="{&quot;settings&quot;:{&quot;country&quot;:&quot;US-PA&quot;,&quot;linkedCountry&quot;:&quot;US-PA&quot;,&quot;periodType&quot;:&quot;calendar&quot;,&quot;limit&quot;:30,&quot;goal&quot;:&quot;stay&quot;},&quot;lock&quot;:[&quot;country&quot;,&quot;goal&quot;,&quot;periodType&quot;,&quot;limitInput&quot;],&quot;link&quot;:&quot;pa-30-day&quot;,&quot;offer&quot;:&quot;us-state-pa-30-day&quot;}">
+<h2 id="calculator" data-web-only>Controleer je dagen in Pennsylvania</h2>
+<p data-web-only>Voer je bezoeken voor één kalenderjaar in om te zien hoeveel van de 30 dagen je hebt gebruikt. Laat vervoers- of doorreisdatums alleen weg als ze aan de bovenstaande regel voldoen. Een totaal van 30 of minder betekent dat je aan de dagvoorwaarde voldoet; beide woningvoorwaarden moet je nog steeds aantonen.</p>
+<div class="daycal" id="embed-days183" data-day-calendar="days183" data-cal-placement="embedded" data-cal-handoff="trips-only" data-cal-preset="{&quot;settings&quot;:{&quot;country&quot;:&quot;US-PA&quot;,&quot;linkedCountry&quot;:&quot;US-PA&quot;,&quot;periodType&quot;:&quot;calendar&quot;,&quot;limit&quot;:30,&quot;goal&quot;:&quot;stay&quot;},&quot;lock&quot;:[&quot;country&quot;,&quot;goal&quot;,&quot;periodType&quot;,&quot;limitInput&quot;],&quot;link&quot;:&quot;pa-30-day&quot;,&quot;offer&quot;:&quot;us-state-pa-30-day&quot;}" data-web-only>
       <script type="application/json" data-cal-strings>
 {
   "days": "Dagen",
@@ -411,7 +411,7 @@
 <h2 id="wat-moet-je-controleren-voordat-je-aanspraak-maakt-op-de-uitzondering">Wat moet je controleren voordat je aanspraak maakt op de uitzondering?</h2>
 <p>Bewaar bewijs over de woningen die je aanhield naast je reisdatums. Wie aanspraak maakt op deze uitzondering, moet aantonen dat aan alle drie de voorwaarden is voldaan.</p>
 <p>Ligt je domicilie buiten Pennsylvania, dan kan een andere regel van belang zijn: een vaste woning in Pennsylvania aanhouden en er meer dan 183 dagen doorbrengen kan je fiscaal inwoner maken. Lees de <a href="/nl/learn/pennsylvania-tax-residency">gids over fiscaal inwonerschap in Pennsylvania</a> voor die regel, of het <a href="/nl/learn/us-state-tax-residency">overzicht van Amerikaanse staten</a> als er meer dan één staat bij betrokken is.</p>
-<div class="cta-box"><span class="cta-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="AtlasDays-logo" width="52" height="52" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="AtlasDays-logo" width="52" height="52" /></span>
+<div class="cta-box" data-web-only><span class="cta-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="AtlasDays-logo" width="52" height="52" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="AtlasDays-logo" width="52" height="52" /></span>
 <h2>Blijf tellen met AtlasDays</h2>
 <p>Kies Pennsylvania: 30-dagenlimiet in AtlasDays en houd je terugkeerbezoeken samen in één privé-reisadministratie bij.</p>
       <a class="cta-btn" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=1a1343d8-332a-4e0b-ad29-931faa87a99c">
@@ -472,7 +472,7 @@
         <div>
           <h2>Informatie</h2>
           <a href="/nl/learn/">Reisregels</a>
-          <a href="/nl/learn/calculators">Calculators</a>
+          <a href="/nl/learn/calculators" data-web-only>Calculators</a>
           <a href="/nl/learn/guides">Gidsen</a>
           <a href="/nl/help/">Helpcentrum</a>
         </div>
@@ -494,10 +494,10 @@
 
   <script src="../../assets/js/theme.js?v=20260714a"></script>
   <script>window.AtlasDaysNavStrings={"menuOpen":"Open het navigatiemenu","menuClose":"Sluit het navigatiemenu"};</script>
-  <script src="../../assets/js/navigation.js?v=20261129c"></script>
+  <script src="../../assets/js/navigation.js?v=20261130a"></script>
   <script defer src="../../assets/js/rules/days-183.js?v=20261113b"></script>
   <script defer src="../../assets/js/calculator-usage.js?v=20261124a" data-endpoint="https://atlasdays-calculator-usage.jorickvm.workers.dev/collect"></script>
-  <script defer src="../../assets/js/day-calendar.js?v=20261120b"></script>
+  <script defer src="../../assets/js/day-calendar.js?v=20261130a"></script>
   <!-- Cloudflare Web Analytics -->
   <script>/* Analytics loader; ?notrack switches it off in this browser, ?notrack=off back on. */
   (function(){var off=false,a=null;try{a=new URLSearchParams(location.search).get('notrack');if(a==='off')localStorage.removeItem('atlasdays-notrack');else if(a!==null)localStorage.setItem('atlasdays-notrack','1');off=!!localStorage.getItem('atlasdays-notrack')}catch(e){}if(a!==null)console.info('AtlasDays analytics '+(off?'off':'on')+' in this browser');if(off)return;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "1488e163b83a4eee81b63340359b6566"}');document.body.appendChild(s)})();

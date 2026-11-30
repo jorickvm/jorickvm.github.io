@@ -127,14 +127,14 @@
     ]
   }
   </script>
-  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark');var a=false;try{a=new URLSearchParams(location.search).get('from')==='app'}catch(e){}try{var r=new URL(document.referrer);a=a||r.origin===location.origin&&r.searchParams.get('from')==='app'}catch(e){}try{if(a)sessionStorage.setItem('atlasdays-from','app');else a=sessionStorage.getItem('atlasdays-from')==='app'}catch(e){}if(a)d.setAttribute('data-from','app')})()</script>
   <script>window.AtlasDaysPageLocales={"en":{"url":"/learn/chile-tax-residency","label":"Read this page in English","dismiss":"Dismiss"},"ja":{"url":"/ja/learn/chile-tax-residency","label":"このページを日本語で読む","dismiss":"閉じる"},"nl":{"url":"/nl/learn/chile-tax-residency","label":"Lees deze pagina in het Nederlands","dismiss":"Sluiten"},"de":{"url":"/de/learn/chile-tax-residency","label":"Diese Seite auf Deutsch lesen","dismiss":"Schließen"},"es":{"url":"/es/learn/chile-tax-residency","label":"Lee esta página en español","dismiss":"Cerrar"},"fr":{"url":"/fr/learn/chile-tax-residency","label":"Lire cette page en français","dismiss":"Fermer"},"ru":{"url":"/ru/learn/chile-tax-residency","label":"Читать эту страницу на русском","dismiss":"Закрыть"},"uk":{"url":"/uk/learn/chile-tax-residency","label":"Читати цю сторінку українською","dismiss":"Закрити"},"tr":{"url":"/tr/learn/chile-tax-residency","label":"Bu sayfayı Türkçe okuyun","dismiss":"Kapat"},"pt":{"url":"/pt/learn/chile-tax-residency","label":"Leia esta página em português","dismiss":"Fechar"},"ko":{"url":"/ko/learn/chile-tax-residency","label":"이 페이지를 한국어로 읽기","dismiss":"닫기"},"zh-Hant":{"url":"/zh-Hant/learn/chile-tax-residency","label":"以繁體中文閱讀本頁","dismiss":"關閉"},"zh-Hans":{"url":"/zh-Hans/learn/chile-tax-residency","label":"以简体中文阅读本页","dismiss":"关闭"},"pl":{"url":"/pl/learn/chile-tax-residency","label":"Przeczytaj tę stronę po polsku","dismiss":"Zamknij"}};window.AtlasDaysMatchLocale=function(tag,m){var w=String(tag||'').trim().replace(/_/g,'-').toLowerCase(),c;if(!w)return '';for(c in m)if(c.toLowerCase()===w)return c;var s=function(t){try{return new Intl.Locale(t).maximize().script||''}catch(err){return null}},b=w.split('-')[0],x=s(w);for(c in m){if(c.toLowerCase().split('-')[0]!==b)continue;if(x===null){if(c.indexOf('-')<0)return c;continue}if(s(c)===x)return c}return ''};(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m=window.AtlasDaysPageLocales,e=m[window.AtlasDaysMatchLocale(q,m)];if(e&&e.url!==location.pathname)location.replace(e.url+location.search+location.hash)})()</script>
   <script defer src="../../assets/js/locale-route.js?v=20260830c"></script>
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20260928f" />
   <link rel="stylesheet" href="../../assets/css/article-variants/49dd6e3e3ea5.css?v=20261005a" />
-  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261129b" />
+  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/article-components.css?v=20261129a" />
-  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261006b" />
+  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/site-footer.css?v=20261027h" />
   <link rel="stylesheet" href="../../assets/css/day-calendar.css?v=20261119d" />
 </head>
@@ -151,7 +151,7 @@
       <nav class="top-links" aria-label="Principale">
         <a href="/it/help/">Centro assistenza</a>
         <a href="/it/learn/" aria-current="page">Regole di viaggio</a>
-        <a href="/it/learn/calculators">Calcolatori</a>
+        <a href="/it/learn/calculators" data-web-only>Calcolatori</a>
         <details class="nav-group">
           <summary>
             <span>Casi d’uso</span>
@@ -164,7 +164,7 @@
             <a href="/it/travel-history">Storico dei viaggi</a>
           </nav>
         </details>
-        <div class="nav-cta-wrap">
+        <div class="nav-cta-wrap" data-web-only>
           <a class="top-cta" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8" aria-label="Scarica l’app"><svg class="top-cta-glyph" width="13" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="top-cta-label">Scarica l’app</span></a>
           <a class="nav-qr-popup" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8" aria-label="Scarica l’app">
             <img src="../../assets/qrcode-appstore.png" width="164" height="164" alt="" loading="lazy">
@@ -186,7 +186,7 @@
           <a href="/it/">Home</a>
           <a href="/it/help/">Centro assistenza</a>
           <a href="/it/learn/" aria-current="page">Regole di viaggio</a>
-          <a href="/it/learn/calculators">Calcolatori</a>
+          <a href="/it/learn/calculators" data-web-only>Calcolatori</a>
           <details class="mobile-nav-group">
             <summary>
               <span>Casi d’uso</span>
@@ -213,7 +213,7 @@
         <li><a href="#due-totali-annuali-possono-nascondere-un-soggiorno-di-184-giorni">Due totali annuali possono nascondere un soggiorno di 184 giorni</a></li>
         <li><a href="#conta-le-visite-compresi-entrambi-i-giorni-di-viaggio">Conta le visite, compresi entrambi i giorni di viaggio</a></li>
         <li><a href="#la-questione-fiscale-non-inizia-sempre-con-l-arrivo">La questione fiscale non inizia sempre con l’arrivo</a></li>
-        <li><a href="#calculator">Calcolatore dei giorni per la residenza fiscale in Cile</a></li>
+        <li data-web-only><a href="#calculator">Calcolatore dei giorni per la residenza fiscale in Cile</a></li>
         <li><a href="#domande-frequenti">Domande frequenti</a></li>
       </ul>
     </nav>
@@ -221,11 +221,11 @@
     <nav class="breadcrumb"><a href="/it/">AtlasDays</a> / <a href="/it/learn/">Regole di viaggio</a> / Cile</nav>
 <img class="title-flag" src="/assets/flags/web/cl.webp" alt="Bandiera: Cile" width="56" height="42" />
 <h1>Residenza fiscale in Cile: il giorno 184 oltre Capodanno</h1>
-<p class="subtitle">Conta le date nell’intero periodo di 12 mesi, comprese le visite prima e dopo Capodanno. Verifica i tuoi giorni con il <a href="#calculator">calcolatore</a> qui sotto.</p>
+<p class="subtitle">Conta le date nell’intero periodo di 12 mesi, comprese le visite prima e dopo Capodanno.<span data-web-only> Verifica i tuoi giorni con il <a href="#calculator">calcolatore</a> qui sotto.</span></p>
 <p class="verified">Ultima verifica: <time datetime="2026-11-29">29 novembre 2026</time></p>
 <div class="tldr"><p>Il criterio cileno di presenza fisica è soddisfatto al giorno 184 in qualsiasi periodo mobile di 12 mesi. Un soggiorno a cavallo di Capodanno resta nello stesso conteggio. Il domicilio è un criterio distinto.</p></div>
 
-    <a class="app-line" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8"><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">Continua a contare con AtlasDays</span><span class="app-line-cta">Scarica l’app</span></a>
+    <a class="app-line" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8" data-web-only><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">Continua a contare con AtlasDays</span><span class="app-line-cta">Scarica l’app</span></a>
 <div class="factbox"><dl><div><dt>Soglia di presenza</dt><dd>Più di 183 giorni; raggiunta per la prima volta al giorno 184</dd></div><div><dt>Periodo</dt><dd>Qualsiasi periodo di 12 mesi consecutivi</dd></div><div><dt>Giorni di viaggio</dt><dd>Contano sia l’arrivo sia la partenza</dd></div><div><dt>Transito</dt><dd>È escluso il transito tra due luoghi fuori dal Cile</dd></div><div class="legal-basis"><dt>Base giuridica</dt><dd>Codice tributario, articolo 8(8); circolare SII 63/2021</dd></div></dl></div>
 <h2 id="due-totali-annuali-possono-nascondere-un-soggiorno-di-184-giorni">Due totali annuali possono nascondere un soggiorno di 184 giorni</h2>
 <p>Un totale a dicembre e uno a gennaio indicano quanto tempo hai trascorso in ciascun anno. Il criterio di presenza cileno pone una domanda diversa: quanti giorni rientrano in un periodo mobile di 12 mesi? L’inizio di un nuovo anno solare non cancella le visite precedenti.</p>
@@ -238,9 +238,9 @@
 <h2 id="la-questione-fiscale-non-inizia-sempre-con-l-arrivo">La questione fiscale non inizia sempre con l’arrivo</h2>
 <p>Residenza fisica e domicilio sono distinti. Il domicilio può creare un legame fiscale con il Cile prima della soglia di presenza. Il SII prevede anche una dichiarazione per chi manifesta espressamente l’intenzione di rimanere in Cile. Un calcolatore di giorni non valuta queste circostanze.</p>
 <p>Allo stesso modo, un totale mobile in diminuzione non è una valutazione completa della partenza. Se hai già stabilito residenza o domicilio, verifica le regole specifiche per la partenza invece di considerare il numero attuale come un certificato di non residenza.</p>
-<h2 id="calculator">Calcolatore dei giorni per la residenza fiscale in Cile</h2>
-<p>Verifica il requisito di presenza fisica su 12 mesi di calendario. Inserisci le visite, escludi il transito che soddisfa le condizioni e scegli la data da esaminare. Una data futura rappresenta un piano, non una prova di giorni già trascorsi nel paese.</p>
-<div class="daycal" id="embed-days183" data-day-calendar="days183" data-cal-placement="embedded" data-cal-handoff="trips-only" data-cal-preset="{&quot;settings&quot;:{&quot;country&quot;:&quot;CL&quot;,&quot;linkedCountry&quot;:&quot;CL&quot;,&quot;periodType&quot;:&quot;rolling&quot;,&quot;limit&quot;:183,&quot;residentAt&quot;:184,&quot;goal&quot;:&quot;stay&quot;},&quot;lock&quot;:[&quot;country&quot;,&quot;periodType&quot;,&quot;limitInput&quot;],&quot;link&quot;:&quot;183-cl&quot;,&quot;offer&quot;:&quot;residence-chile&quot;}">
+<h2 id="calculator" data-web-only>Calcolatore dei giorni per la residenza fiscale in Cile</h2>
+<p data-web-only>Verifica il requisito di presenza fisica su 12 mesi di calendario. Inserisci le visite, escludi il transito che soddisfa le condizioni e scegli la data da esaminare. Una data futura rappresenta un piano, non una prova di giorni già trascorsi nel paese.</p>
+<div class="daycal" id="embed-days183" data-day-calendar="days183" data-cal-placement="embedded" data-cal-handoff="trips-only" data-cal-preset="{&quot;settings&quot;:{&quot;country&quot;:&quot;CL&quot;,&quot;linkedCountry&quot;:&quot;CL&quot;,&quot;periodType&quot;:&quot;rolling&quot;,&quot;limit&quot;:183,&quot;residentAt&quot;:184,&quot;goal&quot;:&quot;stay&quot;},&quot;lock&quot;:[&quot;country&quot;,&quot;periodType&quot;,&quot;limitInput&quot;],&quot;link&quot;:&quot;183-cl&quot;,&quot;offer&quot;:&quot;residence-chile&quot;}" data-web-only>
       <script type="application/json" data-cal-strings>
 {
   "days": "Giorni",
@@ -391,7 +391,7 @@
         </div>
       </dialog>
     </div>
-    <div class="cta-box">
+    <div class="cta-box" data-web-only>
       <span class="cta-logo">
         <img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="Logo di AtlasDays" width="52" height="52" />
         <img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="Logo di AtlasDays" width="52" height="52" />
@@ -456,7 +456,7 @@
         <div>
           <h2>Risorse</h2>
           <a href="/it/learn/">Regole di viaggio</a>
-          <a href="/it/learn/calculators">Calcolatori</a>
+          <a href="/it/learn/calculators" data-web-only>Calcolatori</a>
           <a href="/it/learn/guides">Guide</a>
           <a href="/it/help/">Centro assistenza</a>
         </div>
@@ -478,10 +478,10 @@
 
   <script src="../../assets/js/theme.js?v=20260714a"></script>
   <script>window.AtlasDaysNavStrings={"menuOpen":"Apri menu di navigazione","menuClose":"Chiudi menu di navigazione"};</script>
-  <script src="../../assets/js/navigation.js?v=20261129c"></script>
+  <script src="../../assets/js/navigation.js?v=20261130a"></script>
   <script defer src="../../assets/js/rules/days-183.js?v=20261113b"></script>
   <script defer src="../../assets/js/calculator-usage.js?v=20261124a" data-endpoint="https://atlasdays-calculator-usage.jorickvm.workers.dev/collect"></script>
-  <script defer src="../../assets/js/day-calendar.js?v=20261120b"></script>
+  <script defer src="../../assets/js/day-calendar.js?v=20261130a"></script>
   <!-- Cloudflare Web Analytics -->
   <script>/* Analytics loader; ?notrack switches it off in this browser, ?notrack=off back on. */
   (function(){var off=false,a=null;try{a=new URLSearchParams(location.search).get('notrack');if(a==='off')localStorage.removeItem('atlasdays-notrack');else if(a!==null)localStorage.setItem('atlasdays-notrack','1');off=!!localStorage.getItem('atlasdays-notrack')}catch(e){}if(a!==null)console.info('AtlasDays analytics '+(off?'off':'on')+' in this browser');if(off)return;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "1488e163b83a4eee81b63340359b6566"}');document.body.appendChild(s)})();

@@ -134,14 +134,14 @@
     ]
   }
   </script>
-  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+  <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme'),t=null;if(q==='light'||q==='dark'){t=q;try{sessionStorage.setItem('theme',q)}catch(e){}}else{try{t=sessionStorage.getItem('theme')}catch(e){}if(!t)try{t=localStorage.getItem('theme')}catch(e){}}d.setAttribute('data-theme',t==='light'?'light':'dark');var a=false;try{a=new URLSearchParams(location.search).get('from')==='app'}catch(e){}try{var r=new URL(document.referrer);a=a||r.origin===location.origin&&r.searchParams.get('from')==='app'}catch(e){}try{if(a)sessionStorage.setItem('atlasdays-from','app');else a=sessionStorage.getItem('atlasdays-from')==='app'}catch(e){}if(a)d.setAttribute('data-from','app')})()</script>
   <script>window.AtlasDaysPageLocales={"en":{"url":"/learn/uk-citizenship-absence-limits","label":"Read this page in English","dismiss":"Dismiss"},"ja":{"url":"/ja/learn/uk-citizenship-absence-limits","label":"このページを日本語で読む","dismiss":"閉じる"},"nl":{"url":"/nl/learn/uk-citizenship-absence-limits","label":"Lees deze pagina in het Nederlands","dismiss":"Sluiten"},"de":{"url":"/de/learn/uk-citizenship-absence-limits","label":"Diese Seite auf Deutsch lesen","dismiss":"Schließen"},"es":{"url":"/es/learn/uk-citizenship-absence-limits","label":"Lee esta página en español","dismiss":"Cerrar"},"fr":{"url":"/fr/learn/uk-citizenship-absence-limits","label":"Lire cette page en français","dismiss":"Fermer"},"uk":{"url":"/uk/learn/uk-citizenship-absence-limits","label":"Читати цю сторінку українською","dismiss":"Закрити"},"tr":{"url":"/tr/learn/uk-citizenship-absence-limits","label":"Bu sayfayı Türkçe okuyun","dismiss":"Kapat"},"pt":{"url":"/pt/learn/uk-citizenship-absence-limits","label":"Leia esta página em português","dismiss":"Fechar"},"ko":{"url":"/ko/learn/uk-citizenship-absence-limits","label":"이 페이지를 한국어로 읽기","dismiss":"닫기"},"zh-Hant":{"url":"/zh-Hant/learn/uk-citizenship-absence-limits","label":"以繁體中文閱讀本頁","dismiss":"關閉"},"zh-Hans":{"url":"/zh-Hans/learn/uk-citizenship-absence-limits","label":"以简体中文阅读本页","dismiss":"关闭"},"pl":{"url":"/pl/learn/uk-citizenship-absence-limits","label":"Przeczytaj tę stronę po polsku","dismiss":"Zamknij"},"it":{"url":"/it/learn/uk-citizenship-absence-limits","label":"Leggi questa pagina in italiano","dismiss":"Chiudi"}};window.AtlasDaysMatchLocale=function(tag,m){var w=String(tag||'').trim().replace(/_/g,'-').toLowerCase(),c;if(!w)return '';for(c in m)if(c.toLowerCase()===w)return c;var s=function(t){try{return new Intl.Locale(t).maximize().script||''}catch(err){return null}},b=w.split('-')[0],x=s(w);for(c in m){if(c.toLowerCase().split('-')[0]!==b)continue;if(x===null){if(c.indexOf('-')<0)return c;continue}if(s(c)===x)return c}return ''};(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m=window.AtlasDaysPageLocales,e=m[window.AtlasDaysMatchLocale(q,m)];if(e&&e.url!==location.pathname)location.replace(e.url+location.search+location.hash)})()</script>
   <script defer src="../../assets/js/locale-route.js?v=20260830c"></script>
   <link rel="stylesheet" href="../../assets/css/tokens.css?v=20260928f" />
   <link rel="stylesheet" href="../../assets/css/article-variants/49dd6e3e3ea5.css?v=20261005a" />
-  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261129b" />
+  <link rel="stylesheet" href="../../assets/css/site-header.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/article-components.css?v=20261129a" />
-  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261006b" />
+  <link rel="stylesheet" href="../../assets/css/rule-cards.css?v=20261130a" />
   <link rel="stylesheet" href="../../assets/css/site-footer.css?v=20261027h" />
 </head>
 <body>
@@ -157,7 +157,7 @@
       <nav class="top-links" aria-label="Основная навигация">
         <a href="/ru/help/">Справка</a>
         <a href="/ru/learn/" aria-current="page">Правила поездок</a>
-        <a href="/ru/learn/calculators">Калькуляторы</a>
+        <a href="/ru/learn/calculators" data-web-only>Калькуляторы</a>
         <details class="nav-group">
           <summary>
             <span>Примеры использования</span>
@@ -170,7 +170,7 @@
             <a href="/ru/travel-history">История поездок</a>
           </nav>
         </details>
-        <div class="nav-cta-wrap">
+        <div class="nav-cta-wrap" data-web-only>
           <a class="top-cta" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" aria-label="Скачать приложение"><svg class="top-cta-glyph" width="13" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="top-cta-label">Скачать приложение</span></a>
           <a class="nav-qr-popup" href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" aria-label="Скачать приложение">
             <img src="../../assets/qr/63812983-82c6-4aa2-8078-679f24f007ec.png" width="164" height="164" alt="" loading="lazy">
@@ -192,7 +192,7 @@
           <a href="/ru/">Главная</a>
           <a href="/ru/help/">Справка</a>
           <a href="/ru/learn/" aria-current="page">Правила поездок</a>
-          <a href="/ru/learn/calculators">Калькуляторы</a>
+          <a href="/ru/learn/calculators" data-web-only>Калькуляторы</a>
           <details class="mobile-nav-group">
             <summary>
               <span>Примеры использования</span>
@@ -232,14 +232,14 @@
     </nav>
     <img class="title-flag" src="/assets/flags/web/gb.webp" alt="Флаг Великобритании" width="56" height="42" />
     <h1>Гражданство Великобритании: лимиты отсутствия в 450 и 90 дней</h1>
-    <p class="subtitle">При натурализации в Великобритании проверяют и длительную историю поездок, и последний год. Разбираемся, как работают оба лимита отсутствия, какие территории считаются присутствием и почему важна дата подачи заявления. Проверьте свои даты в <a href="/ru/learn/uk-citizenship-absence-calculator">калькуляторе</a>.</p>
+    <p class="subtitle">При натурализации в Великобритании проверяют и длительную историю поездок, и последний год. Разбираемся, как работают оба лимита отсутствия, какие территории считаются присутствием и почему важна дата подачи заявления.<span data-web-only> Проверьте свои даты в <a href="/ru/learn/uk-citizenship-absence-calculator">калькуляторе</a>.</span></p>
     <p class="verified">Последняя проверка: октябрь 2026</p>
 
     <div class="tldr">
       <p><strong>Коротко:</strong> стандартный пятилетний маршрут обычно допускает не более <strong>450 полных дней отсутствия за пять лет</strong> и <strong>90 дней за последние 12 месяцев</strong>. Если вы состоите в браке или гражданском партнёрстве с гражданином Великобритании, лимиты составляют <strong>270 дней за три года</strong> и те же 90 дней за последние 12 месяцев. На любом маршруте действуют оба лимита, а последний год входит в общий период и не даёт дополнительного запаса. Даты выезда и возвращения не считаются днями отсутствия.</p>
     </div>
 
-    <a class="app-line" data-tracker-preset="citizenship-uk-naturalisation-combined" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" data-qr-caption="Сканируйте, чтобы отслеживать на iPhone" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=citizenship-uk-naturalisation-combined"><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">AtlasDays следит за обоими британскими лимитами отсутствия</span><span class="app-line-cta">Отслеживать в AtlasDays</span></a>
+    <a class="app-line" data-tracker-preset="citizenship-uk-naturalisation-combined" data-desktop-href="https://apps.apple.com/app/apple-store/id6760133544?pt=128618782&amp;ct=web-article&amp;mt=8&amp;ppid=63812983-82c6-4aa2-8078-679f24f007ec" data-qr-caption="Сканируйте, чтобы отслеживать на iPhone" href="https://go.atlasdays.app/import/#v=2&amp;c=learn&amp;p=citizenship-uk-naturalisation-combined" data-web-only><span class="app-line-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="" width="28" height="28" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="" width="28" height="28" /></span><span class="app-line-text">AtlasDays следит за обоими британскими лимитами отсутствия</span><span class="app-line-cta">Отслеживать в AtlasDays</span></a>
     <div class="factbox">
       <dl>
         <div><dt>Стандартный маршрут</dt><dd>450 дней отсутствия за пять лет; 90 за последний год</dd></div>
@@ -320,7 +320,7 @@
       <p><strong>Поездка пересекает границу окна.</strong> Если последний год начинается 6 января, отсутствие со 2 по 10 января даёт этому периоду пять дат: 6, 7, 8, 9 и 10 января. Более ранние даты всё ещё могут входить в длинный квалификационный период. Здесь предполагается, что это полные дни отсутствия: выезд был до 2 января, а возвращение — после 10 января.</p>
     </div>
 
-    <p id="calculator" class="calc-callout">Используйте <a href="/ru/learn/uk-citizenship-absence-calculator">Калькулятор отсутствий для британского гражданства</a>, чтобы проверить свои даты, включая планируемые поездки.</p>
+    <p id="calculator" class="calc-callout" data-web-only>Используйте <a href="/ru/learn/uk-citizenship-absence-calculator">Калькулятор отсутствий для британского гражданства</a>, чтобы проверить свои даты, включая планируемые поездки.</p>
 
     <h2 id="section-5">Почему учитываются Нормандские острова и остров Мэн</h2>
     <p>Для законодательства о гражданстве соответствующая территория Великобритании включает Нормандские острова и остров Мэн. Эти Коронные владения не являются частью Великобритании в обычном географическом смысле, но дни там считаются присутствием для этого теста. Это касается бейливиков Джерси и Гернси, а также острова Мэн.</p>
@@ -335,7 +335,7 @@
     <p>При больших превышениях — с итогом до 900 дней на стандартном маршруте и до 540 на маршруте супруга — нужны прочно сложившиеся в Великобритании дом, работа, семья и финансы, а также причина, например служба Короне или веские рабочие либо семейные обстоятельства. При ещё большем превышении на усмотрение рассчитывать вряд ли стоит. Ничто из этого не является автоматическим лимитом: заявление, которое на это рассчитывает, рассматривается индивидуально и с подтверждающими документами.</p>
     <p>Законность проживания, иммиграционный статус, требования к языку и знаниям, благонадёжность и другие условия маршрута остаются отдельными. Лимиты отсутствия для гражданства также отличаются от <a href="/ru/learn/uk-ilr-absence-limit">непрерывного проживания для ILR</a>, <a href="/ru/learn/uk-standard-visitor-visa-180-day-rule">правил пребывания посетителей</a> и <a href="/ru/learn/uk-statutory-residence-test">Statutory Residence Test для налогов</a>. Одна история поездок помогает во всех этих оценках, но не делает правила взаимозаменяемыми.</p>
 
-    <div class="cta-box">
+    <div class="cta-box" data-web-only>
       <span class="cta-logo"><img class="logo-dark" src="/assets/brand/logo_dark.png?v=20260325a" alt="Логотип AtlasDays" width="52" height="52" /><img class="logo-light" src="/assets/brand/logo_light.png?v=20260325a" alt="Логотип AtlasDays" width="52" height="52" /></span>
       <h2>AtlasDays следит за обоими британскими лимитами отсутствия</h2>
       <p>Запишите поездки один раз и выберите маршрут: стандартный либо для супруга или гражданского партнёра. Затем шаблон <strong>«Гражданство Великобритании: лимиты отсутствия»</strong> одновременно следит за общим лимитом и лимитом последнего года, приватно на вашем iPhone, и предупреждает, когда любой из них подходит к концу.</p>
@@ -368,9 +368,9 @@
         <a class="rule-card" href="/ru/learn/uk-ilr-absence-limit"><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>Правило отсутствия для британского ILR: 180 дней в любые 12 месяцев</strong></span></a>
         <a class="rule-card" href="/ru/learn/uk-standard-visitor-visa-180-day-rule"><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>Срок пребывания в Великобритании: шесть месяцев за визит</strong></span></a>
         <a class="rule-card" href="/ru/learn/uk-statutory-residence-test"><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>Налоговое резидентство Великобритании: установленный законом тест (SRT)</strong></span></a>
-        <a class="rule-card" href="/ru/learn/uk-ilr-absence-calculator"><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>Калькулятор отсутствия для ILR: 180 дней в любые 12 месяцев</strong></span></a>
+        <a class="rule-card" href="/ru/learn/uk-ilr-absence-calculator" data-web-only><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>Калькулятор отсутствия для ILR: 180 дней в любые 12 месяцев</strong></span></a>
         <a class="rule-card" href="/ru/learn/residence-permit-citizenship-absence-rules"><span class="rule-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="rule-text"><strong>Правила отсутствия для ВНЖ и гражданства по странам</strong></span></a>
-        <a class="rule-card" href="/ru/learn/uk-citizenship-absence-calculator"><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>Калькулятор отсутствий для британского гражданства</strong></span></a>
+        <a class="rule-card" href="/ru/learn/uk-citizenship-absence-calculator" data-web-only><img class="rule-flag" src="/assets/flags/web/gb.webp" alt="" width="36" height="25" loading="lazy" /><span class="rule-text"><strong>Калькулятор отсутствий для британского гражданства</strong></span></a>
       </div>
     </nav>
   </article>
@@ -397,7 +397,7 @@
         <div>
           <h2>Полезное</h2>
           <a href="/ru/learn/">Правила поездок</a>
-          <a href="/ru/learn/calculators">Калькуляторы</a>
+          <a href="/ru/learn/calculators" data-web-only>Калькуляторы</a>
           <a href="/ru/learn/guides">Руководства</a>
           <a href="/ru/help/">Справка</a>
         </div>
@@ -419,7 +419,7 @@
 
   <script src="../../assets/js/theme.js?v=20260714a"></script>
   <script>window.AtlasDaysNavStrings={"menuOpen":"Открыть меню навигации","menuClose":"Закрыть меню навигации"};</script>
-  <script src="../../assets/js/navigation.js?v=20261129c"></script>
+  <script src="../../assets/js/navigation.js?v=20261130a"></script>
   <!-- Cloudflare Web Analytics -->
   <script>/* Analytics loader; ?notrack switches it off in this browser, ?notrack=off back on. */
   (function(){var off=false,a=null;try{a=new URLSearchParams(location.search).get('notrack');if(a==='off')localStorage.removeItem('atlasdays-notrack');else if(a!==null)localStorage.setItem('atlasdays-notrack','1');off=!!localStorage.getItem('atlasdays-notrack')}catch(e){}if(a!==null)console.info('AtlasDays analytics '+(off?'off':'on')+' in this browser');if(off)return;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "1488e163b83a4eee81b63340359b6566"}');document.body.appendChild(s)})();
