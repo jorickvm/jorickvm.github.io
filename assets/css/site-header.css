@@ -131,6 +131,8 @@ html[data-from="app"][data-app-entry] [data-web-only="tracker"] { display: none 
   transform: translateX(-50%);
   z-index: 30;
   min-width: 240px;
+  width: max-content;
+  max-width: 360px;
   padding: 8px;
   display: grid;
   gap: 2px;
@@ -157,6 +159,12 @@ html[data-from="app"][data-app-entry] [data-web-only="tracker"] { display: none 
   color: var(--muted-2, var(--muted));
 }
 .top-links .nav-group-panel a:hover small { color: inherit; }
+.top-links .nav-group-panel a.nav-group-all {
+  margin-top: 4px;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 10px 10px;
+}
 
 .theme-toggle {
   background: none;
