@@ -159,6 +159,9 @@ main .press-gallery .press-links a { margin: 0 12px 0 0; }
 /* A closed and an opened Duo per row, widths in their aspect ratio so both stand the same height. */
 .press-gallery-duo { grid-template-columns: 0.716fr 1.395fr; align-items: end; }
 
+/* Mac windows are landscape and carry their own shadow margin, so three share a row. */
+.press-gallery-mac { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
 .press-icons { grid-template-columns: repeat(2, minmax(0, 132px)); }
 .press-icons img { border-radius: 22.37%; }
 
@@ -173,4 +176,5 @@ main .press-gallery .press-links a { margin: 0 12px 0 0; }
   .press-copy { padding: 18px; border-radius: 15px; }
   .press-gallery-phone { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .press-gallery-duo { gap: 18px 10px; }
+  .press-gallery-mac { grid-template-columns: minmax(0, 1fr); }
 }

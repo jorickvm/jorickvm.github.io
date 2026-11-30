@@ -3,8 +3,8 @@
 
 The zip holds the full-size files the press page links to one by one: the app
 icons, the iPhone screenshots (framed and plain screen), the framed iPhone Duo
-images, the unfold video, and a Markdown press sheet generated from the page
-source. Entries carry a fixed timestamp, so rebuilding without a changed file
+images, the unfold video, the Mac windows, and a Markdown press sheet generated
+from the page source. Entries carry a fixed timestamp, so rebuilding without a changed file
 gives a byte-identical zip. Run it after editing the press copy or media.
 """
 
@@ -117,6 +117,8 @@ def entries() -> list[tuple[Path, str]]:
         files.append((path, f"iphone-duo/{path.name}"))
     video = ROOT / "assets" / "press" / "iphone-duo" / "unfold.mp4"
     files.append((video, "iphone-duo/atlasdays-iphone-duo-unfold.mp4"))
+    for path in sorted(KIT.glob("mac-*.png")):
+        files.append((path, f"mac/{path.name}"))
     return files
 
 
