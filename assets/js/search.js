@@ -180,10 +180,6 @@
           return entry.section === (section === "calculators" ? "learn" : section) && (entry.lang || "en") === lang;
         });
         if (section === "calculators") entries = calculatorEntries(entries);
-        // Inside the app's own browser the web calculators are left out.
-        if (document.documentElement.getAttribute("data-from") === "app") {
-          entries = entries.filter(function (entry) { return !/\/learn\/(?:[a-z0-9-]+-calculator|calculators)$/.test(entry.url); });
-        }
         var input = root.querySelector("[data-search-input]");
         var filter = root.querySelector("[data-search-filter]");
         var clear = root.querySelector("[data-search-clear]");

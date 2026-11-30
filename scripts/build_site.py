@@ -51,7 +51,7 @@ VARIANT_VERSIONS = {("article", "help20260802"): "20261129a", ("hub", "92c3adc0d
 SITE_HEADER_VERSION = "20261130b"
 SITE_FOOTER_VERSION = "20261027h"
 ARTICLE_COMPONENTS_VERSION = "20261129a"
-RULE_CARDS_VERSION = "20261130a"
+RULE_CARDS_VERSION = "20261130b"
 NAVIGATION_VERSION = "20261130a"
 
 # Root class that drops the background wash from the app's `.medium` step to
@@ -2161,15 +2161,16 @@ def render_tracker_cta(content: str, article: dict[str, object], source_path: st
 
 # Blocks marked data-web-only are left out inside the app's own browser
 # (html[data-from="app"], assets/css/site-header.css): that reader already has
-# the app, so the App Store boxes and lines, and the web calculators with
-# every card that leads to one, have nothing to offer there.
+# the app, so the App Store boxes and lines, and in an article the web
+# calculators with every card that leads to one, have nothing to offer there.
+# The hubs keep their calculator cards.
 WEB_ONLY_BLOCK = re.compile(r'<(div|a|p)\b([^>]*\bclass="(?:cta-box|app-line|calc-callout)\b[^"]*"[^>]*)>')
 WEB_ONLY_CARD = re.compile(
     r'<a\b([^>]*\bclass="rule-card\b[^"]*"[^>]*\bhref="[^"]*/learn/(?:[a-z0-9-]+-calculator|calculators)(?:[?#][^"]*)?"[^>]*)>'
 )
 
 
-def mark_web_only(markup: str, source_path: str) -> str:
+def mark_web_only(markup: str, source_path: str, hub: bool = False) -> str:
     def mark(m: re.Match[str]) -> str:
         tag = m.group(0)
         return tag if " data-web-only" in tag else tag[:-1] + " data-web-only>"
@@ -2185,8 +2186,7 @@ def mark_web_only(markup: str, source_path: str) -> str:
         return mark(m)
 
     markup = WEB_ONLY_BLOCK.sub(mark_block, markup)
-    # On the calculators hub the cards are the page.
-    if source_path != "learn/calculators.html":
+    if not hub:
         markup = WEB_ONLY_CARD.sub(mark, markup)
     if source_path in CALCULATOR_PAGES:
         # The calculator is the page itself.
@@ -2540,7 +2540,7 @@ def render_hub(
         ),
         "{{SEARCH_SCRIPT}}": (
             f"  <script>window.AtlasDaysSearchStrings={search_copy};</script>\n"
-            f'  <script src="{prefix}assets/js/search.js?v=20261130a"></script>'
+            f'  <script src="{prefix}assets/js/search.js?v=20261113a"></script>'
             if family == "hub" else ""
         ),
         "{{ASSET_PREFIX}}": prefix,
@@ -2556,7 +2556,7 @@ def render_hub(
     rendered = rendered.replace("{{NAV_SCRIPT}}", nav_script)
     rendered = rendered.replace("{{LANGUAGE_SWITCHER}}", switcher)
     rendered = localize(rendered, locale, strings, available_routes=available, context=str(hub["path"]))
-    return render_calculator_usage(mark_web_only(render_responsive_images(render_web_flags(rendered)), source_path), source_path, prefix).rstrip() + "\n"
+    return render_calculator_usage(mark_web_only(render_responsive_images(render_web_flags(rendered)), source_path, hub=True), source_path, prefix).rstrip() + "\n"
 
 
 def main() -> int:

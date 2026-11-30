@@ -59,12 +59,11 @@
 .related a.rule-card { color: var(--text); font-size: inherit; text-decoration: none; }
 /* An odd last related card spans the row instead of standing alone. */
 @media (min-width: 721px) { .related .rule-cards > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
-/* In the app's browser, calculator cards are left out (site-header.css): the
-   count and the spanning card follow the cards that remain, and a tool row
-   left with one card spans the row. */
+/* In the app's browser, calculator cards are left out of an article's related
+   cards (site-header.css): the count and the spanning card follow the cards
+   that remain. */
 @media (min-width: 721px) {
   html[data-from="app"] .related .rule-cards > :last-child:nth-child(odd) { grid-column: auto; }
-  html[data-from="app"] .related .rule-cards > :nth-last-child(1 of :not([data-web-only])):nth-child(odd of :not([data-web-only])),
-  html[data-from="app"] .rule-tools > :nth-last-child(1 of :not([data-web-only])):nth-child(odd of :not([data-web-only])) { grid-column: 1 / -1; }
+  html[data-from="app"] .related .rule-cards > :nth-last-child(1 of :not([data-web-only])):nth-child(odd of :not([data-web-only])) { grid-column: 1 / -1; }
 }
 html[data-from="app"] .related:has(.rule-card):not(:has(.rule-card:not([data-web-only]))) { display: none; }
