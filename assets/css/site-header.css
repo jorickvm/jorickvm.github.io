@@ -9,8 +9,11 @@
 
 /* Inside the AtlasDays app's own browser (html[data-from="app"], set in the
    page head) the reader already has the app: blocks that only sell it or
-   point to the web calculators are marked data-web-only and left out. */
-html[data-from="app"] [data-web-only] { display: none !important; }
+   point to the web calculators are marked data-web-only and left out. A
+   block that adds the article's tracker (data-web-only="tracker") is left
+   out only on the page the app opened (html[data-app-entry]). */
+html[data-from="app"] [data-web-only]:not([data-web-only="tracker"]),
+html[data-from="app"][data-app-entry] [data-web-only="tracker"] { display: none !important; }
 
 .skip-link {
   position: fixed;

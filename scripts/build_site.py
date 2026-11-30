@@ -48,7 +48,7 @@ CLUSTER_DATA_PATH = SOURCE_ROOT / "data" / "content-clusters.json"
 TITLE_EXCEPTIONS_PATH = SOURCE_ROOT / "data" / "title-exceptions.json"
 BUILD_VERSION = "20260928f"
 VARIANT_VERSIONS = {("article", "help20260802"): "20261129a", ("hub", "92c3adc0daf3"): "20260928f", ("article", "49dd6e3e3ea5"): "20261005a", ("article", "88b8694b8f2d"): "20261005a", ("page", "press"): "20261022b"}
-SITE_HEADER_VERSION = "20261130a"
+SITE_HEADER_VERSION = "20261130b"
 SITE_FOOTER_VERSION = "20261027h"
 ARTICLE_COMPONENTS_VERSION = "20261129a"
 RULE_CARDS_VERSION = "20261130a"
@@ -2174,7 +2174,17 @@ def mark_web_only(markup: str, source_path: str) -> str:
         tag = m.group(0)
         return tag if " data-web-only" in tag else tag[:-1] + " data-web-only>"
 
-    markup = WEB_ONLY_BLOCK.sub(mark, markup)
+    def mark_block(m: re.Match[str]) -> str:
+        # A box or line that adds the article's tracker in the app stays for
+        # a reader who browsed on from the page the app opened.
+        end = markup.find("</div>", m.end())
+        if "data-tracker-preset=" in m.group(0) or (
+            m.group(1) == "div" and "data-tracker-preset=" in markup[m.end():end]
+        ):
+            return m.group(0)[:-1] + ' data-web-only="tracker">'
+        return mark(m)
+
+    markup = WEB_ONLY_BLOCK.sub(mark_block, markup)
     # On the calculators hub the cards are the page.
     if source_path != "learn/calculators.html":
         markup = WEB_ONLY_CARD.sub(mark, markup)
