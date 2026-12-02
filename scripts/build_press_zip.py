@@ -2,7 +2,7 @@
 """Bundle the press kit downloads into assets/press/kit/atlasdays-press-kit.zip.
 
 The zip holds the full-size files the press page links to one by one: the app
-icons, the iPhone screenshots (framed and plain screen), the framed iPhone Duo
+icons and logos, the iPhone screenshots (framed and plain screen), the framed iPhone Duo
 images, the unfold video, the Mac windows, and a Markdown press sheet generated
 from the page source. Entries carry a fixed timestamp, so rebuilding without a changed file
 gives a byte-identical zip. Run it after editing the press copy or media.
@@ -107,12 +107,19 @@ def press_markdown() -> str:
 
 def entries() -> list[tuple[Path, str]]:
     files: list[tuple[Path, str]] = []
+    # Keep retired iPhone URLs available without bundling unused gallery shots.
+    source = SOURCE.read_text(encoding="utf-8")
+    linked = set(re.findall(r'href="/assets/press/kit/([^"/]+)"', source))
     for path in sorted(KIT.glob("atlasdays-icon*.png")):
         if not path.stem.endswith("-256"):
             files.append((path, f"icon/{path.name}"))
+    for path in sorted(KIT.glob("atlasdays-*")):
+        if path.name in linked and path.suffix in {".png", ".svg"} and path.name.startswith(("atlasdays-logo-", "atlasdays-wordmark-")):
+            files.append((path, f"logos/{path.name}"))
     for path in sorted(KIT.glob("iphone-*.png")):
-        folder = "screen" if path.stem.endswith("-screen") else "framed"
-        files.append((path, f"iphone/{folder}/{path.name}"))
+        if path.name in linked:
+            folder = "screen" if path.stem.endswith("-screen") else "framed"
+            files.append((path, f"iphone/{folder}/{path.name}"))
     for path in sorted(KIT.glob("duo-*.png")):
         files.append((path, f"iphone-duo/{path.name}"))
     video = ROOT / "assets" / "press" / "iphone-duo" / "unfold.mp4"

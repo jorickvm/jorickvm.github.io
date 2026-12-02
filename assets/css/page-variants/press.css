@@ -165,6 +165,37 @@ main .press-gallery .press-links a { margin: 0 12px 0 0; }
 .press-icons { grid-template-columns: repeat(2, minmax(0, 132px)); }
 .press-icons img { border-radius: 22.37%; }
 
+.press-brand-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 20px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+main .press-brand-gallery li { margin: 0; padding: 0; }
+main .press-brand-gallery p { margin: 10px 0 0; font-size: 0.88rem; line-height: 1.4; }
+main .press-brand-gallery .press-links a,
+main .press-icons .press-links a { margin: 0 12px 0 0; }
+
+.press-brand-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 172px;
+  padding: 24px;
+  border: 1px solid rgb(128 145 162 / 20%);
+  border-radius: 16px;
+}
+
+.press-brand-preview-light { background: #e9edf2; }
+.press-brand-preview-dark { background: #101c2a; }
+.press-brand-preview img { display: block; max-width: 100%; width: auto; height: auto; }
+.press-brand-preview .press-brand-symbol { max-height: 124px; }
+.press-brand-preview .press-brand-wordmark { max-height: 116px; }
+.press-brand-preview:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
 @media (max-width: 700px) {
   .press-release { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .press-release-image { max-width: 420px; }
@@ -177,4 +208,5 @@ main .press-gallery .press-links a { margin: 0 12px 0 0; }
   .press-gallery-phone { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .press-gallery-duo { gap: 18px 10px; }
   .press-gallery-mac { grid-template-columns: minmax(0, 1fr); }
+  .press-brand-gallery { grid-template-columns: minmax(0, 1fr); gap: 22px; }
 }
