@@ -26,6 +26,7 @@ from locales import (
     localize,
     localized_route,
     meta_hash,
+    noindex_paths,
     render_date,
     route_for,
     source_hash,
@@ -1330,6 +1331,9 @@ def derive_record(
         # in the sitemap. noindex is what keeps the audit's sitemap agreement
         # check honest while a new language is still being verified.
         meta.append({"name": "robots", "content": "noindex, nofollow"})
+    elif f"{code}/{source_path}" in noindex_paths():
+        # Served and linked, but not offered to search engines.
+        meta.append({"name": "robots", "content": "noindex, follow"})
     record["meta"] = meta
 
     links = [
@@ -1340,9 +1344,13 @@ def derive_record(
     # published locales, so a draft page would otherwise advertise en and nl
     # while omitting itself, and the published pages would not point back: a
     # one-way hreflang cluster.
+    # A noindex page emits none either: it is not a member of the set its
+    # siblings advertise.
     record["links"] = links + (
-        alternate_links(source_path, locales, translations)
-        if source.get("locale_alternates") is not False and locale.get("status") == "published"
+        alternate_links(source_path, locales, translations, indexed_only=True)
+        if source.get("locale_alternates") is not False
+        and locale.get("status") == "published"
+        and f"{code}/{source_path}" not in noindex_paths()
         else []
     )
 
@@ -1389,12 +1397,16 @@ def alternate_links(
     source_path: str,
     locales: dict[str, dict],
     translations: dict[str, dict[str, dict]],
+    *,
+    indexed_only: bool = False,
 ) -> list[dict[str, str]]:
     """The reciprocal hreflang set for one page, in every locale that has it.
 
     Emitted identically on both sides, because Google discards a set whose
     members do not point back at each other. A page with no translation gets
-    nothing.
+    nothing. `indexed_only` drops the translations listed in noindex.json: the
+    page head uses it, while the language menu and the `?lang=` redirect list
+    every translation a reader can open.
     """
     default_code = default_locale_code()
     members: list[tuple[dict, str]] = []
@@ -1402,6 +1414,8 @@ def alternate_links(
         if locale.get("status") != "published":
             continue
         if code != default_code and source_path not in translations.get(code, {}):
+            continue
+        if indexed_only and f"{code}/{source_path}" in noindex_paths():
             continue
         route = f"/{code}{route_for(source_path)}" if code != default_code else route_for(source_path)
         members.append((locale, route))
@@ -2559,6 +2573,31 @@ def render_hub(
     return render_calculator_usage(mark_web_only(render_responsive_images(render_web_flags(rendered)), source_path, hub=True), source_path, prefix).rstrip() + "\n"
 
 
+def noindex_problems(
+    sources: dict[str, dict],
+    locales: dict[str, dict],
+    translations: dict[str, dict[str, dict]],
+) -> list[str]:
+    """Entries in noindex.json that the list may not hold.
+
+    Only translated Learn and Help articles can be listed. English pages,
+    hubs, root pages and pages with a calculator are always indexed.
+    """
+    problems = []
+    for entry in sorted(noindex_paths()):
+        code, _, source_path = entry.partition("/")
+        locale = locales.get(code)
+        if code == default_locale_code() or not locale or locale.get("status") != "published":
+            problems.append(f"{entry}: not a page of a published translation")
+        elif source_path not in sources or not source_path.startswith(("learn/", "help/")):
+            problems.append(f"{entry}: only Learn and Help articles can be listed")
+        elif source_path not in translations.get(code, {}):
+            problems.append(f"{entry}: {code} has no translation of {source_path}")
+        elif "calculator" in sources[source_path] or source_path.endswith("-calculator.html"):
+            problems.append(f"{entry}: pages with a calculator stay indexed")
+    return problems
+
+
 def main() -> int:
     args = parse_args()
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
@@ -2573,6 +2612,13 @@ def main() -> int:
     sources = {str(record["path"]): record for record in data.get("articles", [])}
     hub_sources = {str(record["path"]): record for record in hub_data.get("hubs", [])}
     page_sources = {str(record["path"]): record for record in page_data.get("pages", [])}
+
+    unlistable = noindex_problems(sources, locales, translations)
+    if unlistable:
+        print("Refusing to build: _site-src/data/noindex.json lists a page it may not hold.")
+        for problem in unlistable:
+            print(f"  {problem}")
+        return 1
 
     stale = [
         problem
@@ -2610,7 +2656,7 @@ def main() -> int:
         record = {**record, "title": fitted_title(str(record["title"]), limit)}
         if record.get("locale_alternates") is False:
             return record
-        alternates = alternate_links(str(record["path"]), locales, translations)
+        alternates = alternate_links(str(record["path"]), locales, translations, indexed_only=True)
         if not alternates:
             return record
         return {**record, "links": list(record.get("links", [])) + alternates}
@@ -2765,6 +2811,8 @@ def main() -> int:
                 path.read_text(encoding="utf-8") for path in outputs if path.exists()
             )
             dropped = delisted_live_pages(previous, "\n".join(outputs.values())) if previous else []
+            # A page listed in noindex.json leaves these sets on purpose.
+            dropped = [path for path in dropped if path not in noindex_paths()]
             if dropped:
                 delistings.append((label, dropped))
             for path, rendered in outputs.items():

@@ -17,6 +17,7 @@ Both raise on an unknown key rather than rendering an empty label.
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import re
@@ -26,6 +27,7 @@ SITE_ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = SITE_ROOT / "_site-src"
 LOCALES_PATH = SOURCE_ROOT / "data" / "locales.json"
 UI_STRINGS_PATH = SOURCE_ROOT / "data" / "ui-strings.json"
+NOINDEX_PATH = SOURCE_ROOT / "data" / "noindex.json"
 
 STRING_MARKER = re.compile(r"\{\{t:([a-z0-9_.]+)\}\}")
 ROUTE_MARKER = re.compile(r"\{\{r:(/[\w\-./]*)\}\}")
@@ -49,6 +51,21 @@ def load_locales() -> dict[str, dict]:
 
 def default_locale_code() -> str:
     return str(json.loads(LOCALES_PATH.read_text(encoding="utf-8"))["default"])
+
+
+@functools.lru_cache(maxsize=1)
+def noindex_paths() -> frozenset[str]:
+    """Translated pages that are served but kept out of search.
+
+    Each entry is `<locale code>/<English source path>`. A listed page carries
+    a robots noindex, has no sitemap or llms.txt entry and is left out of the
+    hreflang set. It stays in the language menu and the `?lang=` redirect, so a
+    reader still reaches it.
+    """
+    if not NOINDEX_PATH.exists():
+        return frozenset()
+    data = json.loads(NOINDEX_PATH.read_text(encoding="utf-8"))
+    return frozenset(str(path) for path in data.get("pages", []))
 
 
 def published_locales(locales: dict[str, dict]) -> list[dict]:

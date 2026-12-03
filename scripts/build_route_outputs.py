@@ -17,7 +17,7 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from audit_site import PageParser, meta_content
-from locales import default_locale_code, load_locales, load_ui_strings, route_for
+from locales import default_locale_code, load_locales, load_ui_strings, noindex_paths, route_for
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,7 +124,7 @@ def expanded_routes(routes: list[dict[str, object]]) -> list[dict[str, object]]:
     from translation registries so publishing a complete locale cannot leave
     its pages out of sitemap.xml or llms.txt.
     """
-    expanded = list(routes)
+    expanded = [route for route in routes if str(route["path"]) not in noindex_paths()]
     by_source = {str(route["path"]): route for route in routes}
     known_paths = set(by_source)
     default = default_locale_code()
@@ -143,7 +143,7 @@ def expanded_routes(routes: list[dict[str, object]]) -> list[dict[str, object]]:
             if base is None or not base.get("indexable", True):
                 continue
             localized_path = f"{code}/{source}"
-            if localized_path in known_paths:
+            if localized_path in known_paths or localized_path in noindex_paths():
                 continue
             known_paths.add(localized_path)
             expanded.append(
