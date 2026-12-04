@@ -68,6 +68,19 @@ def noindex_paths() -> frozenset[str]:
     return frozenset(str(path) for path in data.get("pages", []))
 
 
+def noindex_recrawl_date() -> str | None:
+    """The date the listed pages were marked, while they should be refetched.
+
+    While `recrawl_sitemap` is set in noindex.json, the listed pages are
+    offered in sitemap-recrawl.xml with this date so crawlers fetch them again
+    and see the noindex. Remove the entry once they have dropped out of search.
+    """
+    if not NOINDEX_PATH.exists():
+        return None
+    value = json.loads(NOINDEX_PATH.read_text(encoding="utf-8")).get("recrawl_sitemap")
+    return str(value) if value else None
+
+
 def published_locales(locales: dict[str, dict]) -> list[dict]:
     """Locales that may appear in hreflang, the sitemap, and the switcher.
 

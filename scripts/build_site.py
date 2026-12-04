@@ -17,7 +17,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from build_responsive_images import MANIFEST as RESPONSIVE_IMAGES_PATH, variant_path
-from build_route_outputs import ROUTES, expanded_routes, llms_files, sitemap_files
+from build_route_outputs import ROUTES, expanded_routes, llms_files, recrawl_sitemap, sitemap_files
 from locales import (
     default_locale_code,
     description_of,
@@ -2806,7 +2806,7 @@ def main() -> int:
         # file it would misfire in both directions: sitemap.xml is an index
         # carrying no page URLs at all, and moving a page between locale
         # files is not a delisting. Losing it from every file in the set is.
-        for label, outputs in (("sitemap.xml", sitemap_files(routes)), ("llms.txt", llms_files(routes, queued))):
+        for label, outputs in (("sitemap.xml", sitemap_files(routes, recrawl_sitemap())), ("llms.txt", llms_files(routes, queued))):
             previous = "\n".join(
                 path.read_text(encoding="utf-8") for path in outputs if path.exists()
             )

@@ -17,7 +17,14 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from audit_site import PageParser, meta_content
-from locales import default_locale_code, load_locales, load_ui_strings, noindex_paths, route_for
+from locales import (
+    default_locale_code,
+    load_locales,
+    load_ui_strings,
+    noindex_paths,
+    noindex_recrawl_date,
+    route_for,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -85,7 +92,31 @@ def routes_by_locale(routes: list[dict[str, object]]) -> dict[str, list[dict[str
     return {code: grouped[code] for code in order if code in grouped}
 
 
-def render_sitemap_index(grouped: dict[str, list[dict[str, object]]]) -> str:
+RECRAWL_SITEMAP = "sitemap-recrawl.xml"
+
+
+def recrawl_sitemap() -> tuple[str, list[str]] | None:
+    """The date and URLs of the temporary sitemap of noindex pages, if it is on."""
+    lastmod = noindex_recrawl_date()
+    if not lastmod or not noindex_paths():
+        return None
+    return lastmod, [SITE_URL + "/" + path.removesuffix(".html") for path in sorted(noindex_paths())]
+
+
+def render_recrawl_sitemap(lastmod: str, urls: list[str]) -> str:
+    root = ET.Element(f"{{{NS}}}urlset")
+    for url in urls:
+        node = ET.SubElement(root, f"{{{NS}}}url")
+        ET.SubElement(node, f"{{{NS}}}loc").text = url
+        ET.SubElement(node, f"{{{NS}}}lastmod").text = lastmod
+    ET.indent(root, space="  ")
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode") + "\n"
+
+
+def render_sitemap_index(
+    grouped: dict[str, list[dict[str, object]]],
+    recrawl: tuple[str, list[str]] | None = None,
+) -> str:
     root = ET.Element(f"{{{NS}}}sitemapindex")
     for code, routes in grouped.items():
         node = ET.SubElement(root, f"{{{NS}}}sitemap")
@@ -95,16 +126,28 @@ def render_sitemap_index(grouped: dict[str, list[dict[str, object]]]) -> str:
             # Newest page in the locale: it tells a crawler which children are
             # worth refetching, which is the only reason an index carries dates.
             ET.SubElement(node, f"{{{NS}}}lastmod").text = max(lastmods)
+    if recrawl:
+        node = ET.SubElement(root, f"{{{NS}}}sitemap")
+        ET.SubElement(node, f"{{{NS}}}loc").text = f"{SITE_URL}/{RECRAWL_SITEMAP}"
+        ET.SubElement(node, f"{{{NS}}}lastmod").text = recrawl[0]
     ET.indent(root, space="  ")
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode") + "\n"
 
 
-def sitemap_files(routes: list[dict[str, object]]) -> dict[Path, str]:
-    """Every sitemap document to write: the index, then one urlset per locale."""
+def sitemap_files(
+    routes: list[dict[str, object]],
+    recrawl: tuple[str, list[str]] | None = None,
+) -> dict[Path, str]:
+    """Every sitemap document to write: the index, then one urlset per locale.
+
+    `recrawl` adds the temporary sitemap of noindex pages and its index entry.
+    """
     grouped = routes_by_locale(routes)
-    files = {SITEMAP: render_sitemap_index(grouped)}
+    files = {SITEMAP: render_sitemap_index(grouped, recrawl)}
     for code, locale_routes in grouped.items():
         files[ROOT / sitemap_name(code)] = render_sitemap(locale_routes)
+    if recrawl:
+        files[ROOT / RECRAWL_SITEMAP] = render_recrawl_sitemap(*recrawl)
     return files
 
 
@@ -298,7 +341,7 @@ def orphan_llms(expected: set[Path]) -> list[Path]:
 def main() -> int:
     options = arguments()
     routes = expanded_routes(json.loads(ROUTES.read_text(encoding="utf-8"))["routes"])
-    expected = {**sitemap_files(routes), **llms_files(routes)}
+    expected = {**sitemap_files(routes, recrawl_sitemap()), **llms_files(routes)}
     orphans = orphan_sitemaps(set(expected)) + orphan_llms(set(expected))
     stale = [path for path, value in expected.items() if not path.exists() or path.read_text(encoding="utf-8") != value]
     if options.check:
