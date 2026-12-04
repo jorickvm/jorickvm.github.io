@@ -2581,7 +2581,7 @@ def noindex_problems(
     """Entries in noindex.json that the list may not hold.
 
     Only translated Learn and Help articles can be listed. English pages,
-    hubs, root pages and pages with a calculator are always indexed.
+    hubs, root pages and the calculator pages are always indexed.
     """
     problems = []
     for entry in sorted(noindex_paths()):
@@ -2593,8 +2593,8 @@ def noindex_problems(
             problems.append(f"{entry}: only Learn and Help articles can be listed")
         elif source_path not in translations.get(code, {}):
             problems.append(f"{entry}: {code} has no translation of {source_path}")
-        elif "calculator" in sources[source_path] or source_path.endswith("-calculator.html"):
-            problems.append(f"{entry}: pages with a calculator stay indexed")
+        elif source_path.endswith("-calculator.html"):
+            problems.append(f"{entry}: calculator pages stay indexed")
     return problems
 
 
