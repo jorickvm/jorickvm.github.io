@@ -20,8 +20,8 @@ from audit_site import PageParser, meta_content
 from locales import (
     default_locale_code,
     load_locales,
+    is_noindex,
     load_ui_strings,
-    noindex_paths,
     noindex_recrawl_date,
     route_for,
 )
@@ -98,9 +98,15 @@ RECRAWL_SITEMAP = "sitemap-recrawl.xml"
 def recrawl_sitemap() -> tuple[str, list[str]] | None:
     """The date and URLs of the temporary sitemap of noindex pages, if it is on."""
     lastmod = noindex_recrawl_date()
-    if not lastmod or not noindex_paths():
+    if not lastmod or not ROUTES.exists():
         return None
-    return lastmod, [SITE_URL + "/" + path.removesuffix(".html") for path in sorted(noindex_paths())]
+    routes = json.loads(ROUTES.read_text(encoding="utf-8"))["routes"]
+    urls = sorted(
+        str(route["canonical"])
+        for route in expanded_routes(routes, include_noindex=True)
+        if is_noindex(str(route["path"]))
+    )
+    return (lastmod, urls) if urls else None
 
 
 def render_recrawl_sitemap(lastmod: str, urls: list[str]) -> str:
@@ -160,14 +166,17 @@ def orphan_sitemaps(expected: set[Path]) -> list[Path]:
     return sorted(path for path in ROOT.glob("sitemap-*.xml") if path not in expected)
 
 
-def expanded_routes(routes: list[dict[str, object]]) -> list[dict[str, object]]:
+def expanded_routes(
+    routes: list[dict[str, object]], *, include_noindex: bool = False
+) -> list[dict[str, object]]:
     """Add every published translation to the English route manifest.
 
     The manifest owns English editorial priorities. Localized paths are derived
     from translation registries so publishing a complete locale cannot leave
-    its pages out of sitemap.xml or llms.txt.
+    its pages out of sitemap.xml or llms.txt. Pages kept out of search by
+    noindex.json are left out unless `include_noindex` asks for them.
     """
-    expanded = [route for route in routes if str(route["path"]) not in noindex_paths()]
+    expanded = [route for route in routes if include_noindex or not is_noindex(str(route["path"]))]
     by_source = {str(route["path"]): route for route in routes}
     known_paths = set(by_source)
     default = default_locale_code()
@@ -186,7 +195,7 @@ def expanded_routes(routes: list[dict[str, object]]) -> list[dict[str, object]]:
             if base is None or not base.get("indexable", True):
                 continue
             localized_path = f"{code}/{source}"
-            if localized_path in known_paths or localized_path in noindex_paths():
+            if localized_path in known_paths or (not include_noindex and is_noindex(localized_path)):
                 continue
             known_paths.add(localized_path)
             expanded.append(

@@ -25,7 +25,9 @@ from locales import (
     load_ui_strings,
     localize,
     localized_route,
+    is_noindex,
     meta_hash,
+    noindex_locales,
     noindex_paths,
     render_date,
     route_for,
@@ -1331,7 +1333,7 @@ def derive_record(
         # in the sitemap. noindex is what keeps the audit's sitemap agreement
         # check honest while a new language is still being verified.
         meta.append({"name": "robots", "content": "noindex, nofollow"})
-    elif f"{code}/{source_path}" in noindex_paths():
+    elif is_noindex(f"{code}/{source_path}"):
         # Served and linked, but not offered to search engines.
         meta.append({"name": "robots", "content": "noindex, follow"})
     record["meta"] = meta
@@ -1350,7 +1352,7 @@ def derive_record(
         alternate_links(source_path, locales, translations, indexed_only=True)
         if source.get("locale_alternates") is not False
         and locale.get("status") == "published"
-        and f"{code}/{source_path}" not in noindex_paths()
+        and not is_noindex(f"{code}/{source_path}")
         else []
     )
 
@@ -1415,7 +1417,7 @@ def alternate_links(
             continue
         if code != default_code and source_path not in translations.get(code, {}):
             continue
-        if indexed_only and f"{code}/{source_path}" in noindex_paths():
+        if indexed_only and is_noindex(f"{code}/{source_path}"):
             continue
         route = f"/{code}{route_for(source_path)}" if code != default_code else route_for(source_path)
         members.append((locale, route))
@@ -2580,10 +2582,15 @@ def noindex_problems(
 ) -> list[str]:
     """Entries in noindex.json that the list may not hold.
 
-    Only translated Learn and Help articles can be listed. English pages,
-    hubs, root pages and the calculator pages are always indexed.
+    A whole published translation can be listed under `locales`. Under
+    `pages`, only translated Learn and Help articles can be listed: hubs, root
+    pages and the calculator pages of a translation follow its locale.
     """
     problems = []
+    for code in sorted(noindex_locales()):
+        locale = locales.get(code)
+        if code == default_locale_code() or not locale or locale.get("status") != "published":
+            problems.append(f"{code}: not a published translation")
     for entry in sorted(noindex_paths()):
         code, _, source_path = entry.partition("/")
         locale = locales.get(code)
@@ -2812,7 +2819,7 @@ def main() -> int:
             )
             dropped = delisted_live_pages(previous, "\n".join(outputs.values())) if previous else []
             # A page listed in noindex.json leaves these sets on purpose.
-            dropped = [path for path in dropped if path not in noindex_paths()]
+            dropped = [path for path in dropped if not is_noindex(path)]
             if dropped:
                 delistings.append((label, dropped))
             for path, rendered in outputs.items():

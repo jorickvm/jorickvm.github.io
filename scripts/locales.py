@@ -68,6 +68,24 @@ def noindex_paths() -> frozenset[str]:
     return frozenset(str(path) for path in data.get("pages", []))
 
 
+@functools.lru_cache(maxsize=1)
+def noindex_locales() -> frozenset[str]:
+    """Locales whose every page is served but kept out of search.
+
+    Listed under `locales` in noindex.json. Taking a locale off the list
+    leaves the pages listed under `pages` for that locale out of search.
+    """
+    if not NOINDEX_PATH.exists():
+        return frozenset()
+    data = json.loads(NOINDEX_PATH.read_text(encoding="utf-8"))
+    return frozenset(str(code) for code in data.get("locales", []))
+
+
+def is_noindex(path: str) -> bool:
+    """Whether a localized page path (`<locale code>/<source path>`) is kept out of search."""
+    return path in noindex_paths() or path.partition("/")[0] in noindex_locales()
+
+
 def noindex_recrawl_date() -> str | None:
     """The date the listed pages were marked, while they should be refetched.
 
