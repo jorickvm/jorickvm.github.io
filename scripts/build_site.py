@@ -51,11 +51,11 @@ CLUSTER_DATA_PATH = SOURCE_ROOT / "data" / "content-clusters.json"
 TITLE_EXCEPTIONS_PATH = SOURCE_ROOT / "data" / "title-exceptions.json"
 BUILD_VERSION = "20260928f"
 VARIANT_VERSIONS = {("article", "help20260802"): "20261129a", ("hub", "92c3adc0daf3"): "20260928f", ("article", "49dd6e3e3ea5"): "20261005a", ("article", "88b8694b8f2d"): "20261005a", ("page", "press"): "20261130a"}
-SITE_HEADER_VERSION = "20261130c"
+SITE_HEADER_VERSION = "20261210a"
 SITE_FOOTER_VERSION = "20261027h"
 ARTICLE_COMPONENTS_VERSION = "20261129a"
 RULE_CARDS_VERSION = "20261130b"
-NAVIGATION_VERSION = "20261130a"
+NAVIGATION_VERSION = "20261210a"
 
 # Root class that drops the background wash from the app's `.medium` step to
 # `.subtle`, for pages carrying long-form text. See assets/css/tokens.css.

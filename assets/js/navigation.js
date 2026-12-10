@@ -6,6 +6,48 @@
   var labelOpen = strings.menuOpen || 'Open navigation menu';
   var labelClose = strings.menuClose || 'Close navigation menu';
 
+  // Fit the navigation to its container and translated labels, keeping the
+  // wordmark while first compacting the language and download controls.
+  var header = document.querySelector('.top-bar');
+  if (header) {
+    var headerInner = header.querySelector('.top-bar-inner');
+    var brand = header.querySelector('.brand');
+    var links = header.querySelector('.top-links');
+    var fitHeader = function () {
+      var previous = header.dataset.navLayout;
+      var layouts = ['full', 'compact', 'icons'];
+      var layout = 'drawer';
+      for (var i = 0; i < layouts.length; i++) {
+        header.dataset.navLayout = layouts[i];
+        var needed = brand.getBoundingClientRect().width + links.getBoundingClientRect().width +
+          parseFloat(getComputedStyle(headerInner).columnGap);
+        if (needed <= headerInner.clientWidth) {
+          layout = layouts[i];
+          break;
+        }
+      }
+      header.dataset.navLayout = layout;
+      if (layout !== previous) {
+        header.querySelectorAll('.mobile-menu[open], .nav-group[open]').forEach(function (menu) {
+          var focused = menu.contains(document.activeElement);
+          menu.open = false;
+          if (focused) {
+            var target = layout === 'drawer' ? header.querySelector('.mobile-menu > summary') : brand;
+            target.focus({preventScroll: true});
+          }
+        });
+      }
+    };
+    fitHeader();
+    if (window.ResizeObserver) {
+      var headerObserver = new ResizeObserver(fitHeader);
+      headerObserver.observe(headerInner);
+      headerObserver.observe(links);
+    }
+    window.addEventListener('resize', fitHeader);
+    if (document.fonts) document.fonts.ready.then(fitHeader);
+  }
+
   var menus = document.querySelectorAll('.mobile-menu');
   // Header disclosures that close on Escape or on an outside click. Only the
   // mobile menu relabels its summary; the dropdowns already show a visible,

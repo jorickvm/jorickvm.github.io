@@ -414,7 +414,7 @@ html:not(.js) .hx-quote-toggle { display: none; }
 /* Marketing content spans the full site width, so the header and every
    section share one set of edges. (The separate use-case stylesheet, loaded
    on some localized pages, sets a narrower --max.) */
-html:has(main.hx) { --max: var(--site-max); }
+html:has(main.hx) { --site-max: 960px; --max: var(--site-max); }
 html[data-theme="dark"] .hx-map-schengen { background-image: url("../home/map/schengen-map-dark.svg?v=20260927a"); }
 html[data-theme="light"] .hx-map-schengen { background-image: url("../home/map/schengen-map-light.svg?v=20260927a"); }
 .hx-map-schengen { background-position: center 30%; }
