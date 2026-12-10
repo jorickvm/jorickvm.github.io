@@ -295,6 +295,31 @@ html.js .hx-step.is-active { opacity: 1; transform: none; pointer-events: auto; 
 html.js .hx-step h3 { font-size: 1.25rem; }
 html.js .hx-step-body { font-size: 0.95rem; }
 
+/* Import sources reuse the compact links from the use-case catalogues. */
+.hx-import-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.hx-import-options a { min-height: 44px; }
+.hx-import-options a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+@media (min-width: 900px) {
+  .hx-import-options { justify-content: flex-start; }
+}
+
+/* Short windows use the plain story stack, leaving the globe room to breathe. */
+@media (max-width: 899px) and (max-height: 650px) {
+  html.js .hx-story { height: auto; }
+  html.js .hx-story-pin { position: static; height: auto; gap: 28px; }
+  html.js .hx-story-stage { flex: none; }
+  html.js .hx-story-device { flex: none; height: min(50vh, 320px); }
+  html.js .hx-steps { gap: 28px; }
+  html.js .hx-step { grid-area: auto; opacity: 1; transform: none; pointer-events: auto; }
+  .hx-step-dots { display: none; }
+}
+
 /* ---------- reviews ---------- */
 .hx-laurel { flex: none; width: 50px; height: auto; }
 .hx-laurel-right { transform: scaleX(-1); }

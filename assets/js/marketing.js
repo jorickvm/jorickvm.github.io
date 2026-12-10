@@ -135,8 +135,11 @@
     var shots = Array.prototype.slice.call(story.querySelectorAll('[data-hx-step-shot]'));
     var dots = Array.prototype.slice.call(story.querySelectorAll('.hx-step-dots i'));
     var wide = window.matchMedia('(min-width: 900px)');
+    var short = window.matchMedia('(max-width: 899px) and (max-height: 650px)');
     var active = 0;
     function activate(n) {
+      // Narrow layouts stack the steps; only the visible step is interactive.
+      steps.forEach(function (step, i) { step.inert = !wide.matches && !short.matches && i !== n; });
       if (n === active) return;
       active = n;
       steps.forEach(function (step, i) { step.classList.toggle('is-active', i === n); });
@@ -144,6 +147,10 @@
       dots.forEach(function (dot, i) { dot.classList.toggle('is-active', i === n); });
     }
     function update() {
+      if (short.matches) {
+        activate(0);
+        return;
+      }
       if (wide.matches) {
         // The step nearest the middle of the screen is the active one.
         var middle = window.innerHeight / 2;
