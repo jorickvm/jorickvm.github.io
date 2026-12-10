@@ -462,13 +462,13 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
 .top-bar:not([data-nav-layout="full"]) .lang-switch-caret { display: none; }
 .top-bar[data-nav-layout="compact"] .top-links,
 .top-bar[data-nav-layout="icons"] .top-links { gap: 12px; }
-.top-bar[data-nav-layout="icons"] .top-cta {
+.top-bar:is([data-nav-layout="icons"], [data-nav-layout="drawer"], :not([data-nav-layout])) .top-cta {
   padding: 0;
   width: var(--toolbar-control);
   border-radius: 10px;
 }
-.top-bar[data-nav-layout="icons"] .top-cta-label { display: none; }
-.top-bar[data-nav-layout="icons"] .top-cta-glyph { margin-top: 0; }
+.top-bar:is([data-nav-layout="icons"], [data-nav-layout="drawer"], :not([data-nav-layout])) .top-cta-label { display: none; }
+.top-bar:is([data-nav-layout="icons"], [data-nav-layout="drawer"], :not([data-nav-layout])) .top-cta-glyph { margin-top: 0; }
 
 .top-bar:not([data-nav-layout]),
 .top-bar[data-nav-layout="drawer"] { z-index: 40; }
@@ -479,15 +479,6 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
 .top-bar:is(:not([data-nav-layout]), [data-nav-layout="drawer"]) .top-links > .nav-group { display: none; }
 .top-bar:is(:not([data-nav-layout]), [data-nav-layout="drawer"]) .top-links { margin-left: auto; gap: 8px; }
 .top-bar:is(:not([data-nav-layout]), [data-nav-layout="drawer"]) .mobile-menu { display: block; flex: none; }
-
-/* Reserve the download button's space while the hero CTA is visible, so the
-   controls do not shift when the header button appears on scroll. */
-body.hero-cta-in-view .top-bar:is(:not([data-nav-layout]), [data-nav-layout="drawer"]) .nav-cta-wrap {
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-.nav-cta-wrap { transition: opacity 160ms ease, visibility 160ms ease; }
 
 /* Header height follows the viewport, so fitting labels does not shift the page. */
 @media (max-width: 899px) {

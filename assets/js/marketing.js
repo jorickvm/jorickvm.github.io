@@ -25,20 +25,6 @@
   window.addEventListener('resize', onScroll);
   root.classList.toggle('hx-scrolled', window.scrollY > 24);
 
-  // On narrow screens the header button waits until the hero button has
-  // scrolled away, so the first screen shows one download button, not two.
-  // site-header.css owns the rule; this only sets the class.
-  var heroCta = page.querySelector('[data-hx-hero-cta]');
-  if (heroCta) {
-    var box = heroCta.getBoundingClientRect();
-    document.body.classList.toggle('hero-cta-in-view', box.bottom > 0 && box.top < window.innerHeight);
-    if (hasObserver) {
-      new IntersectionObserver(function (entries) {
-        document.body.classList.toggle('hero-cta-in-view', entries[0].isIntersecting);
-      }).observe(heroCta);
-    }
-  }
-
   // ---------- Hero: a short scroll handoff from dashboard to tracker ----------
   (function heroMotion() {
     var stage = page.querySelector('[data-hx-hero-stage]');
