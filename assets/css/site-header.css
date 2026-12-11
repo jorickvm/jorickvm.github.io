@@ -52,7 +52,7 @@ html[data-from="app"][data-app-entry] [data-web-only="tracker"] { display: none 
 }
 
 .top-bar-inner {
-  width: min(1200px, calc(100% - 2 * var(--site-gutter, 20px)));
+  width: min(var(--site-max, 1040px), calc(100% - 2 * var(--site-gutter, 20px)));
   margin: 0 auto;
   min-height: 72px;
   display: flex;
@@ -63,6 +63,7 @@ html[data-from="app"][data-app-entry] [data-web-only="tracker"] { display: none 
 
 .top-links {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 18px;
   color: var(--muted, #b2b9c5);
@@ -450,91 +451,60 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
 .mobile-nav-group-panel { display: grid; gap: 3px; }
 .mobile-nav-group-panel a { padding-left: 24px; }
 
-/* The wider wordmark needs more room beside long translated navigation.
-   Keep this header-only so the footer retains the complete signature. */
-@media (max-width: 1280px) {
-  .top-bar .brand-wordmark { display: none; }
+/* navigation.js measures the actual translated labels before expanding the
+   navigation. Without JavaScript the same links remain available in Menu. */
+.top-bar:not([data-nav-layout="full"]) .lang-switch > summary {
+  width: var(--toolbar-control);
+  padding: 0;
+  justify-content: center;
+}
+.top-bar:not([data-nav-layout="full"]) .lang-switch-current,
+.top-bar:not([data-nav-layout="full"]) .lang-switch-caret { display: none; }
+.top-bar[data-nav-layout="compact"] .top-links,
+.top-bar[data-nav-layout="icons"] .top-links { gap: 12px; }
+.top-bar:is([data-nav-layout="icons"], [data-nav-layout="drawer"], :not([data-nav-layout])) .top-cta {
+  padding: 0;
+  width: var(--toolbar-control);
+  border-radius: 10px;
+}
+.top-bar:is([data-nav-layout="icons"], [data-nav-layout="drawer"], :not([data-nav-layout])) .top-cta-label { display: none; }
+.top-bar:is([data-nav-layout="icons"], [data-nav-layout="drawer"], :not([data-nav-layout])) .top-cta-glyph { margin-top: 0; }
+
+.top-bar:not([data-nav-layout]),
+.top-bar[data-nav-layout="drawer"] { z-index: 40; }
+.top-bar:is(:not([data-nav-layout]), [data-nav-layout="drawer"]) .top-bar-inner {
+  gap: 14px;
+}
+.top-bar:is(:not([data-nav-layout]), [data-nav-layout="drawer"]) .top-links > a,
+.top-bar:is(:not([data-nav-layout]), [data-nav-layout="drawer"]) .top-links > .nav-group { display: none; }
+.top-bar:is(:not([data-nav-layout]), [data-nav-layout="drawer"]) .top-links { margin-left: auto; gap: 8px; }
+.top-bar:is(:not([data-nav-layout]), [data-nav-layout="drawer"]) .mobile-menu { display: block; flex: none; }
+
+/* Header height follows the viewport, so fitting labels does not shift the page. */
+@media (max-width: 899px) {
+  .top-bar-inner { min-height: 56px; }
 }
 
-/* Compact the language control in the navigation drawer layout. */
-@media (max-width: 1120px) {
-  .lang-switch > summary {
-    width: var(--toolbar-control);
-    padding: 0;
-    justify-content: center;
-  }
-  .lang-switch-current,
-  .lang-switch-caret { display: none; }
-}
-
-/* Use the drawer before translated navigation crowds the controls. */
-@media (max-width: 1120px) {
-  /* The bar stays sticky and translucent here, as on desktop, so the nav and
-     the download button stay reachable on a phone and the reveal-on-scroll
-     CTA has a bar to appear in. `--header-bg` is derived from `--wash-top`
-     for this. Raised z-index because the drawer panel is absolutely
-     positioned beneath it. */
-  .top-bar { z-index: 40; }
-  .top-bar-inner {
-    width: min(var(--site-max, 1040px), calc(100% - 2 * var(--site-gutter, 20px)));
-    min-height: 56px;
-    gap: 14px;
-  }
-  .brand-mark { width: 32px; height: 32px; }
-  /* The nav links collapse into the drawer, but the CTA, the theme toggle and
-     the language switcher stay in the bar, pushed right against the Menu
-     button, so these one-tap controls stay visible on a phone. */
-  .top-links > a,
-  .top-links > .nav-group { display: none; }
-  .top-links { margin-left: auto; gap: 8px; }
-  .mobile-menu { display: block; }
-  /* Pages with a hero download button (the homepage and use-case pages):
-     while that button is on screen the bar's button would duplicate it, so it
-     waits until the hero button scrolls away. marketing.js and home.js set
-     the body class; other pages never do, and without JavaScript the button
-     stays visible.
-
-     Hidden with visibility rather than `display: none` so the button keeps
-     its space in the bar: the language, theme and Menu controls stay put
-     instead of sliding sideways when it appears. */
-  body.hero-cta-in-view .nav-cta-wrap {
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .nav-cta-wrap {
-    transition: opacity 160ms ease, visibility 160ms ease;
-  }
-}
-
-/* The wordmark and the language name are already gone by here; this is where
-   the Menu button drops its label and joins them as a square. */
-@media (max-width: 560px) {
+/* Compact controls before giving up the wordmark on a narrow phone. */
+@media (max-width: 640px) {
   .mobile-menu-label { display: none; }
   .mobile-menu > summary {
     width: var(--toolbar-control);
     padding: 0;
     justify-content: center;
   }
-  .top-cta { padding: 0 13px; font-size: 0.9rem; }
-}
-
-/* Between the 380px label cut-off below and ~400px, the longest download
-   labels (Ukrainian, Dutch, Spanish) overflowed the bar by up to 14px, on the
-   most common iPhone widths. Tighter gaps return ~18px, so every label stays. */
-@media (max-width: 420px) {
-  .top-bar-inner { gap: 10px; }
-  .top-links { gap: 6px; }
-  .top-cta { padding: 0 10px; gap: 5px; }
-}
-
-/* Below ~380px the CTA label and three square controls stop fitting on one
-   line alongside the logo. The label goes and the glyph carries the button; the
-   anchor keeps its aria-label, so the accessible name does not go with it. */
-@media (max-width: 380px) {
+  .top-bar:is(:not([data-nav-layout]), [data-nav-layout="drawer"]) .top-bar-inner { gap: 8px; }
+  .top-bar:is(:not([data-nav-layout]), [data-nav-layout="drawer"]) .top-links { gap: 4px; }
   .top-cta { padding: 0; width: var(--toolbar-control); border-radius: 10px; }
   .top-cta-label { display: none; }
   .top-cta-glyph { margin-top: 0; }
+}
+@media (max-width: 400px) {
+  .top-bar .brand { gap: 8px; }
+  .top-bar .brand-wordmark { flex-basis: 110px; width: 110px; }
+}
+@media (max-width: 360px) {
+  .top-bar .brand-wordmark { display: none; }
 }
 
 /* Inline mid-article CTA (learn/help article bodies) */

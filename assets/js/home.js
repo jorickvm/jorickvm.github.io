@@ -104,24 +104,3 @@ document.querySelectorAll('.hero-video').forEach((video) => {
   if (document.readyState === 'complete') playFromStart();
   else window.addEventListener('load', playFromStart, { once: true });
 });
-
-// On narrow screens the header CTA appears only once the hero's download
-// button has scrolled out of view, so the first screen shows one download
-// button. The bar is sticky, so the button stays reachable afterwards. CSS
-// applies the class only under the mobile breakpoint; without JavaScript the
-// header button stays visible.
-const heroCta = document.querySelector('.hero-actions .btn-primary');
-if (heroCta) {
-  // Set synchronously before the observer's first callback, so the button is
-  // not painted and then faded out on load.
-  const heroCtaOnScreen = () => {
-    const box = heroCta.getBoundingClientRect();
-    return box.bottom > 0 && box.top < window.innerHeight;
-  };
-  document.body.classList.toggle('hero-cta-in-view', heroCtaOnScreen());
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((entries) => {
-      document.body.classList.toggle('hero-cta-in-view', entries[0].isIntersecting);
-    }).observe(heroCta);
-  }
-}

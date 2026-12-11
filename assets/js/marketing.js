@@ -25,20 +25,6 @@
   window.addEventListener('resize', onScroll);
   root.classList.toggle('hx-scrolled', window.scrollY > 24);
 
-  // On narrow screens the header button waits until the hero button has
-  // scrolled away, so the first screen shows one download button, not two.
-  // site-header.css owns the rule; this only sets the class.
-  var heroCta = page.querySelector('[data-hx-hero-cta]');
-  if (heroCta) {
-    var box = heroCta.getBoundingClientRect();
-    document.body.classList.toggle('hero-cta-in-view', box.bottom > 0 && box.top < window.innerHeight);
-    if (hasObserver) {
-      new IntersectionObserver(function (entries) {
-        document.body.classList.toggle('hero-cta-in-view', entries[0].isIntersecting);
-      }).observe(heroCta);
-    }
-  }
-
   // ---------- Hero: a short scroll handoff from dashboard to tracker ----------
   (function heroMotion() {
     var stage = page.querySelector('[data-hx-hero-stage]');
@@ -149,8 +135,11 @@
     var shots = Array.prototype.slice.call(story.querySelectorAll('[data-hx-step-shot]'));
     var dots = Array.prototype.slice.call(story.querySelectorAll('.hx-step-dots i'));
     var wide = window.matchMedia('(min-width: 900px)');
+    var short = window.matchMedia('(max-width: 899px) and (max-height: 650px)');
     var active = 0;
     function activate(n) {
+      // Narrow layouts stack the steps; only the visible step is interactive.
+      steps.forEach(function (step, i) { step.inert = !wide.matches && !short.matches && i !== n; });
       if (n === active) return;
       active = n;
       steps.forEach(function (step, i) { step.classList.toggle('is-active', i === n); });
@@ -158,6 +147,10 @@
       dots.forEach(function (dot, i) { dot.classList.toggle('is-active', i === n); });
     }
     function update() {
+      if (short.matches) {
+        activate(0);
+        return;
+      }
       if (wide.matches) {
         // The step nearest the middle of the screen is the active one.
         var middle = window.innerHeight / 2;

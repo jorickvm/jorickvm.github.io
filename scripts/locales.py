@@ -17,6 +17,7 @@ Both raise on an unknown key rather than rendering an empty label.
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import re
@@ -26,6 +27,7 @@ SITE_ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = SITE_ROOT / "_site-src"
 LOCALES_PATH = SOURCE_ROOT / "data" / "locales.json"
 UI_STRINGS_PATH = SOURCE_ROOT / "data" / "ui-strings.json"
+NOINDEX_PATH = SOURCE_ROOT / "data" / "noindex.json"
 
 STRING_MARKER = re.compile(r"\{\{t:([a-z0-9_.]+)\}\}")
 ROUTE_MARKER = re.compile(r"\{\{r:(/[\w\-./]*)\}\}")
@@ -49,6 +51,52 @@ def load_locales() -> dict[str, dict]:
 
 def default_locale_code() -> str:
     return str(json.loads(LOCALES_PATH.read_text(encoding="utf-8"))["default"])
+
+
+@functools.lru_cache(maxsize=1)
+def noindex_paths() -> frozenset[str]:
+    """Translated pages that are served but kept out of search.
+
+    Each entry is `<locale code>/<English source path>`. A listed page carries
+    a robots noindex, has no sitemap or llms.txt entry and is left out of the
+    hreflang set. It stays in the language menu and the `?lang=` redirect, so a
+    reader still reaches it.
+    """
+    if not NOINDEX_PATH.exists():
+        return frozenset()
+    data = json.loads(NOINDEX_PATH.read_text(encoding="utf-8"))
+    return frozenset(str(path) for path in data.get("pages", []))
+
+
+@functools.lru_cache(maxsize=1)
+def noindex_locales() -> frozenset[str]:
+    """Locales whose every page is served but kept out of search.
+
+    Listed under `locales` in noindex.json. Taking a locale off the list
+    leaves the pages listed under `pages` for that locale out of search.
+    """
+    if not NOINDEX_PATH.exists():
+        return frozenset()
+    data = json.loads(NOINDEX_PATH.read_text(encoding="utf-8"))
+    return frozenset(str(code) for code in data.get("locales", []))
+
+
+def is_noindex(path: str) -> bool:
+    """Whether a localized page path (`<locale code>/<source path>`) is kept out of search."""
+    return path in noindex_paths() or path.partition("/")[0] in noindex_locales()
+
+
+def noindex_recrawl_date() -> str | None:
+    """The date the listed pages were marked, while they should be refetched.
+
+    While `recrawl_sitemap` is set in noindex.json, the listed pages are
+    offered in sitemap-recrawl.xml with this date so crawlers fetch them again
+    and see the noindex. Remove the entry once they have dropped out of search.
+    """
+    if not NOINDEX_PATH.exists():
+        return None
+    value = json.loads(NOINDEX_PATH.read_text(encoding="utf-8")).get("recrawl_sitemap")
+    return str(value) if value else None
 
 
 def published_locales(locales: dict[str, dict]) -> list[dict]:

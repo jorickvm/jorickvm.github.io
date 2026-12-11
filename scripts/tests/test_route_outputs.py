@@ -127,7 +127,8 @@ class OrphanSitemapTests(unittest.TestCase):
         routes = outputs.expanded_routes(
             __import__("json").loads(outputs.ROUTES.read_text(encoding="utf-8"))["routes"]
         )
-        self.assertEqual(outputs.orphan_sitemaps(set(outputs.sitemap_files(routes))), [])
+        files = outputs.sitemap_files(routes, outputs.recrawl_sitemap())
+        self.assertEqual(outputs.orphan_sitemaps(set(files)), [])
 
 
 class LlmsPendingPagesTests(unittest.TestCase):

@@ -1,0 +1,114 @@
+@import url("brand.css?v=20261117a");
+
+/* The frame every press article shares: header, type, sections, facts and
+   footer. Each article places its own media on it; brand.css owns the
+   shared signature. */
+:root {
+  color-scheme: dark;
+  --bg: #05080d;
+  --text: #f2f5f8;
+  --muted: #9aa6b4;
+  --line: rgba(255, 255, 255, 0.10);
+  --blue: #4f9dee;
+  --max: 1120px;
+  --gutter: 20px;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 50% -200px, rgba(79, 157, 238, 0.18), transparent 70%),
+    var(--bg);
+  color: var(--text);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: var(--gutter); top: 12px; background: var(--text); color: var(--bg); padding: 8px 12px; border-radius: 8px; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+header.press-brand { padding: 28px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+/* The site header's download pill (assets/css/site-header.css .top-cta)
+   with dark --action-* token values inlined for this standalone layout. */
+header.press-brand a.top-cta {
+  display: inline-flex; align-items: center;
+  gap: 7px; min-height: 36px; padding: 0 16px; border-radius: 999px; color: #fff; font-size: 15px; line-height: 1; white-space: nowrap;
+  background: linear-gradient(to right, #2C5E8B 0%, #428FD2 50%, #2C5E8B 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: opacity 140ms ease;
+}
+header.press-brand a.top-cta:hover { opacity: 0.92; text-decoration: none; }
+.top-cta-glyph { margin-top: -2px; flex: none; }
+
+/* The article header, left-aligned. */
+.hero { padding: 56px 0 44px; }
+.breadcrumb { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+.breadcrumb a { color: var(--muted); }
+.breadcrumb a:hover { color: var(--text); }
+.eyebrow { color: var(--blue); font-weight: 600; font-size: 15px; letter-spacing: 0.02em; margin: 0 0 12px; }
+h1 { font-size: clamp(38px, 5.4vw, 68px); line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 18px; }
+.lede { color: var(--muted); font-size: clamp(19px, 1.8vw, 23px); line-height: 1.45; max-width: 32em; margin: 0; }
+.byline { color: var(--muted); font-size: 14px; margin: 22px 0 0; }
+.byline a { color: inherit; }
+.byline time { white-space: nowrap; }
+.hero-media { margin-top: 44px; }
+
+section { padding: 44px 0; border-top: 1px solid var(--line); }
+h2 { font-size: clamp(24px, 2.6vw, 30px); line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 12px; }
+.prose, .section-copy, .about { max-width: 640px; color: var(--muted); }
+.section-copy { margin: 0; }
+.prose p, .about p { margin: 0 0 16px; }
+.prose p:last-child, .about p:last-child { margin-bottom: 0; }
+.about p:first-child { color: var(--text); }
+
+figure { margin: 0; }
+figure img, figure video { display: block; width: 100%; height: auto; }
+figcaption { color: var(--muted); font-size: 14px; margin-top: 12px; }
+/* A single figure never outgrows the window, so the whole picture fits on
+   one screen once scrolled to. */
+.single img, .single video { width: auto; max-width: 100%; max-height: calc(100vh - 64px); max-height: calc(100svh - 64px); margin: 0 auto; }
+.single figcaption { text-align: center; }
+section > figure, section > .pair, section > .facts { margin-top: 40px; }
+
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.fact { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+.fact h3 { font-size: 17px; margin: 0 0 6px; }
+.fact p { color: var(--muted); font-size: 15px; margin: 0; }
+.fact code { font: 14px ui-monospace, "SF Mono", Menlo, monospace; color: var(--text); }
+.fact-list { display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; margin: 4px 0 0; font-size: 16px; }
+.fact-list dt { color: var(--muted); }
+.fact-list dd { margin: 0; }
+
+footer { padding: 28px 0 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+/* Headings beside their text, for articles whose pictures run the full
+   width: the heading in a left column, the text in the right, and any
+   picture across both. */
+.heads-beside section { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 64px; }
+.heads-beside section > h2 { grid-column: 1; margin: 0; }
+.heads-beside section > .prose, .heads-beside section > .section-copy, .heads-beside section > .about { grid-column: 2; }
+.heads-beside section > figure, .heads-beside section > .pair, .heads-beside section > .facts { grid-column: 1 / -1; }
+
+/* A portrait picture or video pinned beside the whole article. */
+.media-rail { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 72px; align-items: start; }
+.media-rail > * { grid-column: 1; }
+.media-rail > .rail { grid-column: 2; grid-row: 1 / span 40; position: sticky; top: 24px; padding-top: 56px; }
+.media-rail .prose { max-width: 600px; }
+
+@media (max-width: 860px) {
+  .heads-beside section { display: block; }
+  .heads-beside section > h2 { margin-bottom: 12px; }
+  .media-rail { display: block; }
+  .media-rail > .rail { position: static; padding: 0 0 36px; }
+  .hero { padding: 32px 0 32px; }
+  section { padding: 36px 0; }
+  .facts { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .press-brand .brand-wordmark { display: none; }
+  .fact-list { grid-template-columns: 1fr; gap: 2px 0; }
+  .fact-list dd { margin-bottom: 12px; }
+}

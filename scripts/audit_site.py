@@ -29,6 +29,7 @@ from locales import default_locale_code, load_locales, load_ui_strings
 SITE_ROOT = Path(__file__).resolve().parents[1]
 SITE_ORIGIN = "https://atlasdays.app"
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+RECRAWL_SITEMAP = "sitemap-recrawl.xml"
 IGNORED_DIRS = {".git", "assets", "_site-src"}
 THEME_DARK_DEFAULT = re.compile(
     r"[A-Za-z_$][\w$]*\.setAttribute\("
@@ -832,6 +833,9 @@ def sitemap_urls(findings: list[Finding]) -> list[str] | None:
         if not loc.startswith(SITE_ORIGIN + "/"):
             findings.append(Finding("error", "sitemap-foreign-child", "sitemap.xml", loc))
             continue
+        if loc == f"{SITE_ORIGIN}/{RECRAWL_SITEMAP}":
+            # Lists noindex pages on purpose; audit_recrawl_sitemap checks it.
+            continue
         child = parse(SITE_ROOT / loc[len(SITE_ORIGIN) + 1 :])
         if child is not None:
             urls += [str(node.text or "").strip() for node in child.iter(SITEMAP_NS + "loc")]
@@ -857,6 +861,25 @@ def audit_sitemap(records: list[PageRecord], findings: list[Finding]) -> None:
     for canonical, record in indexable_by_canonical.items():
         if canonical not in sitemap_set:
             findings.append(Finding("error", "sitemap-missing", record.path, canonical))
+
+
+def audit_recrawl_sitemap(records: list[PageRecord], findings: list[Finding]) -> None:
+    """The temporary sitemap may only list pages that exist and are noindex."""
+    path = SITE_ROOT / RECRAWL_SITEMAP
+    if not path.exists():
+        return
+    try:
+        root = ET.parse(path).getroot()
+    except ET.ParseError as exc:
+        findings.append(Finding("error", "invalid-sitemap", path.name, str(exc)))
+        return
+    noindex = {record.canonical for record in records if not record.indexable and record.canonical}
+    for node in root.iter(SITEMAP_NS + "loc"):
+        url = str(node.text or "").strip()
+        if url not in noindex:
+            findings.append(
+                Finding("error", "recrawl-sitemap-indexable", path.name, f"Not a noindex page: {url}")
+            )
 
 
 def baseline_payload(records: list[PageRecord]) -> dict[str, object]:
@@ -961,6 +984,7 @@ def main() -> int:
     args = parse_args()
     records, findings, parsed = audit_pages(args)
     audit_sitemap(records, findings)
+    audit_recrawl_sitemap(records, findings)
     audit_translations(records, parsed, findings)
     audit_theme_css(findings)
     audit_learn_fragments(findings)

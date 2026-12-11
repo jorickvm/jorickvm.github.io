@@ -12,9 +12,9 @@ These pages describe something scheduled to change. The tier cadence would revie
 
 | Due | Article | Cadence would say | Why earlier |
 |---|---|---|---|
-| 2026-12-01 | [learn/ees-etias-schengen-90-180.html](/learn/ees-etias-schengen-90-180) | 2027-05-12 | ETIAS applications remain closed and no specific launch date has been announced. Recheck the official launch status before the general six-month cadence. |
-| 2026-12-01 | [learn/uk-ilr-absence-limit.html](/learn/uk-ilr-absence-limit) | 2027-05-30 | Government said it would begin laying earned settlement rules in December 2026, with implementation starting in January 2027. |
 | 2026-12-15 | [learn/thailand-visa-exemption-30-days.html](/learn/thailand-visa-exemption-30-days) | 2027-05-30 | The 30-day and 15-day exemptions took effect on 15 September 2026; expect clarifications on the land-entry cap (whether it covers air entries and pre-15 September entries), transitional extensions and the country lists. |
+| 2027-01-05 | [learn/uk-ilr-absence-limit.html](/learn/uk-ilr-absence-limit) | 2027-06-08 | Government said it would begin laying earned settlement rules in December 2026, with implementation starting in January 2027. Check whether a statement of changes has amended Appendix Continuous Residence. |
+| 2027-01-15 | [learn/ees-etias-schengen-90-180.html](/learn/ees-etias-schengen-90-180) | 2027-06-08 | ETIAS applications remain closed and no specific launch date has been announced. Recheck the official launch status before the general six-month cadence. |
 | 2027-01-15 | [learn/schengen-90-180-rule.html](/learn/schengen-90-180-rule) | 2027-04-03 | ETIAS was not in operation on 2026-10-03 and had no start date; the EU says it will announce the date several months before launch. Recheck travel-europe.europa.eu/etias and update the EES and ETIAS section once a date is set. |
 | 2027-01-31 | [learn/digital-nomad-visa-day-limits.html](/learn/digital-nomad-visa-day-limits) | 2027-03-26 | Income thresholds for Spain, Portugal, Colombia and Croatia are tied to minimum wages or average salaries that reset each January; recheck every figure in the table for 2027. |
 | 2027-02-24 | [learn/georgia-visa-free-365-days.html](/learn/georgia-visa-free-365-days) | 2027-05-12 | The transitional stay extension for qualifying Ukrainian citizens reaches its stated end date. |
@@ -26,14 +26,14 @@ These pages describe something scheduled to change. The tier cadence would revie
 
 | Due | Tier | Article | Status | Sources |
 |---|---|---|---|---:|
-| 2026-12-01 | 1 | [learn/ees-etias-schengen-90-180.html](/learn/ees-etias-schengen-90-180) | exact-date-required | 6 |
-| 2026-12-01 | 1 | [learn/uk-ilr-absence-limit.html](/learn/uk-ilr-absence-limit) | exact-date-required | 5 |
 | 2026-12-15 | 1 | [learn/thailand-visa-exemption-30-days.html](/learn/thailand-visa-exemption-30-days) | exact-date-required | 13 |
 
 ## 2027-01
 
 | Due | Tier | Article | Status | Sources |
 |---|---|---|---|---:|
+| 2027-01-05 | 1 | [learn/uk-ilr-absence-limit.html](/learn/uk-ilr-absence-limit) | exact-date-required | 5 |
+| 2027-01-15 | 1 | [learn/ees-etias-schengen-90-180.html](/learn/ees-etias-schengen-90-180) | exact-date-required | 6 |
 | 2027-01-15 | 1 | [learn/schengen-90-180-rule.html](/learn/schengen-90-180-rule) | exact-date-required | 5 |
 | 2027-01-31 | 1 | [learn/digital-nomad-visa-day-limits.html](/learn/digital-nomad-visa-day-limits) | exact-date-required | 30 |
 
