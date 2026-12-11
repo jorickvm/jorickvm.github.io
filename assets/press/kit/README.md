@@ -10,7 +10,7 @@
 
 - **First release**: April 2026
 
-- **Release**: 3.1, released November 2026
+- **Release**: 3.2.1, released December 2026
 
 - **Price**: Free to download. AtlasDays Pro is $19.99 a quarter, $39.99 a year, or $139.99 for lifetime access in the US, before sales tax. In the euro area it is €22.99, €44.99 or €149.99, VAT included.
 
@@ -54,7 +54,9 @@ AtlasDays has no account and no ads. Travel records stay on the device, with opt
 
 - **Statistics.** Days per country, days abroad by year, countries and continents visited, and border crossings, for all time or a single year.
 
-- **The map and the globe.** Every country visited, on a world map and a 3D globe.
+- **The map and the globe.** See every country you’ve visited on a world map and a 3D globe. Search for a country or US state to fly there.
+
+- **Your 2026 in Travel.** Watch your trips unfold on the globe and share your year as a video or picture. The recap is free and made on your device.
 
 ## Background
 
