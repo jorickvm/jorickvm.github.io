@@ -1049,6 +1049,42 @@ footer { padding-bottom: 36px; }
 @media (min-width: 681px) {
   .hx-recap-title { max-width: 51%; text-wrap: balance; }
 }
+/* Reveal the campaign code inside the banner. The copy and link stay put. */
+.hx-recap-qr { display: none; }
+@media (min-width: 861px) and (hover: hover) {
+  /* Keep the text clear of the centered code in both states. */
+  .hx-recap-title, .hx-recap-prompt { max-width: calc(50% - 84px); }
+  .hx-recap-title { font-size: min(4vw, 43px); }
+  .hx-recap-qr {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 128px;
+    height: 128px;
+    visibility: hidden;
+    opacity: 0;
+  }
+  .hx-recap-qr img { display: block; transform: translateY(-10px); }
+  .hx-recap-qr span {
+    position: absolute;
+    top: 111px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    color: #c7e6ff;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+  .hx-recap:hover::before { transform: translateX(21%); }
+  .hx-recap:hover .hx-recap-qr { visibility: visible; opacity: 1; }
+}
+@media (min-width: 861px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hx-recap-qr { transition: opacity .15s ease, visibility 0s linear .15s; }
+  .hx-recap:hover .hx-recap-qr { transition-delay: .12s, 0s; }
+}
 @media (max-width: 680px) {
   .hx-recap-slot { padding: 13px 14px 3px; }
   .hx-recap {

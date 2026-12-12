@@ -226,7 +226,7 @@
       }, now ? 0 : 120);
     };
     document.querySelectorAll('a[href^="https://apps.apple.com/"][href*="/id6760133544"]').forEach(function (link) {
-      if (link.closest('.nav-cta-wrap, .hx-final-button, .daycal, .qr-popover')) return;
+      if (link.closest('.nav-cta-wrap, .hx-final-button, .hx-recap, .daycal, .qr-popover')) return;
       link.addEventListener('mouseenter', function () { show(link); });
       link.addEventListener('mouseleave', function () { hide(); });
       link.addEventListener('focus', function () { show(link); });

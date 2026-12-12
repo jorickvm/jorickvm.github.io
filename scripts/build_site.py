@@ -501,7 +501,9 @@ def render_header(
     ).rstrip()
 
 
-def render_nav_script(prefix: str, code: str, strings: dict[str, dict[str, str]]) -> str:
+def render_nav_script(
+    prefix: str, code: str, strings: dict[str, dict[str, str]], *, version: str = NAVIGATION_VERSION
+) -> str:
     """navigation.js plus the two labels it cannot read from the DOM.
 
     The drawer's summary carries a translated aria-label from the header
@@ -520,7 +522,7 @@ def render_nav_script(prefix: str, code: str, strings: dict[str, dict[str, str]]
     ).replace("</", "<\\/")
     return (
         f"  <script>window.AtlasDaysNavStrings={copy};</script>\n"
-        f'  <script src="{prefix}assets/js/navigation.js?v={NAVIGATION_VERSION}"></script>'
+        f'  <script src="{prefix}assets/js/navigation.js?v={version}"></script>'
     )
 
 
@@ -2508,7 +2510,10 @@ def render_hub(
     content = render_country_checklist(content, code)
     switcher = render_language_switcher(source_path, locales, translations, code, strings)
     header = render_header(hub, header_template, prefix, switcher)
-    nav_script = render_nav_script(prefix, code, strings)
+    # The homepage opts out of the shared QR popover for its inline code.
+    nav_script = render_nav_script(
+        prefix, code, strings, version="20261212a" if source_path == "index.html" else NAVIGATION_VERSION
+    )
     search_copy = json.dumps(
         {
             "resultOne": strings["search.result_one"][code],
@@ -2693,6 +2698,7 @@ def main() -> int:
                 target = product_pages["pages"]["travel-history"]["ppid"]
                 link = APP_STORE_CAMPAIGN_URL.format(campaign=campaign) + f"&amp;ppid={target}"
                 rendered = rendered.replace("{{RECAP_APP_STORE_URL}}", link)
+                rendered = rendered.replace("{{RECAP_QR_IMAGE}}", "/assets/qr/recap.png")
             rendered = with_campaign_links(rendered, campaign, ppid)
             rendered = version_import_script(rendered)
         if locale_code is not None and PRODUCT_PAGES_MARKER in rendered:
@@ -2801,6 +2807,14 @@ def main() -> int:
                 ppid=product_page_ppid(source_path, source.get("app_preset"), code, product_pages),
                 locale_code=code,
             )
+
+    if args.section == "all":
+        # The small QR encodes only https://atlasdays.app/r. Keep its
+        # destination fixed, independently of any query supplied by a visitor.
+        target = product_pages["pages"]["travel-history"]["ppid"]
+        qr_link = APP_STORE_CAMPAIGN_URL.format(campaign="web-qr") + f"&amp;ppid={target}"
+        redirect = (SOURCE_ROOT / "templates/recap-redirect.html").read_text(encoding="utf-8")
+        queue(SITE_ROOT / "r.html", redirect.replace("{{TARGET}}", qr_link))
 
     if args.section in {"all", "learn"}:
         for output_path, rendered in redirect_outputs(locales, translations, sources, strings):
