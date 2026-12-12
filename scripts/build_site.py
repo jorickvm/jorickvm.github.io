@@ -2687,6 +2687,12 @@ def main() -> int:
         nonlocal selected
         selected += 1
         if output_path.suffix == ".html":
+            if "{{RECAP_APP_STORE_URL}}" in rendered:
+                # Only the seasonal banner opens the Travel History campaign.
+                # Keep the surrounding page's ordinary buttons and QR code.
+                target = product_pages["pages"]["travel-history"]["ppid"]
+                link = APP_STORE_CAMPAIGN_URL.format(campaign=campaign) + f"&amp;ppid={target}"
+                rendered = rendered.replace("{{RECAP_APP_STORE_URL}}", link)
             rendered = with_campaign_links(rendered, campaign, ppid)
             rendered = version_import_script(rendered)
         if locale_code is not None and PRODUCT_PAGES_MARKER in rendered:

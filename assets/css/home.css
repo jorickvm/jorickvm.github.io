@@ -986,3 +986,99 @@ footer { padding-bottom: 36px; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .btn { transition: none; }
 }
+
+/* Seasonal Year in Travel banner. The artwork keeps its night sky in both themes. */
+.recap-ended .hx-recap-slot { display: none; }
+.hx-recap-slot {
+  padding: 18px var(--site-gutter) 8px;
+  scroll-margin-top: 72px;
+}
+.hx-recap {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  overflow: hidden;
+  margin: 0 auto;
+  max-width: var(--site-max);
+  min-height: 152px;
+  padding: 25px 36px;
+  border-radius: 22px;
+  background: #070e1b;
+  box-shadow: 0 0 0 1px #8fbcff1c;
+  color: white;
+  text-decoration: none;
+}
+.hx-recap:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.hx-recap::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -4% 0 auto;
+  width: 69%;
+  background: url("../press/year-in-travel/event-card.webp") center 32% / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, black 39%);
+}
+.hx-recap-title {
+  font-size: clamp(30px, 4.1vw, 46px);
+  font-weight: 700;
+  letter-spacing: -.043em;
+  line-height: 1.04;
+  color: white;
+}
+.hx-recap-title span { color: #85c6ff; }
+.hx-recap-title br { display: none; }
+.hx-recap-prompt {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -.018em;
+  line-height: 1.3;
+  color: #d1e9ff;
+  text-wrap: balance;
+}
+.hx-recap-prompt svg { margin-inline-start: 6px; vertical-align: -.18em; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hx-recap::before { transition: transform .35s ease; }
+  .hx-recap:hover::before { transform: scale(1.035); }
+  .hx-recap-prompt svg { transition: transform .2s; }
+  .hx-recap:hover .hx-recap-prompt svg { transform: translateX(3px); }
+}
+@media (min-width: 681px) {
+  .hx-recap-title { max-width: 51%; text-wrap: balance; }
+}
+@media (max-width: 680px) {
+  .hx-recap-slot { padding: 13px 14px 3px; }
+  .hx-recap {
+    min-height: min(calc((100vw - 28px) / 2.39), 192px);
+    border-radius: 18px;
+    gap: clamp(12px, 3.7vw, 20px);
+    padding: 16px 43% 16px clamp(17px, 5.3vw, 27px);
+  }
+  .hx-recap::before {
+    width: 81%;
+    right: -27%;
+    background-position: center 45%;
+    mask-image: linear-gradient(90deg, transparent, black 29%);
+  }
+  .hx-recap-title { font-size: clamp(29px, 8.5vw, 43px); line-height: 1.03; }
+  .hx-recap-title br { display: block; }
+  .hx-recap-prompt { font-size: clamp(13px, 3.7vw, 17px); }
+  .hx-recap-prompt svg { margin-inline-start: 4px; }
+  .hx-recap:lang(de) .hx-recap-title,
+  .hx-recap:lang(nl) .hx-recap-title,
+  .hx-recap:lang(pl) .hx-recap-title,
+  .hx-recap:lang(tr) .hx-recap-title,
+  .hx-recap:lang(uk) .hx-recap-title { font-size: min(6.6vw, 37px); }
+  .hx-recap:lang(fr) .hx-recap-title,
+  .hx-recap:lang(ru) .hx-recap-title { font-size: min(5.9vw, 35px); }
+  .hx-recap:lang(ko) .hx-recap-prompt { word-break: keep-all; }
+}
+@media (max-width: 350px) {
+  .hx-recap { padding-block: 11px; padding-right: 41%; gap: 10px; }
+  .hx-recap::before { right: -30%; }
+  .hx-recap-prompt { font-size: 12.5px; }
+  .hx-recap-prompt svg { width: 13px; margin-inline-start: 2px; }
+}
