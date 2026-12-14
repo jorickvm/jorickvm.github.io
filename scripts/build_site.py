@@ -2809,12 +2809,15 @@ def main() -> int:
             )
 
     if args.section == "all":
-        # The small QR encodes only https://atlasdays.app/r. Keep its
-        # destination fixed, independently of any query supplied by a visitor.
-        target = product_pages["pages"]["travel-history"]["ppid"]
-        qr_link = APP_STORE_CAMPAIGN_URL.format(campaign="web-qr") + f"&amp;ppid={target}"
-        redirect = (SOURCE_ROOT / "templates/recap-redirect.html").read_text(encoding="utf-8")
-        queue(SITE_ROOT / "r.html", redirect.replace("{{TARGET}}", qr_link))
+        # Short links that forward to the App Store: /r is all the small QR
+        # encodes, /download is the link in the Instagram bio. Each destination
+        # is fixed here, independently of any query supplied by a visitor.
+        short_links = {"r.html": "web-qr", "download.html": "instagram-biz"}
+        ppid = product_pages["pages"]["travel-history"]["ppid"]
+        redirect = (SOURCE_ROOT / "templates/app-store-redirect.html").read_text(encoding="utf-8")
+        for name, campaign in short_links.items():
+            link = APP_STORE_CAMPAIGN_URL.format(campaign=campaign) + f"&amp;ppid={ppid}"
+            queue(SITE_ROOT / name, redirect.replace("{{TARGET}}", link))
 
     if args.section in {"all", "learn"}:
         for output_path, rendered in redirect_outputs(locales, translations, sources, strings):
