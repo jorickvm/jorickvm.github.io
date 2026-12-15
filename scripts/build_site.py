@@ -1747,7 +1747,7 @@ CALCULATOR_RULES = {
     "ukIlr": {"script": "uk-ilr.js", "page": "learn/uk-ilr-absence-calculator.html"},
     "presence": {"script": "presence.js", "version": "20261028a"},
     "spt": {"script": "spt.js", "version": "20261028a"},
-    "multiYear": {"script": "multi-year.js", "version": "20261029a"},
+    "multiYear": {"script": "multi-year.js", "version": "20261215a"},
     "ukSrt": {"script": "uk-srt.js", "version": "20261114a"},
     "feie": {"script": "feie.js", "version": "20261115a"},
 }
@@ -1847,10 +1847,13 @@ def render_calculator_offers(content: str, source_path: str) -> str:
     if source_path != CALCULATOR_PAGE:
         return content
     records = json.loads(DATA_PATH.read_text(encoding="utf-8"))["articles"]
+    # The standalone calculator can also be opened from a guide. Do not send
+    # a preset that the released app cannot open through this second route.
+    held = json.loads((SOURCE_ROOT / "data/calculator-handoffs.json").read_text())["held_presets"]
     offers = {
         str(record["residency"]["code"]).upper(): str(record["app_preset"])
         for record in records
-        if record.get("app_preset") and calculator_link_query(record)
+        if record.get("app_preset") and record["app_preset"] not in held and calculator_link_query(record)
     }
     encoded = html.escape(json.dumps(dict(sorted(offers.items())), separators=(",", ":")), quote=True)
     marker = 'data-day-calendar="days183"'
@@ -2403,9 +2406,6 @@ def rule_card(path: str, code: str, locale: dict[str, object], available: set[st
     preset_id = preset_id or record.get("app_preset")
     if preset_id:
         preset = catalog["presets"][preset_id]
-        # A new rule may have only an English card until its article is translated.
-        if code not in preset["rank"] and path in locale.get("untranslated", []):
-            return None
         family, flag, rank = preset["family"], preset["flag"], float(preset["rank"][code])
         title = preset["title"][code]
         line = preset_card_line(preset_id, preset, code, _card_data.get("clarifications", {}))
@@ -2418,7 +2418,7 @@ def rule_card(path: str, code: str, locale: dict[str, object], available: set[st
         if not title or not line:
             raise SystemExit(f"learn-cards.json: {path} has no {code} title or line")
         english = card["title"][default]
-        ranks = [p["rank"][code] for p in catalog["presets"].values() if p["family"] == family and code in p["rank"] and p["title"][default] < english]
+        ranks = [p["rank"][code] for p in catalog["presets"].values() if p["family"] == family and p["title"][default] < english]
         rank = (max(ranks) if ranks else -1) + 0.5
     else:
         return None
