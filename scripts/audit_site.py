@@ -235,7 +235,11 @@ def link_values(parser: PageParser, rel: str) -> list[str]:
 def is_indexable(path: Path, parser: PageParser) -> bool:
     if path.name == "404.html":
         return False
-    robots = " ".join(meta_content(parser, name="robots")).lower()
+    # A page hidden from Googlebot alone counts as not indexable: it has no
+    # sitemap entry and is not a member of an hreflang set.
+    robots = " ".join(
+        meta_content(parser, name="robots") + meta_content(parser, name="googlebot")
+    ).lower()
     return "noindex" not in robots
 
 
