@@ -128,6 +128,7 @@ JAPANESE_READINGS = {
     "Alabama": "アラバマシュウ",
     "Türkiye": "トルコ",
     "Hong Kong": "ホンコン",
+    "香港": "ホンコン",
 }
 
 
@@ -235,6 +236,7 @@ CHINESE_READINGS = {
 CHINESE_READINGS.update({
     "中": "ㄓㄨㄥ", "各": "ㄍㄜˋ", "哈": "ㄏㄚ", "脫": "ㄊㄨㄛ",
     "黎": "ㄌㄧˊ", "屬": "ㄕㄨˇ", "地": "ㄉㄧˋ",
+    "香": "ㄒㄧㄤ", "港": "ㄍㄤˇ",
 })
 
 
@@ -310,6 +312,7 @@ PINYIN_READINGS = {
 PINYIN_READINGS.update({
     "中": "zhong1", "各": "ge4", "哈": "ha1", "地": "di4",
     "坦": "tan3", "属": "shu3", "脱": "tuo1", "黎": "li2",
+    "香": "xiang1", "港": "gang3",
 })
 
 HAN = ("\u4e00", "\u9fff")
