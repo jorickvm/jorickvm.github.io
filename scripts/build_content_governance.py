@@ -109,6 +109,10 @@ def jurisdiction(slug: str, cluster: str) -> str:
         return "Schengen Area"
     if slug.startswith("uk-"):
         return "United Kingdom"
+    if slug.startswith("us-virgin-islands-"):
+        return "US Virgin Islands"
+    if slug.startswith("saudi-arabia-"):
+        return "Saudi Arabia"
     if slug.startswith("us-"):
         return "United States"
     names = {
