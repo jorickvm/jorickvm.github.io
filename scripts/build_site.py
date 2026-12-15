@@ -1746,7 +1746,7 @@ CALCULATOR_RULES = {
     "ukIlr": {"script": "uk-ilr.js", "page": "learn/uk-ilr-absence-calculator.html"},
     "presence": {"script": "presence.js", "version": "20261028a"},
     "spt": {"script": "spt.js", "version": "20261028a"},
-    "multiYear": {"script": "multi-year.js", "version": "20261029a"},
+    "multiYear": {"script": "multi-year.js", "version": "20261215a"},
     "ukSrt": {"script": "uk-srt.js", "version": "20261114a"},
     "feie": {"script": "feie.js", "version": "20261115a"},
 }

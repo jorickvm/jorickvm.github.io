@@ -126,6 +126,8 @@ JAPANESE_READINGS = {
     "Kansas": "カンザスシュウ",
     "Oklahoma": "オクラホマシュウ",
     "Alabama": "アラバマシュウ",
+    "Türkiye": "トルコ",
+    "Hong Kong": "ホンコン",
 }
 
 
