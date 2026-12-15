@@ -26,7 +26,7 @@ def arguments() -> argparse.Namespace:
 
 def is_noindex(record: dict[str, object]) -> bool:
     for meta in record.get("meta", []):
-        if meta.get("name") == "robots" and "noindex" in str(meta.get("content", "")):
+        if meta.get("name") in ("robots", "googlebot") and "noindex" in str(meta.get("content", "")):
             return True
     return False
 

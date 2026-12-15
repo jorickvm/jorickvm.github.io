@@ -55,10 +55,10 @@ def default_locale_code() -> str:
 
 @functools.lru_cache(maxsize=1)
 def noindex_paths() -> frozenset[str]:
-    """Translated pages that are served but kept out of search.
+    """Translated pages that are served but kept out of Google.
 
     Each entry is `<locale code>/<English source path>`. A listed page carries
-    a robots noindex, has no sitemap or llms.txt entry and is left out of the
+    a noindex addressed to Googlebot, has no sitemap or llms.txt entry and is left out of the
     hreflang set. It stays in the language menu and the `?lang=` redirect, so a
     reader still reaches it.
     """

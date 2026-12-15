@@ -1336,8 +1336,9 @@ def derive_record(
         # check honest while a new language is still being verified.
         meta.append({"name": "robots", "content": "noindex, nofollow"})
     elif is_noindex(f"{code}/{source_path}"):
-        # Served and linked, but not offered to search engines.
-        meta.append({"name": "robots", "content": "noindex, follow"})
+        # Served and linked, but kept out of Google. The tag is addressed to
+        # Googlebot alone, so other search engines keep indexing the page.
+        meta.append({"name": "googlebot", "content": "noindex, follow"})
     record["meta"] = meta
 
     links = [
