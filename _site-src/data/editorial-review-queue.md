@@ -12,7 +12,6 @@ These pages describe something scheduled to change. The tier cadence would revie
 
 | Due | Article | Cadence would say | Why earlier |
 |---|---|---|---|
-| 2026-12-15 | [learn/thailand-visa-exemption-30-days.html](/learn/thailand-visa-exemption-30-days) | 2027-05-30 | The 30-day and 15-day exemptions took effect on 15 September 2026; expect clarifications on the land-entry cap (whether it covers air entries and pre-15 September entries), transitional extensions and the country lists. |
 | 2027-01-05 | [learn/uk-ilr-absence-limit.html](/learn/uk-ilr-absence-limit) | 2027-06-08 | Government said it would begin laying earned settlement rules in December 2026, with implementation starting in January 2027. Check whether a statement of changes has amended Appendix Continuous Residence. |
 | 2027-01-15 | [learn/ees-etias-schengen-90-180.html](/learn/ees-etias-schengen-90-180) | 2027-06-08 | ETIAS applications remain closed and no specific launch date has been announced. Recheck the official launch status before the general six-month cadence. |
 | 2027-01-15 | [learn/schengen-90-180-rule.html](/learn/schengen-90-180-rule) | 2027-04-03 | ETIAS was not in operation on 2026-10-03 and had no start date; the EU says it will announce the date several months before launch. Recheck travel-europe.europa.eu/etias and update the EES and ETIAS section once a date is set. |
@@ -21,12 +20,6 @@ These pages describe something scheduled to change. The tier cadence would revie
 | 2027-03-01 | [learn/get-official-entry-exit-records.html](/learn/get-official-entry-exit-records) | 2027-05-30 | Request routes change often: CBP moved FOIA online-only on 22 January 2026, EES data access is new, and the UK SAR page carries a delay notice. Re-open every request link. |
 | 2027-03-01 | [learn/prove-you-were-not-in-a-country.html](/learn/prove-you-were-not-in-a-country) | 2027-05-30 | NY Nonresident Audit Guidelines (December 2021) and FTB Publication 1031 (2025 edition) are updated periodically; check for newer editions and for CBP I-94/FOIA process changes. |
 | 2027-03-25 | [learn/canadian-snowbird-day-limits.html](/learn/canadian-snowbird-day-limits) | 2027-05-30 | Six-monthly check of volatile rules: the US alien registration rule (final rule 29 June 2026, litigation around related rules), the Form 8840 revision and due date for the 2026 tax year, and provincial health absence limits. |
-
-## 2026-12
-
-| Due | Tier | Article | Status | Sources |
-|---|---|---|---|---:|
-| 2026-12-15 | 1 | [learn/thailand-visa-exemption-30-days.html](/learn/thailand-visa-exemption-30-days) | exact-date-required | 13 |
 
 ## 2027-01
 
@@ -115,6 +108,12 @@ These pages describe something scheduled to change. The tier cadence would revie
 | 2027-05-30 | 1 | [learn/spain-long-term-residence-absences.html](/learn/spain-long-term-residence-absences) | exact-date-required | 3 |
 | 2027-05-30 | 1 | [learn/uae-visa-waiver-90-180.html](/learn/uae-visa-waiver-90-180) | exact-date-required | 2 |
 | 2027-05-30 | 1 | [learn/uk-ilr-absence-calculator.html](/learn/uk-ilr-absence-calculator) | exact-date-required | 2 |
+
+## 2027-06
+
+| Due | Tier | Article | Status | Sources |
+|---|---|---|---|---:|
+| 2027-06-17 | 1 | [learn/thailand-visa-exemption-30-days.html](/learn/thailand-visa-exemption-30-days) | exact-date-required | 13 |
 
 ## 2027-08
 
