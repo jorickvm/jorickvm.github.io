@@ -1747,7 +1747,7 @@ CALCULATOR_RULES = {
     "ukIlr": {"script": "uk-ilr.js", "page": "learn/uk-ilr-absence-calculator.html"},
     "presence": {"script": "presence.js", "version": "20261028a"},
     "spt": {"script": "spt.js", "version": "20261028a"},
-    "multiYear": {"script": "multi-year.js", "version": "20261029a"},
+    "multiYear": {"script": "multi-year.js", "version": "20261215a"},
     "ukSrt": {"script": "uk-srt.js", "version": "20261114a"},
     "feie": {"script": "feie.js", "version": "20261115a"},
 }
@@ -1847,10 +1847,13 @@ def render_calculator_offers(content: str, source_path: str) -> str:
     if source_path != CALCULATOR_PAGE:
         return content
     records = json.loads(DATA_PATH.read_text(encoding="utf-8"))["articles"]
+    # The standalone calculator can also be opened from a guide. Do not send
+    # a preset that the released app cannot open through this second route.
+    held = json.loads((SOURCE_ROOT / "data/calculator-handoffs.json").read_text())["held_presets"]
     offers = {
         str(record["residency"]["code"]).upper(): str(record["app_preset"])
         for record in records
-        if record.get("app_preset") and calculator_link_query(record)
+        if record.get("app_preset") and record["app_preset"] not in held and calculator_link_query(record)
     }
     encoded = html.escape(json.dumps(dict(sorted(offers.items())), separators=(",", ":")), quote=True)
     marker = 'data-day-calendar="days183"'

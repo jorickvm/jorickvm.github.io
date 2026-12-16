@@ -1,3 +1,4 @@
+import html
 import json
 import re
 import sys
@@ -34,7 +35,12 @@ class CalculatorHandoffRolloutTests(unittest.TestCase):
         articles = [article for article in records if article.get("app_preset") in held]
         self.assertEqual({article["app_preset"] for article in articles}, set(held))
         for article in articles:
-            rule = article["calculator"]["rule"]
+            if "calculator" not in article:
+                # A held guide may link to a calculator instead of embedding it.
+                fragment = (ROOT / "_site-src" / article["content"]).read_text()
+                self.assertNotIn("data-calculator", fragment)
+                continue
+            rule = build_site.calculator_rule(article)
             markup = f'<div data-day-calendar="{rule}"></div>'
             result = build_site.render_calculator_handoff(markup, article)
             self.assertIn('data-cal-handoff="trips-only"', result)
@@ -47,6 +53,15 @@ class CalculatorHandoffRolloutTests(unittest.TestCase):
             markup = '<div data-day-calendar="schengen"></div>'
             self.assertEqual(build_site.render_calculator_handoff(markup,
                 {"app_preset": "visa-uae-90-180"}), markup)
+
+    def test_standalone_country_offers_respect_held_presets(self):
+        held = json.loads((ROOT / "_site-src/data/calculator-handoffs.json").read_text())["held_presets"]
+        markup = build_site.render_calculator_offers(
+            '<div data-day-calendar="days183"></div>', build_site.CALCULATOR_PAGE
+        )
+        offers = json.loads(html.unescape(re.search(r'data-cal-offers="([^"]+)"', markup)[1]))
+        self.assertEqual(offers["CA"], "residence-canada")
+        self.assertFalse(set(offers.values()).intersection(held))
 
     def test_release_switch_only_affects_trackers_requiring_3_0_3(self):
         cases = [

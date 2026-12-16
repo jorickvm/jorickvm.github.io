@@ -245,3 +245,16 @@ These pages describe something scheduled to change. The tier cadence would revie
 | 2027-11-30 | 2 | [learn/new-mexico-tax-residency.html](/learn/new-mexico-tax-residency) | exact-date-required | 2 |
 | 2027-11-30 | 2 | [learn/north-carolina-tax-residency.html](/learn/north-carolina-tax-residency) | exact-date-required | 1 |
 | 2027-11-30 | 2 | [learn/west-virginia-tax-residency.html](/learn/west-virginia-tax-residency) | exact-date-required | 4 |
+
+## 2027-12
+
+| Due | Tier | Article | Status | Sources |
+|---|---|---|---|---:|
+| 2027-12-15 | 2 | [learn/hong-kong-180-day-tax-residency.html](/learn/hong-kong-180-day-tax-residency) | exact-date-required | 3 |
+| 2027-12-15 | 2 | [learn/hungary-183-day-tax-residency.html](/learn/hungary-183-day-tax-residency) | exact-date-required | 2 |
+| 2027-12-15 | 2 | [learn/israel-tax-residency.html](/learn/israel-tax-residency) | exact-date-required | 1 |
+| 2027-12-15 | 2 | [learn/peru-tax-residency.html](/learn/peru-tax-residency) | exact-date-required | 3 |
+| 2027-12-15 | 2 | [learn/saudi-arabia-183-day-tax-residency.html](/learn/saudi-arabia-183-day-tax-residency) | exact-date-required | 2 |
+| 2027-12-15 | 2 | [learn/saudi-arabia-30-day-tax-residency.html](/learn/saudi-arabia-30-day-tax-residency) | exact-date-required | 3 |
+| 2027-12-15 | 2 | [learn/turkiye-tax-residency.html](/learn/turkiye-tax-residency) | exact-date-required | 1 |
+| 2027-12-15 | 2 | [learn/us-virgin-islands-tax-residency.html](/learn/us-virgin-islands-tax-residency) | exact-date-required | 1 |

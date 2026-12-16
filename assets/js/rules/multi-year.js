@@ -24,6 +24,8 @@
   var SPECS = {
     ireland: { country: "IE", startMonth: 1, annual: 183, second: { prior: 1, need: 280, creditAbove: 30, applicableAbove: 30 } },
     mauritius: { country: "MU", startMonth: 7, annual: 183, second: { prior: 2, need: 270, creditAbove: 0, applicableAbove: null } },
+    // More than 180 and more than 300: the first resident day is 181 or 301.
+    hongKong: { country: "HK", startMonth: 4, annual: 181, second: { prior: 1, need: 301, creditAbove: 0, applicableAbove: null } },
     india: { country: "IN", startMonth: 4, annual: 182, lookback: { prior: 4, need: 365 } }
   };
   // India's situations (the values the app stores) and the limit each takes
