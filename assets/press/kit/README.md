@@ -50,6 +50,8 @@ AtlasDays has no account and no ads. Travel records stay on the device, with opt
 
 - **Auto-Detect.** With location access, AtlasDays adds trips when it detects a country change. Every trip can be edited or deleted afterwards.
 
+- **A complete timeline.** Review Your Trips finds the nights no trip covers and the trips that overlap, then asks where you were, one question at a time. Free for everyone.
+
 - **A record for paperwork.** Spreadsheet and PDF exports of the trip history, for visa applications and tax filings.
 
 - **Statistics.** Days per country, days abroad by year, countries and continents visited, and border crossings, for all time or a single year.
