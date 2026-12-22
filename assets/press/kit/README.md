@@ -10,7 +10,7 @@
 
 - **First release**: April 2026
 
-- **Release**: 3.2.1, released December 2026
+- **Release**: 3.4, released December 2026
 
 - **Price**: Free to download. AtlasDays Pro is $19.99 a quarter, $39.99 a year, or $139.99 for lifetime access in the US, before sales tax. In the euro area it is €22.99, €44.99 or €149.99, VAT included.
 
