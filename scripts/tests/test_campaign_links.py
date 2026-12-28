@@ -1,4 +1,7 @@
+import html
 import json
+import re
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -65,6 +68,53 @@ class CampaignLinkTests(unittest.TestCase):
                     qr = f"assets/qr/{ppid}.png"
                     self.assertIn(qr, rendered)
                     self.assertTrue((build_site.SITE_ROOT / qr).is_file())
+
+    def test_recap_banner_has_its_own_campaign_in_every_locale(self):
+        config = json.loads(build_site.PRODUCT_PAGES_PATH.read_text(encoding="utf-8"))
+        ppid = config['pages']['travel-history']['ppid']
+        banner = build_site.APP_STORE_CAMPAIGN_URL.format(campaign='web-recap') + '&amp;ppid=' + ppid
+        for code, locale in build_site.load_locales().items():
+            if locale['status'] != 'published':
+                continue
+            with self.subTest(locale=code):
+                home = build_site.SITE_ROOT / locale['route_prefix'].strip('/') / 'index.html'
+                rendered = home.read_text(encoding='utf-8')
+                self.assertEqual(re.findall(r'<a class="hx-recap" href="([^"]+)"', rendered), [banner])
+                self.assertEqual(rendered.count('ct=web-recap&amp;'), 1)
+                self.assertIn('ct=web-home&amp;', rendered)
+                self.assertIn('/assets/qr/recap.png', rendered)
+
+    def test_recap_banner_forwards_only_a_fixed_paid_campaign(self):
+        home = (build_site.SITE_ROOT / 'index.html').read_text(encoding='utf-8')
+        href = html.unescape(re.search(r'<a class="hx-recap" href="([^"]+)"', home)[1])
+        script = build_site.SITE_ROOT / 'assets/js/home.js'
+        subprocess.run(['node', '-e', r"""
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const source = require('node:fs').readFileSync(process.argv[1], 'utf8');
+const href = process.argv[2];
+function run(search, banner = { href }) {
+  vm.runInNewContext(source, {
+    URL, URLSearchParams, location: { search },
+    window: { matchMedia: () => ({ matches: true }) },
+    document: {
+      querySelector: selector => selector === 'a.hx-recap' ? banner : null,
+      querySelectorAll: () => [],
+    },
+  });
+  return banner?.href;
+}
+const paid = '?utm_source=instagram&utm_medium=paid_social&utm_campaign=ig-howto26-paid';
+const expected = href.replace('ct=web-recap', 'ct=ig-howto26-paid');
+assert.equal(run(paid), expected);
+assert.equal(run(paid + '&fbclid=extra&ct=unknown'), expected);
+assert.equal(run(paid, null), undefined);
+for (const query of ['', '?utm_source=instagram', paid.replace('instagram','other'),
+                     paid.replace('paid_social','organic'), paid.replace('ig-howto26-paid','other'),
+                     paid + '&utm_campaign=untrusted']) {
+  assert.equal(run(query), href);
+}
+""", str(script), href], check=True)
 
     def test_a_named_campaign_fits_the_app_store_limit(self):
         records = json.loads(build_site.PAGE_DATA_PATH.read_text(encoding='utf-8'))['pages']

@@ -2700,7 +2700,7 @@ def main() -> int:
                 # Only the seasonal banner opens the Travel History campaign.
                 # Keep the surrounding page's ordinary buttons and QR code.
                 target = product_pages["pages"]["travel-history"]["ppid"]
-                link = APP_STORE_CAMPAIGN_URL.format(campaign=campaign) + f"&amp;ppid={target}"
+                link = APP_STORE_CAMPAIGN_URL.format(campaign="web-recap") + f"&amp;ppid={target}"
                 rendered = rendered.replace("{{RECAP_APP_STORE_URL}}", link)
                 rendered = rendered.replace("{{RECAP_QR_IMAGE}}", "/assets/qr/recap.png")
             rendered = with_campaign_links(rendered, campaign, ppid)

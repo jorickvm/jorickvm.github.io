@@ -1,3 +1,19 @@
+// Keep the banner’s default campaign unless the complete paid link matches.
+// Only the fixed Apple campaign token leaves this page.
+(function () {
+  const banner = document.querySelector('a.hx-recap');
+  if (!banner) return;
+  const query = new URLSearchParams(location.search);
+  const matches = (key, value) => query.getAll(key).length === 1 && query.get(key) === value;
+  if (!matches('utm_source', 'instagram') ||
+      !matches('utm_medium', 'paid_social') ||
+      !matches('utm_campaign', 'ig-howto26-paid')) return;
+
+  const store = new URL(banner.href);
+  store.searchParams.set('ct', 'ig-howto26-paid');
+  banner.href = store.href;
+})();
+
 function toggleTheme() {
   var html = document.documentElement;
   var current = html.getAttribute('data-theme');
