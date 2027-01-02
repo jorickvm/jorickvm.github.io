@@ -2614,6 +2614,31 @@ def noindex_problems(
     return problems
 
 
+def recap_pages() -> list[tuple[Path, str]]:
+    """Build the unlisted pages for individually shared videos."""
+    template = (SOURCE_ROOT / "templates/recap.html").read_text(encoding="utf-8")
+    pages = []
+    for entry in json.loads((SOURCE_ROOT / "data/recaps.json").read_text(encoding="utf-8")):
+        slug, filename = entry["slug"], entry["file"]
+        if not re.fullmatch(r"[a-z0-9-]+", slug) or not re.fullmatch(r"[A-Za-z0-9-]+[.]mp4", filename):
+            raise ValueError("Invalid recap path")
+        folder = SITE_ROOT / slug
+        version, size = entry["version"], entry["bytes"]
+        if not re.fullmatch(r"[0-9a-f]{16}", version) or not isinstance(size, int) or size <= 0:
+            raise ValueError("Invalid recap media metadata")
+        media = f"https://atlasdays-recaps.jorickvm.workers.dev/{version}/{filename}"
+        values = {
+            "NAME": entry["name"], "MESSAGE": entry["message"], "FILE": filename, "MEDIA": media,
+            "SECONDS": str(entry["duration"]), "SIZE": f"{size / 1_000_000:.1f}",
+            "URL": f"{SITE_URL}/{slug}/",
+        }
+        rendered = template.replace("{{FAVICONS}}", render_favicon_links())
+        for key, value in values.items():
+            rendered = rendered.replace("{{" + key + "}}", html.escape(value))
+        pages.append((folder / "index.html", rendered))
+    return pages
+
+
 def main() -> int:
     args = parse_args()
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
@@ -2734,6 +2759,8 @@ def main() -> int:
         )
 
     if args.section == "all":
+        for path, markup in recap_pages():
+            queue(path, markup)
         for hub in hub_data.get("hubs", []):
             queue(
                 SITE_ROOT / str(hub["path"]),
